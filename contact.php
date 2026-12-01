@@ -13,6 +13,9 @@ require_once __DIR__ . '/components/functions.php';
 
 $errors = [];
 $success = '';
+if (isset($_GET['inquiry'])) {
+    $inquiry = 'I want to know more about this product: ' . $_GET['inquiry'] ?? '';
+}
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['send'])) {
     $name = trim($_POST['name'] ?? '');
@@ -217,7 +220,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['send'])) {
                                 Inquiry or Piece of Interest <span class="text-rose-600">*</span>
                             </label>
                             <div class="relative">
-                                <textarea id="message" name="message" rows="5" placeholder="Tell us about your spatial project, requested piece specifications, or desired delivery timing..." class="w-full p-4 bg-[#EDE8E0] border border-[#C9C0B3] rounded-xl text-[#362F2A] text-sm placeholder-[#8C7D6B] focus:outline-none focus:ring-1 focus:ring-[#8A5A44] focus:border-[#8A5A44] transition-all"><?= htmlspecialchars($message ?? '') ?></textarea>
+                                <textarea id="message" name="message" rows="5" placeholder="Tell us about your spatial project, requested piece specifications, or desired delivery timing..." class="w-full p-4 bg-[#EDE8E0] border border-[#C9C0B3] rounded-xl text-[#362F2A] text-sm placeholder-[#8C7D6B] focus:outline-none focus:ring-1 focus:ring-[#8A5A44] focus:border-[#8A5A44] transition-all"><?= htmlspecialchars($message ?? $inquiry ?? '') ?></textarea>
                             </div>
                         </div>
 

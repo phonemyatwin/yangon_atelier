@@ -34,6 +34,7 @@ if (!$product) {
     exit;
 }
 
+// Actually what I want to display here are the images of the same product but from different perspectives and angles. But unfortunately, due to the lack of image resources, I can only show the products from the same category.
 // Query Related Products (same category, excluding current)
 $category = $product['category'] ?? 'chairs';
 $related_products = [];
@@ -57,14 +58,14 @@ try {
 }
 
 // Category display mapping
-$category_labels = [
+$categories = [
     'chairs' => 'Chairs & Seating',
     'sofas' => 'Sofas & Lounge',
     'tables' => 'Tables & Desks',
     'beds' => 'Beds & Tatami',
     'objects' => 'Lighting & Objects'
 ];
-$category_name = $category_labels[$product['category']] ?? ucfirst($product['category']);
+// Product code
 $sku = 'YA-' . strtoupper(substr($product['category'] ?? 'PR', 0, 2)) . '-' . str_pad($product['id'], 4, '0', STR_PAD_LEFT);
 
 // Gallery perspectives
@@ -72,20 +73,14 @@ $gallery_images = [
     'media/' . $product['image'],
 ];
 foreach ($related_products as $rel) {
-    if (count($gallery_images) < 3 && !empty($rel['image'])) {
+    if (count($gallery_images) < 4 && !empty($rel['image'])) {
         $gallery_images[] = 'media/' . $rel['image'];
     }
 }
-$gallery_images[] = 'images/about/about2.jpg';
+
+// This makes sure that there are only 4 gallery images so that grid-col-4 never overflows onto the second row.
 $gallery_images = array_slice($gallery_images, 0, 4);
 
-$categories = [
-    'chairs'  => 'Chairs & Seating',
-    'sofas'   => 'Sofas & Lounge',
-    'tables'  => 'Tables & Desks',
-    'beds'    => 'Beds & Tatami',
-    'objects' => 'Lighting & Objects'
-];
 ?>
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
@@ -237,7 +232,7 @@ $categories = [
                         <span class="text-[#6E6359]">Materials:</span>
                         <span class="text-[#362F2A] font-medium">Solid Hardwood, Plant Hardwax Oil</span>
                         <span class="text-[#6E6359]">Category:</span>
-                        <span class="text-[#362F2A] font-medium"><?= htmlspecialchars($category_name) ?></span>
+                        <span class="text-[#362F2A] font-medium"><?= htmlspecialchars($categories[$product['category']]) ?></span>
                         <span class="text-[#6E6359]">Inventory Stock:</span>
                         <span class="text-[#362F2A] font-medium"><?= (int)$product['stock'] ?> units</span>
                         <span class="text-[#6E6359]">Craft Origin:</span>
