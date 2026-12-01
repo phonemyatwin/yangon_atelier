@@ -35,7 +35,7 @@ $contacts = $stmt->fetchAll();
 
             <main class="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto space-y-8">
 
-                <!-- Welcome Banner in Raw Linen (#F6F3EE) -->
+                <!-- Welcome Banner -->
                 <div class="bg-[#F6F3EE] rounded-3xl border border-[#C9C0B3] p-6 sm:p-8 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-6">
                     <div>
                         <span class="text-xs uppercase tracking-[0.2em] text-[#8A5A44] font-semibold block mb-1">Executive Overview</span>
@@ -57,22 +57,61 @@ $contacts = $stmt->fetchAll();
                 <!-- KPI METRICS GRID -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4 sm:gap-6">
                     <!-- KPI 1: Products -->
-                    <div class="bg-[#F6F3EE] rounded-2xl border border-[#C9C0B3] p-5 shadow-xs flex flex-col justify-between hover:border-[#8A5A44] transition-colors">
-                        <div class="flex items-center justify-between">
-                            <span class="text-xs font-medium text-[#6E6359]">Products</span>
-                            <div class="w-8 h-8 rounded-lg bg-[#DFD8CD] text-[#8A5A44] flex items-center justify-center">
-                                <i class="ri-shopping-bag-3-line text-sm"></i>
+                    <?php
+                    $total_products = 0;
+                    $products_this_month = 0;
+                    try {
+                        // I ask AI to write this SQL query. 
+                        $sql = "SELECT COUNT(*) AS total_count, COALESCE(SUM(created_at >= DATE_FORMAT(CURDATE(), '%Y-%m-01')AND created_at < DATE_FORMAT(DATE_ADD(CURDATE(), INTERVAL 1 MONTH), '%Y-%m-01')), 0) AS month_count FROM products";
+                        $stmt = $pdo->query($sql);
+                        $product_stats = $stmt->fetch();
+                        if ($product_stats) {
+                            $total_products = (int)$product_stats['total_count'];
+                            $products_this_month = (int)$product_stats['month_count'];
+                        }
+                    } catch (PDOException $e) {
+                        error_log("Products KPI fetch error: " . $e->getMessage() . "\n", 3, __DIR__ . "/../error.log");
+                    }
+                    ?>
+                    <a href="products.php">
+                        <div class="bg-[#F6F3EE] rounded-2xl border border-[#C9C0B3] p-5 shadow-xs flex flex-col justify-between hover:border-[#8A5A44] transition-colors">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-medium text-[#6E6359]">Products</span>
+                                <div class="w-8 h-8 rounded-lg bg-[#DFD8CD] text-[#8A5A44] flex items-center justify-center">
+                                    <i class="ri-shopping-bag-3-line text-sm"></i>
+                                </div>
+                            </div>
+                            <div class="mt-4">
+                                <strong class="font-serif text-2xl font-semibold text-[#362F2A] block leading-tight"><?= $total_products; ?></strong>
+                                <?php if ($products_this_month > 0): ?>
+                                    <span class="text-[11px] text-[#3F624D] font-medium inline-flex items-center gap-0.5 mt-1">
+                                        <i class="ri-arrow-up-line"></i> +<?= $products_this_month; ?> this month
+                                    </span>
+                                <?php else: ?>
+                                    <span class="text-[11px] text-[#6E6359] font-medium inline-flex items-center gap-0.5 mt-1">
+                                        0 this month
+                                    </span>
+                                <?php endif; ?>
                             </div>
                         </div>
-                        <div class="mt-4">
-                            <strong class="font-serif text-2xl font-semibold text-[#362F2A] block leading-tight">27</strong>
-                            <span class="text-[11px] text-[#3F624D] font-medium inline-flex items-center gap-0.5 mt-1">
-                                <i class="ri-arrow-up-line"></i> +4 this month
-                            </span>
-                        </div>
-                    </div>
-
+                    </a>
                     <!-- KPI 2: Users -->
+                    <?php
+                    $total_users = 0;
+                    $users_this_month = 0;
+                    try {
+                        // I ask AI to write this SQL query. 
+                        $sql = "SELECT COUNT(*) AS total_count, COALESCE(SUM(created_at >= DATE_FORMAT(CURDATE(), '%Y-%m-01')AND created_at < DATE_FORMAT(DATE_ADD(CURDATE(), INTERVAL 1 MONTH), '%Y-%m-01')), 0) AS month_count FROM users";
+                        $stmt = $pdo->query($sql);
+                        $users_stats = $stmt->fetch();
+                        if ($users_stats) {
+                            $total_users = (int)$users_stats['total_count'];
+                            $users_this_month = (int)$users_stats['month_count'];
+                        }
+                    } catch (PDOException $e) {
+                        error_log("Users KPI fetch error: " . $e->getMessage() . "\n", 3, __DIR__ . "/../error.log");
+                    }
+                    ?>
                     <div class="bg-[#F6F3EE] rounded-2xl border border-[#C9C0B3] p-5 shadow-xs flex flex-col justify-between hover:border-[#8A5A44] transition-colors">
                         <div class="flex items-center justify-between">
                             <span class="text-xs font-medium text-[#6E6359]">Active Clients</span>
@@ -81,76 +120,122 @@ $contacts = $stmt->fetchAll();
                             </div>
                         </div>
                         <div class="mt-4">
-                            <strong class="font-serif text-2xl font-semibold text-[#362F2A] block leading-tight">142</strong>
-                            <span class="text-[11px] text-[#3F624D] font-medium inline-flex items-center gap-0.5 mt-1">
-                                <i class="ri-arrow-up-line"></i> +12% growth
-                            </span>
+                            <strong class="font-serif text-2xl font-semibold text-[#362F2A] block leading-tight"><?= (int)$total_users; ?></strong>
+                            <?php if ($users_this_month > 0): ?>
+                                <span class="text-[11px] text-[#3F624D] font-medium inline-flex items-center gap-0.5 mt-1">
+                                    <i class="ri-arrow-up-line"></i> +<?= $users_this_month; ?> this month
+                                </span>
+                            <?php else: ?>
+                                <span class="text-[11px] text-[#6E6359] font-medium inline-flex items-center gap-0.5 mt-1">
+                                    0 this month
+                                </span>
+                            <?php endif; ?>
                         </div>
                     </div>
 
                     <!-- KPI 3: Journal Posts -->
-                    <div class="bg-[#F6F3EE] rounded-2xl border border-[#C9C0B3] p-5 shadow-xs flex flex-col justify-between hover:border-[#8A5A44] transition-colors">
-                        <div class="flex items-center justify-between">
-                            <span class="text-xs font-medium text-[#6E6359]">Journal Posts</span>
-                            <div class="w-8 h-8 rounded-lg bg-[#DFD8CD] text-[#8A5A44] flex items-center justify-center">
-                                <i class="ri-article-line text-sm"></i>
+                    <a href="blog.php">
+                        <div class="bg-[#F6F3EE] rounded-2xl border border-[#C9C0B3] p-5 shadow-xs flex flex-col justify-between hover:border-[#8A5A44] transition-colors">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-medium text-[#6E6359]">Journal Posts</span>
+                                <div class="w-8 h-8 rounded-lg bg-[#DFD8CD] text-[#8A5A44] flex items-center justify-center">
+                                    <i class="ri-article-line text-sm"></i>
+                                </div>
+                            </div>
+                            <div class="mt-4">
+                                <strong class="font-serif text-2xl font-semibold text-[#362F2A] block leading-tight">8</strong>
+                                <span class="text-[11px] text-[#6E6359] font-medium inline-flex items-center gap-0.5 mt-1">
+                                    Editorial active
+                                </span>
                             </div>
                         </div>
-                        <div class="mt-4">
-                            <strong class="font-serif text-2xl font-semibold text-[#362F2A] block leading-tight">8</strong>
-                            <span class="text-[11px] text-[#6E6359] font-medium inline-flex items-center gap-0.5 mt-1">
-                                Editorial active
-                            </span>
-                        </div>
-                    </div>
+                    </a>
 
                     <!-- KPI 4: Artisans & Team -->
-                    <div class="bg-[#F6F3EE] rounded-2xl border border-[#C9C0B3] p-5 shadow-xs flex flex-col justify-between hover:border-[#8A5A44] transition-colors">
-                        <div class="flex items-center justify-between">
-                            <span class="text-xs font-medium text-[#6E6359]">Design Team</span>
-                            <div class="w-8 h-8 rounded-lg bg-[#DFD8CD] text-[#8A5A44] flex items-center justify-center">
-                                <i class="ri-team-line text-sm"></i>
+                    <a href="team.php">
+                        <div class="bg-[#F6F3EE] rounded-2xl border border-[#C9C0B3] p-5 shadow-xs flex flex-col justify-between hover:border-[#8A5A44] transition-colors">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-medium text-[#6E6359]">Design Team</span>
+                                <div class="w-8 h-8 rounded-lg bg-[#DFD8CD] text-[#8A5A44] flex items-center justify-center">
+                                    <i class="ri-team-line text-sm"></i>
+                                </div>
+                            </div>
+                            <div class="mt-4">
+                                <strong class="font-serif text-2xl font-semibold text-[#362F2A] block leading-tight">8</strong>
+                                <span class="text-[11px] text-[#6E6359] font-medium inline-flex items-center gap-0.5 mt-1">
+                                    Staff members
+                                </span>
                             </div>
                         </div>
-                        <div class="mt-4">
-                            <strong class="font-serif text-2xl font-semibold text-[#362F2A] block leading-tight">8</strong>
-                            <span class="text-[11px] text-[#6E6359] font-medium inline-flex items-center gap-0.5 mt-1">
-                                Staff members
-                            </span>
-                        </div>
-                    </div>
+                    </a>
 
                     <!-- KPI 5: Inquiries -->
-                    <div class="bg-[#F6F3EE] rounded-2xl border border-[#C9C0B3] p-5 shadow-xs flex flex-col justify-between hover:border-[#8A5A44] transition-colors">
-                        <div class="flex items-center justify-between">
-                            <span class="text-xs font-medium text-[#6E6359]">Inquiries</span>
-                            <div class="w-8 h-8 rounded-lg bg-[#EFE2D5] text-[#8C5327] flex items-center justify-center">
-                                <i class="ri-mail-line text-sm"></i>
+                    <?php
+                    $contacts_kpi = [];
+                    try {
+                        $sql = "SELECT COUNT(*) FROM contacts WHERE status = 'Followed Up'";
+                        $stmt = $pdo->query($sql);
+                        $contacts_kpi = $stmt->fetchColumn();
+                    } catch (PDOException $e) {
+                        error_log("Contacts KPI fetch error: " . $e->getMessage() . "\n", 3, __DIR__ . "/../error.log");
+                    }
+                    ?>
+                    <a href="contacts.php">
+                        <div class="bg-[#F6F3EE] rounded-2xl border border-[#C9C0B3] p-5 shadow-xs flex flex-col justify-between hover:border-[#8A5A44] transition-colors">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-medium text-[#6E6359]">Inquiries</span>
+                                <div class="w-8 h-8 rounded-lg bg-[#EFE2D5] text-[#8C5327] flex items-center justify-center">
+                                    <i class="ri-mail-line text-sm"></i>
+                                </div>
+                            </div>
+                            <div class="mt-4">
+                                <strong class="font-serif text-2xl font-semibold text-[#362F2A] block leading-tight"><?= (int)$contacts_kpi; ?></strong>
+                                <span class="text-[11px] text-[#8C5327] font-medium inline-flex items-center gap-0.5 mt-1">
+                                    Needs follow-up
+                                </span>
                             </div>
                         </div>
-                        <div class="mt-4">
-                            <strong class="font-serif text-2xl font-semibold text-[#362F2A] block leading-tight">3</strong>
-                            <span class="text-[11px] text-[#8C5327] font-medium inline-flex items-center gap-0.5 mt-1">
-                                Needs follow-up
-                            </span>
-                        </div>
-                    </div>
+                    </a>
 
                     <!-- KPI 6: Subscribers -->
-                    <div class="bg-[#F6F3EE] rounded-2xl border border-[#C9C0B3] p-5 shadow-xs flex flex-col justify-between hover:border-[#8A5A44] transition-colors">
-                        <div class="flex items-center justify-between">
-                            <span class="text-xs font-medium text-[#6E6359]">Subscribers</span>
-                            <div class="w-8 h-8 rounded-lg bg-[#DFD8CD] text-[#8A5A44] flex items-center justify-center">
-                                <i class="ri-mail-add-line text-sm"></i>
+                    <?php
+                    $total_subscribers = 0;
+                    $subscribers_this_month = 0;
+                    try {
+                        // I ask AI to write this SQL query. 
+                        $sql = "SELECT COUNT(*) AS total_count, COALESCE(SUM(created_at >= DATE_FORMAT(CURDATE(), '%Y-%m-01')AND created_at < DATE_FORMAT(DATE_ADD(CURDATE(), INTERVAL 1 MONTH), '%Y-%m-01')), 0) AS month_count FROM subscribers";
+                        $stmt = $pdo->query($sql);
+                        $subscribers_stats = $stmt->fetch();
+                        if ($subscribers_stats) {
+                            $total_subscribers = (int)$subscribers_stats['total_count'];
+                            $subscribers_this_month = (int)$subscribers_stats['month_count'];
+                        }
+                    } catch (PDOException $e) {
+                        error_log("Subscribers KPI fetch error: " . $e->getMessage() . "\n", 3, __DIR__ . "/../error.log");
+                    }
+                    ?>
+                    <a href="subscribers.php">
+                        <div class="bg-[#F6F3EE] rounded-2xl border border-[#C9C0B3] p-5 shadow-xs flex flex-col justify-between hover:border-[#8A5A44] transition-colors">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-medium text-[#6E6359]">Subscribers</span>
+                                <div class="w-8 h-8 rounded-lg bg-[#DFD8CD] text-[#8A5A44] flex items-center justify-center">
+                                    <i class="ri-mail-add-line text-sm"></i>
+                                </div>
+                            </div>
+                            <div class="mt-4">
+                                <strong class="font-serif text-2xl font-semibold text-[#362F2A] block leading-tight"><?= (int)$total_subscribers; ?></strong>
+                                <?php if ($subscribers_this_month > 0): ?>
+                                    <span class="text-[11px] text-[#3F624D] font-medium inline-flex items-center gap-0.5 mt-1">
+                                        <i class="ri-arrow-up-line"></i> +<?= $subscribers_this_month; ?> this month
+                                    </span>
+                                <?php else: ?>
+                                    <span class="text-[11px] text-[#6E6359] font-medium inline-flex items-center gap-0.5 mt-1">
+                                        0 this month
+                                    </span>
+                                <?php endif; ?>
                             </div>
                         </div>
-                        <div class="mt-4">
-                            <strong class="font-serif text-2xl font-semibold text-[#362F2A] block leading-tight">384</strong>
-                            <span class="text-[11px] text-[#3F624D] font-medium inline-flex items-center gap-0.5 mt-1">
-                                <i class="ri-arrow-up-line"></i> +18 this week
-                            </span>
-                        </div>
-                    </div>
+                    </a>
                 </div>
 
                 <!-- RECENT INQUIRIES & ACTIONS TABLE -->

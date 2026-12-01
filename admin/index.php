@@ -23,6 +23,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['login'])) {
     $admin = $stmt->fetch();
 
     if ($admin && !empty($password) && password_verify($password, $admin['password'])) {
+        // Prevent session hijacking
         session_regenerate_id(true);
 
         $thirty_days = time() + (60 * 60 * 24 * 30);
@@ -35,7 +36,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['login'])) {
             'samesite' => 'Lax'
         ]);
 
-        
+
         if ($remember) {
             $params = session_get_cookie_params();
             setcookie(session_name(), session_id(), [
@@ -55,7 +56,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['login'])) {
 
         // Mark active timestamp
         try {
-            $stmt = $pdo->prepare("UPDATE admins SET last_activity = NOW() WHERE id = :id");
+            $sql = "UPDATE admins SET last_activity = NOW() WHERE id = :id";
+            $stmt = $pdo->prepare($sql);
             $stmt->execute([':id' => $admin['id']]);
         } catch (PDOException $e) {
             // Silently ignore

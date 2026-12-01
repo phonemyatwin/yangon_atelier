@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost:3306
--- Generation Time: Nov 21, 2026 at 12:54 PM
+-- Generation Time: Dec 01, 2026 at 07:47 AM
 -- Server version: 8.4.13-0ubuntu0.26.04.2
 -- PHP Version: 8.5.4
 
@@ -41,13 +41,13 @@ CREATE TABLE `admins` (
 -- Dumping data for table `admins`
 --
 
-INSERT INTO `admins` (`id`, `name`, `email`, `password`, `role`, `created_at`) VALUES
-(1, 'Phone Myat Win', 'phonemyatwin@gmail.com', '$2y$12$AORQ2nTld.nLYHxLDPeF.OZMtMW5BoxIog9Nu2cRceGfAVrOq.v3K', 'Founder & Principal Spatial Director', '2026-11-20 03:30:16'),
-(2, 'Thae Nay Nwe Soe', 'thaenaynwesoe@gmail.com', '$2y$12$x0b5J4z1H7v2m39x9baIw.4l3ihXStNmYifVBk86f6fCbHMtqr/Me', 'Head of Interior Ergonomics & Living Cadence', '2026-11-20 05:56:20'),
-(3, 'Su Thinzar Htet', 'suthinzarhtet@gmail.com', '$2y$12$DyLVTaytAS86q/zqfue52unxJQMYKxs9qfBLZlDW9h.6jp7KbZ8rS', 'Master Wood Craftsman & Joinery Conservator', '2026-11-20 08:43:54'),
-(4, 'Myat Chal Oo', 'myatchaloo@gmail.com', '$2y$12$GGBNIcJMRutmjDJm.ct0cOn1IkKFSU180auVxNt8HNTmN4AuwQTMO', 'Material & Fine Textile Curator', '2026-11-20 08:47:28'),
-(5, 'Nyi Nyi Aung', 'nyinyiaung@gmail.com', '$2y$12$.2ekN7fVQHKHdHF6a5sXLecdEvrZI2cQqKbISESU5LpymaUrFsBqG', 'Master Finishing Alchemist', '2026-11-20 08:48:22'),
-(6, 'Min Khant Naung', 'minkhantnaung@gmail.com', '$2y$12$9AKEDGLeYN.g9EysOYJZsOaDRf2STgJm9hBCQTHflnFj50IwrWmQy', 'Showroom Concierge & Spatial Advisor', '2026-11-20 08:49:58');
+INSERT INTO `admins` (`id`, `name`, `email`, `password`, `role`, `created_at`, `last_activity`) VALUES
+(1, 'Phone Myat Win', 'phonemyatwin@gmail.com', '$2y$12$AORQ2nTld.nLYHxLDPeF.OZMtMW5BoxIog9Nu2cRceGfAVrOq.v3K', 'Founder & Principal Spatial Director', '2026-11-20 03:30:16', NULL),
+(2, 'Thae Nay Nwe Soe', 'thaenaynwesoe@gmail.com', '$2y$12$x0b5J4z1H7v2m39x9baIw.4l3ihXStNmYifVBk86f6fCbHMtqr/Me', 'Head of Interior Ergonomics & Living Cadence', '2026-11-20 05:56:20', '2026-11-25 03:09:50'),
+(3, 'Su Thinzar Htet', 'suthinzarhtet@gmail.com', '$2y$12$DyLVTaytAS86q/zqfue52unxJQMYKxs9qfBLZlDW9h.6jp7KbZ8rS', 'Master Wood Craftsman & Joinery Conservator', '2026-11-20 08:43:54', NULL),
+(4, 'Myat Chal Oo', 'myatchaloo@gmail.com', '$2y$12$GGBNIcJMRutmjDJm.ct0cOn1IkKFSU180auVxNt8HNTmN4AuwQTMO', 'Material & Fine Textile Curator', '2026-11-20 08:47:28', NULL),
+(5, 'Nyi Nyi Aung', 'nyinyiaung@gmail.com', '$2y$12$.2ekN7fVQHKHdHF6a5sXLecdEvrZI2cQqKbISESU5LpymaUrFsBqG', 'Master Finishing Alchemist', '2026-11-20 08:48:22', '2026-11-24 10:54:26'),
+(6, 'Min Khant Naung', 'minkhantnaung@gmail.com', '$2y$12$9AKEDGLeYN.g9EysOYJZsOaDRf2STgJm9hBCQTHflnFj50IwrWmQy', 'Showroom Concierge & Spatial Advisor', '2026-11-20 08:49:58', NULL);
 
 -- --------------------------------------------------------
 
@@ -103,7 +103,8 @@ CREATE TABLE `contacts` (
 INSERT INTO `contacts` (`id`, `name`, `number`, `email`, `message`, `status`, `created_at`) VALUES
 (1, 'Ye Win', '095173969', 'yewin@gmail.com', 'Hello, I would like to know more about your modern sofa collection and delivery options in Yangon. We are currently finishing an architectural residence in Yankin and looking for 2 living room modular lounge chairs and an oak dining set.', 'Archived', '2026-11-13 16:10:46'),
 (2, 'Thida Htun', '095173903', 'thidahtun@gmail.com', 'Inquiring about trade discounts for our interior architecture studio in Bahan. We have three upcoming residential projects requiring custom dining tables.', 'Followed Up', '2026-11-13 16:10:46'),
-(3, 'Win Yu Naing', '09757049524', 'winyunaing@gmail.com', 'Do you offer private weekend showroom viewings for bespoke walnut platform beds?', 'Pending Review', '2026-11-15 09:15:51');
+(3, 'Win Yu Naing', '09757049524', 'winyunaing@gmail.com', 'Do you offer private weekend showroom viewings for bespoke walnut platform beds?', 'Pending Review', '2026-11-15 09:15:51'),
+(6, 'Win Phone Paing', '09757049524', 'winphonepaing@gmail.com', 'I want to know whether the shipping service is available? I am from Singapore.', 'Pending Review', '2026-12-01 07:44:33');
 
 -- --------------------------------------------------------
 
@@ -174,7 +175,11 @@ CREATE TABLE `subscribers` (
 INSERT INTO `subscribers` (`id`, `email`, `created_at`) VALUES
 (1, 'winthumon@gmail.com', '2026-11-13 16:10:46'),
 (2, 'myatthinzarmaw@gmail.com', '2026-11-13 16:10:46'),
-(3, 'kyawhtetaung@gmail.com', '2026-11-19 15:33:28');
+(3, 'kyawhtetaung@gmail.com', '2026-11-19 15:33:28'),
+(6, 'thawhtetoo@gmail.com', '2026-12-01 07:36:17'),
+(7, 'thihaaung@gmai.com', '2026-12-01 07:36:39'),
+(8, 'moethiha@gmail.com', '2026-12-01 07:36:55'),
+(9, 'kaungthantsin@gmail.com', '2026-12-01 07:37:07');
 
 -- --------------------------------------------------------
 
@@ -226,7 +231,8 @@ INSERT INTO `users` (`id`, `name`, `email`, `password`, `created_at`) VALUES
 (3, 'Su Thinzar Htet', 'suthinzarhtet@gmail.com', '$2y$12$7AGLZJtPMdpmv3/PF.6Jp.UjDUJw4dp5hSiRrUW3dPtWpuRlsbY/6', '2026-11-21 12:52:25'),
 (4, 'Myat Chal Oo', 'myatchaloo@gmail.com', '$2y$12$a628D6W69PZWXHSqVy4WQ.dRKfQ4ttBbMbVZ5WP.04.A1vPmffwIW', '2026-11-21 12:52:41'),
 (5, 'Nyi Nyi Aung', 'nyinyiaung@gmail.com', '$2y$12$l7R0bBbSrytZ.C3UnhVfSuwBhEtrf9lZXOA1BIx8foVJ0I5bu/nL.', '2026-11-21 12:53:04'),
-(6, 'Min Khant Naung', 'minkhantnaung@gmail.com', '$2y$12$cJiVeEWHS9pSsu1NrKOA5uyFs2J8GIqvZsGFnrgOqnkq3azOKLMVO', '2026-11-21 12:53:28');
+(6, 'Min Khant Naung', 'minkhantnaung@gmail.com', '$2y$12$cJiVeEWHS9pSsu1NrKOA5uyFs2J8GIqvZsGFnrgOqnkq3azOKLMVO', '2026-11-21 12:53:28'),
+(10, 'Nyan Swan Aung', 'nyanswanaung@gmail.com', '$2y$12$1c4heU6.4oUT.tiT6ZCHL.LganAtLCOYCwIpvOQ7py1TqMv0RmBpm', '2026-12-01 07:46:02');
 
 --
 -- Indexes for dumped tables
@@ -299,7 +305,7 @@ ALTER TABLE `blogs`
 -- AUTO_INCREMENT for table `contacts`
 --
 ALTER TABLE `contacts`
-  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
 
 --
 -- AUTO_INCREMENT for table `products`
@@ -311,7 +317,7 @@ ALTER TABLE `products`
 -- AUTO_INCREMENT for table `subscribers`
 --
 ALTER TABLE `subscribers`
-  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=10;
 
 --
 -- AUTO_INCREMENT for table `team`
@@ -323,7 +329,7 @@ ALTER TABLE `team`
 -- AUTO_INCREMENT for table `users`
 --
 ALTER TABLE `users`
-  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=10;
+  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
 
 --
 -- Constraints for dumped tables
