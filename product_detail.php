@@ -66,7 +66,7 @@ $categories = [
     'objects' => 'Lighting & Objects'
 ];
 // Product code
-$sku = 'YA-' . strtoupper(substr($product['category'] ?? 'PR', 0, 2)) . '-' . str_pad($product['id'], 4, '0', STR_PAD_LEFT);
+$product_code = 'YA-' . strtoupper(substr($product['category'] ?? 'PR', 0, 2)) . '-' . str_pad($product['id'], 4, '0', STR_PAD_LEFT);
 
 // Gallery perspectives
 $gallery_images = [
@@ -156,7 +156,7 @@ $gallery_images = array_slice($gallery_images, 0, 4);
                 <div>
                     <div class="flex items-center justify-between mb-2">
                         <span class="text-xs uppercase tracking-[0.2em] text-[#8A5A44] font-semibold"><?= htmlspecialchars($categories[$product['category']]) ?></span>
-                        <span class="text-xs text-[#6E6359]">SKU: <?= htmlspecialchars($sku) ?></span>
+                        <span class="text-xs text-[#6E6359]">CODE: <?= htmlspecialchars($product_code) ?></span>
                     </div>
                     <h1 class="font-serif text-3xl sm:text-4xl font-normal tracking-tight text-[#362F2A]">
                         <?= htmlspecialchars($product['name']) ?>
@@ -218,7 +218,7 @@ $gallery_images = array_slice($gallery_images, 0, 4);
 
                     <!-- Secondary Concierge Action -->
                     <div class="flex items-center gap-3">
-                        <a href="contact.php?inquiry=<?= urlencode($sku) ?>" class="w-full h-11 rounded-xl border border-[#C9C0B3] bg-[#F6F3EE] hover:bg-[#DFD8CD] text-[#362F2A] text-xs font-medium transition-colors flex items-center justify-center gap-2">
+                        <a href="contact.php?inquiry=<?= urlencode($product_code) ?>" class="w-full h-11 rounded-xl border border-[#C9C0B3] bg-[#F6F3EE] hover:bg-[#DFD8CD] text-[#362F2A] text-xs font-medium transition-colors flex items-center justify-center gap-2">
                             <i class="ri-customer-service-2-line text-base text-[#8A5A44]"></i>
                             <span>Inquire via Showroom Concierge</span>
                         </a>

@@ -32,8 +32,8 @@ try {
 }
 
 try {
-    $blog_stmt = $pdo->query("SELECT * FROM blogs ORDER BY id DESC LIMIT 5");
-    $blogs = $blog_stmt->fetchAll();
+    $stmt = $pdo->query("SELECT * FROM blogs ORDER BY id DESC LIMIT 5");
+    $blogs = $stmt->fetchAll();
 } catch (PDOException $e) {
     error_log("Blog fetch error: " . $e->getMessage() . "\n", 3, __DIR__ . "/error.log");
     $errors['blog'] = "Unable to retrieve journal articles. Please try again later.";
@@ -56,7 +56,7 @@ try {
     <?php include "components/header.php"; ?>
     <?php include "components/navbar.php"; ?>
 
-    <!-- HERO SLIDER SECTION (7 MASTER CURATED SLIDES) -->
+    <!-- HERO SLIDER SECTION -->
     <section class="relative bg-[#362F2A] text-white overflow-hidden">
         <div class="relative min-h-[620px] lg:min-h-[720px] flex items-center">
 
@@ -272,7 +272,7 @@ try {
 
             <!-- Space 2: Dining Room -->
             <a href="shop.php?category=tables" class="group relative rounded-3xl overflow-hidden aspect-[4/5] bg-[#F6F3EE] block shadow-md hover:shadow-xl transition-all duration-500 border border-[#C9C0B3] hover:border-[#8A5A44]">
-                <img src="images/about/workshop2.jpg" alt="Dining Room Architecture" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out" loading="lazy">
+                <img src="images/tables/table5.jpg" alt="Dining Room Architecture" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out" loading="lazy">
                 <div class="absolute inset-0 bg-gradient-to-t from-[#362F2A]/90 via-[#362F2A]/30 to-transparent"></div>
                 <div class="absolute bottom-0 inset-x-0 p-8 text-white space-y-2">
                     <span class="text-xs uppercase tracking-wider text-[#DFD8CD] font-medium">Dining &amp; Gathering</span>
@@ -300,7 +300,7 @@ try {
         </div>
     </section>
 
-    <!-- CURATED SALON ACQUISITIONS (Muted Section: bg-[#DFD8CD]/50) -->
+    <!-- CURATED SALON ACQUISITIONS -->
     <section class="bg-[#DFD8CD]/50 border-y border-[#C9C0B3] py-20 lg:py-28">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
 
