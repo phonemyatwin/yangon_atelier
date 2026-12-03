@@ -1,3 +1,4 @@
+<!-- I use AI to make the category, search box, and sorting features functional and works. -->
 <?php
 // Initialize session
 require_once __DIR__ . '/components/session_start.php';
@@ -8,8 +9,9 @@ require_once __DIR__ . '/components/session_check.php';
 // Connect database
 require_once __DIR__ . '/components/connection.php';
 
-$category = $_GET['category'] ?? 'all';
-$search = $_GET['search'] ?? 'all';
+$category = trim($_GET['category'] ?? 'all');
+$search   = trim($_GET['search'] ?? '');
+$sort     = trim($_GET['sort'] ?? 'featured');
 $error = '';
 $limit = 8;
 $products = [];
@@ -17,20 +19,42 @@ $total_products = 0;
 $total_pages = 1;
 $page = max(1, (int)($_GET['page'] ?? 1));
 
+$where = [];
+$params = [];
+
+if ($category !== '' && $category !== 'all') {
+    $where[] = "category = ?";
+    $params[] = $category;
+}
+
+if ($search !== '') {
+    $where[] = "(name LIKE ? OR description LIKE ?)";
+    $params[] = "%$search%";
+    $params[] = "%$search%";
+}
+
+$where_sql = $where ? "WHERE " . implode(" AND ", $where) : "";
+
+$order_sql = match ($sort) {
+    'price_asc'  => "ORDER BY price ASC",
+    'price_desc' => "ORDER BY price DESC",
+    'name_asc'   => "ORDER BY name ASC",
+    default      => "ORDER BY id DESC",
+};
+
 try {
-    $total_products = (int)$pdo->query("SELECT COUNT(*) FROM products")->fetchColumn();
+    $count_stmt = $pdo->prepare("SELECT COUNT(*) FROM products $where_sql");
+    $count_stmt->execute($params);
+    $total_products = (int)$count_stmt->fetchColumn();
     $total_pages = max(1, (int)ceil($total_products / $limit));
     if ($page > $total_pages) {
         $page = $total_pages;
     }
 
     $offset = ($page - 1) * $limit;
-    $sql = "SELECT * FROM products ORDER BY id DESC LIMIT :LIMIT OFFSET :OFFSET";
+    $sql = "SELECT * FROM products $where_sql $order_sql LIMIT ? OFFSET ?";
     $stmt = $pdo->prepare($sql);
-    $stmt->execute([
-        ":LIMIT" => $limit,
-        ":OFFSET" => $offset
-    ]);
+    $stmt->execute(array_merge($params, [$limit, $offset]));
     $products = $stmt->fetchAll();
 } catch (PDOException $e) {
     error_log("Products fetch error: " . $e->getMessage() . "\n", 3, __DIR__ . "/error.log");
@@ -43,6 +67,29 @@ $categories = [
     'tables'  => 'Tables & Desks',
     'beds'    => 'Beds & Tatami',
 ];
+
+$sort_labels = [
+    'featured'   => 'Sort: Featured',
+    'price_asc'  => 'Price: Low to High',
+    'price_desc' => 'Price: High to Low',
+    'name_asc'   => 'Name: A to Z',
+];
+if (!isset($sort_labels[$sort])) {
+    $sort = 'featured';
+}
+
+$extra_query = http_build_query(array_filter([
+    'search' => $search,
+    'sort'   => $sort !== 'featured' ? $sort : '',
+]));
+$extra_qs = $extra_query !== '' ? '&' . $extra_query : '';
+
+$page_query = http_build_query(array_filter([
+    'category' => $category !== 'all' ? $category : '',
+    'search'   => $search,
+    'sort'     => $sort !== 'featured' ? $sort : '',
+]));
+$page_prefix = $page_query !== '' ? $page_query . '&' : '';
 
 
 ?>
@@ -97,63 +144,60 @@ $categories = [
             $unactive_pill = 'font-medium bg-[#DFD8CD] text-[#6E6359] hover:bg-[#D5CDC1] hover:text-[#362F2A] border border-[#C9C0B3]';
             ?>
             <div class="flex items-center gap-2 overflow-x-auto pb-2 lg:pb-0 scrollbar-none" id="category-filters">
-                <a href="shop.php?category=all" class="<?= $category == 'all' ? $active_pill : $unactive_pill ?> px-4 py-2 rounded-xl text-xs  transition-colors whitespace-nowrap">
+                <a href="shop.php?category=all<?= htmlspecialchars($extra_qs) ?>" class="<?= $category == 'all' ? $active_pill : $unactive_pill ?> px-4 py-2 rounded-xl text-xs transition-colors whitespace-nowrap">
                     All Pieces
                 </a>
-                <a href="shop.php?category=chairs" class="<?= $category == 'chairs' ? $active_pill : $unactive_pill ?> px-4 py-2 rounded-xl text-xs transition-colors whitespace-nowrap">
+                <a href="shop.php?category=chairs<?= htmlspecialchars($extra_qs) ?>" class="<?= $category == 'chairs' ? $active_pill : $unactive_pill ?> px-4 py-2 rounded-xl text-xs transition-colors whitespace-nowrap">
                     Chairs &amp; Seating
                 </a>
-                <a href="shop.php?category=sofas" class="<?= $category == 'sofas' ? $active_pill : $unactive_pill ?> px-4 py-2 rounded-xl text-xs transition-colors whitespace-nowrap">
+                <a href="shop.php?category=sofas<?= htmlspecialchars($extra_qs) ?>" class="<?= $category == 'sofas' ? $active_pill : $unactive_pill ?> px-4 py-2 rounded-xl text-xs transition-colors whitespace-nowrap">
                     Sofas &amp; Lounge
                 </a>
-                <a href="shop.php?category=tables" class="<?= $category == 'tables' ? $active_pill : $unactive_pill ?> px-4 py-2 rounded-xl text-xs transition-colors whitespace-nowrap">
+                <a href="shop.php?category=tables<?= htmlspecialchars($extra_qs) ?>" class="<?= $category == 'tables' ? $active_pill : $unactive_pill ?> px-4 py-2 rounded-xl text-xs transition-colors whitespace-nowrap">
                     Tables &amp; Desks
                 </a>
-                <a href="shop.php?category=beds" class="<?= $category == 'beds' ? $active_pill : $unactive_pill ?> px-4 py-2 rounded-xl text-xs transition-colors whitespace-nowrap">
+                <a href="shop.php?category=beds<?= htmlspecialchars($extra_qs) ?>" class="<?= $category == 'beds' ? $active_pill : $unactive_pill ?> px-4 py-2 rounded-xl text-xs transition-colors whitespace-nowrap">
                     Beds &amp; Tatami
                 </a>
             </div>
 
             <!-- Search Input and Sort Dropdown -->
-            <div class="flex items-center gap-3">
+            <form action="shop.php" method="GET" id="shop-filter-form" class="flex items-center gap-3">
+                <?php if ($category !== '' && $category !== 'all'): ?>
+                    <input type="hidden" name="category" value="<?= htmlspecialchars($category) ?>">
+                <?php endif; ?>
+
                 <div class="relative flex-1 sm:w-64">
                     <i class="ri-search-line absolute left-3.5 top-1/2 -translate-y-1/2 text-[#6E6359] text-sm"></i>
-                    <input type="text" id="catalog-search" placeholder="Filter in catalog..." class="w-full pl-9 pr-3 py-2 bg-[#EDE8E0] border border-[#C9C0B3] rounded-xl text-xs text-[#362F2A] placeholder-[#6E6359] focus:outline-none focus:ring-1 focus:ring-[#8A5A44] focus:border-[#8A5A44]">
+                    <input type="search" name="search" id="catalog-search" value="<?= htmlspecialchars($search) ?>" placeholder="Filter in catalog..." class="w-full pl-9 pr-3 py-2 bg-[#EDE8E0] border border-[#C9C0B3] rounded-xl text-xs text-[#362F2A] placeholder-[#6E6359] focus:outline-none focus:ring-1 focus:ring-[#8A5A44] focus:border-[#8A5A44]">
                 </div>
 
                 <div class="relative" id="sort-dropdown-container">
                     <select id="catalog-sort" name="sort" aria-label="Sort products" class="hidden">
-                        <option value="featured">Sort: Featured</option>
-                        <option value="price_asc">Price: Low to High</option>
-                        <option value="price_desc">Price: High to Low</option>
-                        <option value="name_asc">Name: A to Z</option>
+                        <?php foreach ($sort_labels as $val => $label): ?>
+                            <option value="<?= htmlspecialchars($val) ?>" <?= $sort === $val ? 'selected' : '' ?>><?= htmlspecialchars($label) ?></option>
+                        <?php endforeach; ?>
                     </select>
 
                     <button type="button" id="sort-dropdown-btn" class="pl-4 pr-8 py-2 bg-[#EDE8E0] border border-[#C9C0B3] rounded-xl text-xs font-medium text-[#362F2A] focus:outline-none focus:ring-1 focus:ring-[#8A5A44] focus:border-[#8A5A44] cursor-pointer flex items-center justify-between gap-2 whitespace-nowrap transition-all">
-                        <span id="sort-dropdown-label">Sort: Featured</span>
+                        <span id="sort-dropdown-label"><?= htmlspecialchars($sort_labels[$sort]) ?></span>
                         <i id="sort-dropdown-arrow" class="ri-arrow-down-s-line text-[#6E6359] text-sm transition-transform duration-200"></i>
                     </button>
 
+                    <?php
+                    $active_sort_cls = 'bg-[#8A5A44] text-[#F6F3EE] font-medium';
+                    $inactive_sort_cls = 'text-[#362F2A] hover:bg-[#DFD8CD]';
+                    ?>
                     <div id="sort-dropdown-menu" class="hidden absolute right-0 top-full mt-1.5 w-44 bg-[#F6F3EE] border border-[#C9C0B3] rounded-2xl shadow-xl overflow-hidden py-1.5 z-30">
-                        <div data-value="featured" class="sort-option px-4 py-2 text-xs cursor-pointer transition-colors flex items-center justify-between bg-[#8A5A44] text-[#F6F3EE] font-medium">
-                            <span>Sort: Featured</span>
-                            <i class="ri-check-line text-xs check-icon"></i>
-                        </div>
-                        <div data-value="price_asc" class="sort-option px-4 py-2 text-xs cursor-pointer transition-colors flex items-center justify-between text-[#362F2A] hover:bg-[#DFD8CD]">
-                            <span>Price: Low to High</span>
-                            <i class="ri-check-line text-xs check-icon hidden"></i>
-                        </div>
-                        <div data-value="price_desc" class="sort-option px-4 py-2 text-xs cursor-pointer transition-colors flex items-center justify-between text-[#362F2A] hover:bg-[#DFD8CD]">
-                            <span>Price: High to Low</span>
-                            <i class="ri-check-line text-xs check-icon hidden"></i>
-                        </div>
-                        <div data-value="name_asc" class="sort-option px-4 py-2 text-xs cursor-pointer transition-colors flex items-center justify-between text-[#362F2A] hover:bg-[#DFD8CD]">
-                            <span>Name: A to Z</span>
-                            <i class="ri-check-line text-xs check-icon hidden"></i>
-                        </div>
+                        <?php foreach ($sort_labels as $val => $label): ?>
+                            <div data-value="<?= htmlspecialchars($val) ?>" class="sort-option px-4 py-2 text-xs cursor-pointer transition-colors flex items-center justify-between <?= $sort === $val ? $active_sort_cls : $inactive_sort_cls ?>">
+                                <span><?= htmlspecialchars($label) ?></span>
+                                <i class="ri-check-line text-xs check-icon <?= $sort === $val ? '' : 'hidden' ?>"></i>
+                            </div>
+                        <?php endforeach; ?>
                     </div>
                 </div>
-            </div>
+            </form>
 
         </div>
     </section>
@@ -206,7 +250,7 @@ $categories = [
                     <!-- Previous Buttons -->
                     <!-- This will appear as long as the current page is not the first page. -->
                     <?php if ($page > 1): ?>
-                        <a href="shop.php?page=<?= (int)$page - 1 ?>" aria-label="Previous Page" class="w-10 h-10 rounded-xl border border-[#C9C0B3] text-[#6E6359] hover:bg-[#DFD8CD] hover:text-[#362F2A] bg-[#F6F3EE] flex items-center justify-center font-medium transition-colors">
+                        <a href="shop.php?<?= htmlspecialchars($page_prefix) ?>page=<?= (int)$page - 1 ?>" aria-label="Previous Page" class="w-10 h-10 rounded-xl border border-[#C9C0B3] text-[#6E6359] hover:bg-[#DFD8CD] hover:text-[#362F2A] bg-[#F6F3EE] flex items-center justify-center font-medium transition-colors">
                             <i class="ri-arrow-left-s-line text-lg"></i>
                         </a>
                     <?php endif; ?>
@@ -217,7 +261,7 @@ $categories = [
                         <?php if ($num === $page): ?>
                             <span class="w-10 h-10 rounded-xl bg-[#8A5A44] text-[#F6F3EE] shadow-sm font-semibold flex items-center justify-center shadow-xs"><?= $num ?></span>
                         <?php else: ?>
-                            <a href="shop.php?page=<?= (int)$num ?>" class="w-10 h-10 rounded-xl border border-[#C9C0B3] text-[#6E6359] hover:bg-[#DFD8CD] hover:text-[#362F2A] bg-[#F6F3EE] flex items-center justify-center font-medium transition-colors"><?= $num ?></a>
+                            <a href="shop.php?<?= htmlspecialchars($page_prefix) ?>page=<?= (int)$num ?>" class="w-10 h-10 rounded-xl border border-[#C9C0B3] text-[#6E6359] hover:bg-[#DFD8CD] hover:text-[#362F2A] bg-[#F6F3EE] flex items-center justify-center font-medium transition-colors"><?= $num ?></a>
                         <?php endif; ?>
                     <?php endfor; ?>
                     <!-- Pagination Buttons -->
@@ -225,7 +269,7 @@ $categories = [
                     <!-- Next Buttons -->
                     <!-- This will appear as long as the current page is not the last page -->
                     <?php if ($page < $total_pages): ?>
-                        <a href="shop.php?page=<?= (int)$page + 1 ?>" aria-label="Next Page" class="w-10 h-10 rounded-xl border border-[#C9C0B3] text-[#6E6359] hover:bg-[#DFD8CD] hover:text-[#362F2A] bg-[#F6F3EE] flex items-center justify-center font-medium transition-colors">
+                        <a href="shop.php?<?= htmlspecialchars($page_prefix) ?>page=<?= (int)$page + 1 ?>" aria-label="Next Page" class="w-10 h-10 rounded-xl border border-[#C9C0B3] text-[#6E6359] hover:bg-[#DFD8CD] hover:text-[#362F2A] bg-[#F6F3EE] flex items-center justify-center font-medium transition-colors">
                             <i class="ri-arrow-right-s-line text-lg"></i>
                         </a>
                     <?php endif; ?>

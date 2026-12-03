@@ -257,6 +257,55 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
   });
+
+  // --- Shop Sort Dropdown ---
+  const filterForm = document.getElementById("shop-filter-form");
+  const sortSelect = document.getElementById("catalog-sort");
+  const sortBtn = document.getElementById("sort-dropdown-btn");
+  const sortMenu = document.getElementById("sort-dropdown-menu");
+  const sortArrow = document.getElementById("sort-dropdown-arrow");
+  const sortLabel = document.getElementById("sort-dropdown-label");
+  const sortContainer = document.getElementById("sort-dropdown-container");
+
+  if (sortBtn && sortMenu) {
+    sortBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const isOpen = !sortMenu.classList.contains("hidden");
+      sortMenu.classList.toggle("hidden", isOpen);
+      if (sortArrow) sortArrow.classList.toggle("rotate-180", !isOpen);
+    });
+
+    sortMenu.querySelectorAll(".sort-option").forEach((opt) => {
+      opt.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const val = opt.getAttribute("data-value");
+        const txt = opt.querySelector("span")?.textContent || opt.textContent;
+
+        if (sortLabel) sortLabel.textContent = txt;
+        sortMenu.classList.add("hidden");
+        if (sortArrow) sortArrow.classList.remove("rotate-180");
+
+        if (sortSelect && val) {
+          sortSelect.value = val;
+          if (filterForm) filterForm.submit();
+        }
+      });
+    });
+
+    document.addEventListener("click", (e) => {
+      if (sortContainer && !sortContainer.contains(e.target)) {
+        sortMenu.classList.add("hidden");
+        if (sortArrow) sortArrow.classList.remove("rotate-180");
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !sortMenu.classList.contains("hidden")) {
+        sortMenu.classList.add("hidden");
+        if (sortArrow) sortArrow.classList.remove("rotate-180");
+      }
+    });
+  }
 });
 
 // --- Hero Slider Logic ---
