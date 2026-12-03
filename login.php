@@ -39,6 +39,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['login'])) {
             'samesite' => 'Lax'
         ]);
 
+        // session_get_cookie_params() takes the pre-defined options from the session_start.php 
         if ($remember) {
             $params = session_get_cookie_params();
             setcookie(session_name(), session_id(), [

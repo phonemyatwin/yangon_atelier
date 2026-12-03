@@ -17,6 +17,7 @@ $blogs = [];
 
 try {
     $total_blogs = (int)$pdo->query("SELECT COUNT(*) FROM blogs")->fetchColumn();
+    // Round up value
     $total_pages = max(1, (int)ceil($total_blogs / $limit));
     if ($current_page > $total_pages) {
         $current_page = $total_pages;
@@ -87,7 +88,7 @@ try {
                             </a>
                             <div class="p-6">
                                 <div class="flex items-center gap-3 text-xs text-[#6E6359] mb-3">
-                                    <span class="flex items-center gap-1"><i class="ri-calendar-line text-[#8A5A44]"></i> <?= get_created_time($blog['created_at']); ?></span>
+                                    <span class="flex items-center gap-1"><i class="ri-calendar-line text-[#8A5A44]"></i> <?= get_created_data($blog['created_at']); ?></span>
                                     <span class="w-1 h-1 rounded-full bg-[#C9C0B3]"></span>
                                     <span><?= htmlspecialchars(get_reading_time($blog['content'])) ?></span>
                                 </div>

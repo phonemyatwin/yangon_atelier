@@ -101,7 +101,7 @@ require_once __DIR__ . '/components/connection.php';
         </div>
     </section>
 
-    <!-- CORE PILLARS SECTION (Muted Section) -->
+    <!-- CORE PILLARS SECTION -->
     <section class="bg-[#DFD8CD]/50 border-y border-[#C9C0B3] py-16 lg:py-24">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-2xl mx-auto mb-16">
@@ -197,7 +197,7 @@ require_once __DIR__ . '/components/connection.php';
             </div>
         </div>
 
-        <!-- Banner CTA (Smoked Walnut) -->
+        <!-- Banner CTA -->
         <div class="mt-16 rounded-3xl bg-[#4A4038] text-[#F6F3EE] border border-[#3A322B] p-8 sm:p-12 lg:p-16 flex flex-col md:flex-row items-center justify-between gap-8 shadow-xl">
             <div class="max-w-xl space-y-3">
                 <span class="text-xs uppercase tracking-widest text-[#E8DDD6] font-semibold">Private Viewing</span>
