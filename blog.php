@@ -7,24 +7,25 @@ require_once __DIR__ . '/components/session_check.php';
 
 // Connect database
 require_once __DIR__ . '/components/connection.php';
-require_once __DIR__ . '/components/functions.php';
 
 // Pagination setup
 $error = '';
 $limit = 6;
-$current_page = max(1, (int)($_GET['page'] ?? ''));
+$page = max(1, (int)($_GET['page'] ?? ''));
+$total_pages = 1;
 $blogs = [];
+$total_blogs = 0;
 
 try {
     $total_blogs = (int)$pdo->query("SELECT COUNT(*) FROM blogs")->fetchColumn();
     // Round up value
     $total_pages = max(1, (int)ceil($total_blogs / $limit));
-    if ($current_page > $total_pages) {
-        $current_page = $total_pages;
+    if ($page > $total_pages) {
+        $page = $total_pages;
     }
 
     // This decides how many blogs will be skipped when retrieved from the database.
-    $offset = ($current_page - 1) * $limit;
+    $offset = ($page - 1) * $limit;
     $sql = "SELECT * FROM blogs ORDER BY id DESC LIMIT :limit OFFSET :offset";
     $stmt = $pdo->prepare($sql);
     $stmt->execute([
@@ -88,21 +89,21 @@ try {
                             </a>
                             <div class="p-6">
                                 <div class="flex items-center gap-3 text-xs text-[#6E6359] mb-3">
-                                    <span class="flex items-center gap-1"><i class="ri-calendar-line text-[#8A5A44]"></i> <?= get_created_data($blog['created_at']); ?></span>
+                                    <span class="flex items-center gap-1"><i class="ri-calendar-line text-[#8A5A44]"></i> <?= get_created_time($blog['created_at']); ?></span>
                                     <span class="w-1 h-1 rounded-full bg-[#C9C0B3]"></span>
-                                    <span><?= htmlspecialchars(get_reading_time($blog['content'])) ?></span>
+                                    <span><?= get_reading_time($blog['content']) ?></span>
                                 </div>
                                 <h2 class="font-serif text-xl font-normal text-[#362F2A] group-hover:text-[#8A5A44] transition-colors leading-snug">
                                     <a href="blog_detail.php?id=<?= (int)$blog['id'] ?>"><?= htmlspecialchars($blog['title']) ?></a>
                                 </h2>
                                 <p class="text-sm text-[#6E6359] line-clamp-3 mt-3 leading-relaxed">
-                                    <?= htmlspecialchars($blog['content']) ?>
+                                    <?= get_line_clamp($blog['content']); ?>
                                 </p>
                             </div>
                         </div>
                         <div class="px-6 pb-6 pt-4 border-t border-[#C9C0B3] flex items-center justify-between">
                             <div class="flex items-center gap-2">
-                                <span class="w-7 h-7 rounded-full bg-[#EFE9DF] text-[#8A5A44] flex items-center justify-center text-xs font-semibold"><?= htmlspecialchars(get_initial_name($blog['author'])) ?></span>
+                                <span class="w-7 h-7 rounded-full bg-[#EFE9DF] text-[#8A5A44] flex items-center justify-center text-xs font-semibold"><?= get_initial_name($blog['author']) ?></span>
                                 <span class="text-xs font-medium text-[#6E6359]"><?= htmlspecialchars($blog['author']) ?></span>
                             </div>
                             <a href="blog_detail.php?id=<?= (int)$blog['id'] ?>" class="text-xs font-semibold text-stone-900 hover:text-[#8A5A44] inline-flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
@@ -120,27 +121,27 @@ try {
 
                     <!-- Previous Button -->
                     <!-- This will appear as long as the current page is not the first page. -->
-                    <?php if ($current_page > 1): ?>
-                        <a href="blog.php?page=<?= $current_page - 1 ?>" aria-label="Previous Page" class="w-10 h-10 rounded-xl border border-[#C9C0B3] text-[#6E6359] hover:bg-[#DFD8CD] hover:text-[#362F2A] bg-[#F6F3EE] flex items-center justify-center font-medium transition-colors">
+                    <?php if ($page > 1): ?>
+                        <a href="blog.php?page=<?= (int)$page - 1 ?>" aria-label="Previous Page" class="w-10 h-10 rounded-xl border border-[#C9C0B3] text-[#6E6359] hover:bg-[#DFD8CD] hover:text-[#362F2A] bg-[#F6F3EE] flex items-center justify-center font-medium transition-colors">
                             <i class="ri-arrow-left-s-line text-lg"></i>
                         </a>
                     <?php endif; ?>
                     <!-- Previous Button -->
 
-                    <!--  -->
+                    <!-- Pagination Buttons -->
                     <?php for ($num = 1; $num <= $total_pages; $num++): ?>
-                        <?php if ($num === $current_page): ?>
+                        <?php if ($num === $page): ?>
                             <span class="w-10 h-10 rounded-xl bg-[#8A5A44] text-[#F6F3EE] shadow-sm font-semibold flex items-center justify-center shadow-xs"><?= $num ?></span>
                         <?php else: ?>
-                            <a href="blog.php?page=<?= $num ?>" class="w-10 h-10 rounded-xl border border-[#C9C0B3] text-[#6E6359] hover:bg-[#DFD8CD] hover:text-[#362F2A] bg-[#F6F3EE] flex items-center justify-center font-medium transition-colors"><?= $num ?></a>
+                            <a href="blog.php?page=<?= (int)$num ?>" class="w-10 h-10 rounded-xl border border-[#C9C0B3] text-[#6E6359] hover:bg-[#DFD8CD] hover:text-[#362F2A] bg-[#F6F3EE] flex items-center justify-center font-medium transition-colors"><?= $num ?></a>
                         <?php endif; ?>
                     <?php endfor; ?>
-                    <!--  -->
+                    <!-- Pagination Buttons -->
 
                     <!-- Next Button -->
                     <!-- This will appear as long as the current page is not the last page -->
-                    <?php if ($current_page < $total_pages): ?>
-                        <a href="blog.php?page=<?= $current_page + 1 ?>" aria-label="Next Page" class="w-10 h-10 rounded-xl border border-[#C9C0B3] text-[#6E6359] hover:bg-[#DFD8CD] hover:text-[#362F2A] bg-[#F6F3EE] flex items-center justify-center font-medium transition-colors">
+                    <?php if ($page < $total_pages): ?>
+                        <a href="blog.php?page=<?= (int)$page + 1 ?>" aria-label="Next Page" class="w-10 h-10 rounded-xl border border-[#C9C0B3] text-[#6E6359] hover:bg-[#DFD8CD] hover:text-[#362F2A] bg-[#F6F3EE] flex items-center justify-center font-medium transition-colors">
                             <i class="ri-arrow-right-s-line text-lg"></i>
                         </a>
                     <?php endif; ?>

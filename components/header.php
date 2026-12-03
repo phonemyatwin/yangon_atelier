@@ -4,7 +4,7 @@ require_once __DIR__ . '/functions.php';
 // $_SERVER['PHP_SELF'] returns the current path that the user visited. 
 // For example if you visit http://localhost/yangon_atelier/shop.php, it will return /yangon_atelier/shop.php.
 // basename() is the built-in function that strips away all folder paths and give you the final filename which is shop.php in the above example.
-$current_page = basename($_SERVER['PHP_SELF']) ?? 'index.php';
+$active_nav_page = basename($_SERVER['PHP_SELF']) ?? 'index.php';
 ?>
 <!-- Announcement / Top Atelier Bar (Smoked Walnut) -->
 <div class="bg-[#4A4038] text-[#F6F3EE] text-[11px] py-2 px-4 sm:px-6 lg:px-8 border-b border-[#3A322B]">
@@ -21,8 +21,8 @@ $current_page = basename($_SERVER['PHP_SELF']) ?? 'index.php';
                 <i class="ri-phone-line text-xs text-[#8A5A44]"></i>
                 <span class="font-medium text-[#F6F3EE]">+95 9 973 383 719</span>
             </a>
-            <span class="hidden lg:inline text-[#6E6359]">|</span>
-            <span class="hidden lg:inline text-[#DFD8CD]">Yankin Flagship Atelier</span>
+            <span class="hidden lg:i anline text-[#6E6359]">|</span>
+            <span class="hidden lg:i anline text-[#DFD8CD]">Yankin Flagship Atelier</span>
         </div>
     </div>
 </div>
@@ -42,12 +42,12 @@ $current_page = basename($_SERVER['PHP_SELF']) ?? 'index.php';
 
         <!-- Desktop Navigation Bar -->
         <nav class="hidden md:flex items-center gap-8 text-sm tracking-wide font-medium text-[#6E6359]">
-            <a href="index.php" class="<?= ($current_page == 'index.php') ? 'text-[#362F2A] font-semibold after:w-full' : '' ?> hover:text-[#362F2A] transition-colors py-1 relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 hover:after:w-full after:h-[2px] after:bg-[#8A5A44] after:transition-all">Home</a>
-            <a href="shop.php" class="<?= ($current_page == 'shop.php' || $current_page == 'product_detail.php') ? 'text-[#362F2A] font-semibold after:w-full' : '' ?> hover:text-[#362F2A] transition-colors py-1 relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 hover:after:w-full after:h-[2px] after:bg-[#8A5A44] after:transition-all">Shop</a>
-            <a href="about.php" class="<?= ($current_page == 'about.php') ? 'text-[#362F2A] font-semibold after:w-full' : '' ?> hover:text-[#362F2A] transition-colors py-1 relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 hover:after:w-full after:h-[2px] after:bg-[#8A5A44] after:transition-all">About</a>
-            <a href="team.php" class="<?= ($current_page == 'team.php') ? 'text-[#362F2A] font-semibold after:w-full' : '' ?> hover:text-[#362F2A] transition-colors py-1 relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 hover:after:w-full after:h-[2px] after:bg-[#8A5A44] after:transition-all">Team</a>
-            <a href="blog.php" class="<?= ($current_page == 'blog.php' || $current_page == 'blog_detail.php') ? 'text-[#362F2A] font-semibold after:w-full' : '' ?> hover:text-[#362F2A] transition-colors py-1 relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 hover:after:w-full after:h-[2px] after:bg-[#8A5A44] after:transition-all">Journal</a>
-            <a href="contact.php" class="<?= ($current_page == 'contact.php') ? 'text-[#362F2A] font-semibold after:w-full' : '' ?> hover:text-[#362F2A] transition-colors py-1 relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 hover:after:w-full after:h-[2px] after:bg-[#8A5A44] after:transition-all">Contact</a>
+            <a href="index.php" class="<?= ($active_nav_page == 'index.php') ? 'text-[#362F2A] font-semibold after:w-full' : '' ?> hover:text-[#362F2A] transition-colors py-1 relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 hover:after:w-full after:h-[2px] after:bg-[#8A5A44] after:transition-all">Home</a>
+            <a href="shop.php" class="<?= ($active_nav_page == 'shop.php' || $active_nav_page == 'product_detail.php') ? 'text-[#362F2A] font-semibold after:w-full' : '' ?> hover:text-[#362F2A] transition-colors py-1 relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 hover:after:w-full after:h-[2px] after:bg-[#8A5A44] after:transition-all">Shop</a>
+            <a href="about.php" class="<?= ($active_nav_page == 'about.php') ? 'text-[#362F2A] font-semibold after:w-full' : '' ?> hover:text-[#362F2A] transition-colors py-1 relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 hover:after:w-full after:h-[2px] after:bg-[#8A5A44] after:transition-all">About</a>
+            <a href="team.php" class="<?= ($active_nav_page == 'team.php') ? 'text-[#362F2A] font-semibold after:w-full' : '' ?> hover:text-[#362F2A] transition-colors py-1 relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 hover:after:w-full after:h-[2px] after:bg-[#8A5A44] after:transition-all">Team</a>
+            <a href="blog.php" class="<?= ($active_nav_page == 'blog.php' || $active_nav_page == 'blog_detail.php') ? 'text-[#362F2A] font-semibold after:w-full' : '' ?> hover:text-[#362F2A] transition-colors py-1 relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 hover:after:w-full after:h-[2px] after:bg-[#8A5A44] after:transition-all">Journal</a>
+            <a href="contact.php" class="<?= ($active_nav_page == 'contact.php') ? 'text-[#362F2A] font-semibold after:w-full' : '' ?> hover:text-[#362F2A] transition-colors py-1 relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 hover:after:w-full after:h-[2px] after:bg-[#8A5A44] after:transition-all">Contact</a>
         </nav>
 
         <!-- Right Action Cluster -->

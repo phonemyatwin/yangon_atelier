@@ -18,14 +18,14 @@ function get_initial_name($name)
     return $initials;
 }
 
-function get_created_data($placeholder)
+function get_created_time($placeholder)
 {
     // strtotime() converts the date string into Unix timestamp which is in the form of seconds.
     // Why use this? Because date() only works with timestamp. 
     $timestamp = strtotime($placeholder ?? '');
     // date() turns Unix timestamp into human-readable date string.
     // F is full month name. j is the day of the month without leading 0. Y is four-digit year.
-    $time = htmlspecialchars(date('F j, Y', $timestamp));
+    $time = htmlspecialchars(date('M j, Y \a\t g:i a', $timestamp));
     return $time;
 }
 
@@ -47,4 +47,13 @@ function phone_number($numbers)
         return null;
     }
     return $purified;
+}
+
+function get_line_clamp($content)
+{
+    $content = strip_tags($content);
+    $content = trim($content);
+    $content = mb_substr($content, 0, 220);
+    $content = htmlspecialchars($content);
+    return $content . " ...";
 }

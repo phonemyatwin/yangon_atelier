@@ -7,7 +7,6 @@ require_once __DIR__ . '/components/session_check.php';
 
 // Connect database
 require_once __DIR__ . '/../components/connection.php';
-require_once __DIR__ . '/../components/functions.php';
 
 $id = $_GET['id'] ?? '';
 if (empty($id) || !filter_var($id, FILTER_VALIDATE_INT)) {
@@ -118,7 +117,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['delete'])) {
                         <div class="space-y-1 text-xs">
                             <span class="text-[#6E6359] font-mono">Article #<?= htmlspecialchars($blog['id']) ?></span>
                             <h4 class="font-serif text-base font-semibold text-[#362F2A]"><?= htmlspecialchars($blog['title']); ?></h4>
-                            <p class="text-[#6E6359]">Author: <strong class="text-[#362F2A]"><?= htmlspecialchars($blog['author']); ?></strong> • Published: <strong><?= htmlspecialchars(date('F j, Y \a\t g:i a', strtotime($blog['created_at']))); ?></strong></p>
+                            <p class="text-[#6E6359]">Author: <strong class="text-[#362F2A]"><?= htmlspecialchars($blog['author']); ?></strong> • Published: <strong><?= get_created_time($blog['created_at']); ?></strong></p>
                         </div>
                     </div>
 

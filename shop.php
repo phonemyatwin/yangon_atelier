@@ -8,9 +8,6 @@ require_once __DIR__ . '/components/session_check.php';
 // Connect database
 require_once __DIR__ . '/components/connection.php';
 
-// Function 
-require_once __DIR__ . "/components/functions.php";
-
 $category = trim($_GET['category'] ?? 'all');
 $search   = trim($_GET['search'] ?? '');
 $sort     = trim($_GET['sort'] ?? 'featured');
@@ -153,7 +150,7 @@ function build_shop_url(array $overrides = []): string
 
     <!-- SHOPPING CONTROLS & FILTER BAR -->
     <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <div class="bg-[#F6F3EE] border border-[#C9C0B3] rounded-3xl p-4 sm:p-5 shadow-xl flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4">
+        <div class="bg-[#F6F3EE] border border-[#C9C0B3] rounded-3xl p-4 sm:p-5 shadow-xl flex flex-col lg:flex-row items-stretch lg:i atems-center justify-between gap-4">
 
             <!-- Category Filter Pills -->
             <div class="flex items-center gap-2 overflow-x-auto pb-2 lg:pb-0 scrollbar-none" id="category-filters">
@@ -254,12 +251,16 @@ function build_shop_url(array $overrides = []): string
             <!-- SHOP PAGINATION -->
             <?php if ($total_pages > 1): ?>
                 <div class="mt-16 flex items-center justify-center gap-2 text-sm">
+                    <!-- Previous Buttons -->
+                    <!-- This will appear as long as the current page is not the first page. -->
                     <?php if ($page > 1): ?>
                         <a href="<?= htmlspecialchars(build_shop_url(['page' => $page - 1])) ?>" aria-label="Previous Page" class="w-10 h-10 rounded-xl border border-[#C9C0B3] text-[#6E6359] hover:bg-[#DFD8CD] hover:text-[#362F2A] bg-[#F6F3EE] flex items-center justify-center font-medium transition-colors">
                             <i class="ri-arrow-left-s-line text-lg"></i>
                         </a>
                     <?php endif; ?>
+                    <!-- Previous Buttons -->
 
+                    <!-- Pagination Buttons -->
                     <?php for ($num = 1; $num <= $total_pages; $num++): ?>
                         <?php if ($num === $page): ?>
                             <span class="w-10 h-10 rounded-xl bg-[#8A5A44] text-[#F6F3EE] shadow-sm font-semibold flex items-center justify-center shadow-xs"><?= $num ?></span>
@@ -267,12 +268,16 @@ function build_shop_url(array $overrides = []): string
                             <a href="<?= htmlspecialchars(build_shop_url(['page' => $num])) ?>" class="w-10 h-10 rounded-xl border border-[#C9C0B3] text-[#6E6359] hover:bg-[#DFD8CD] hover:text-[#362F2A] bg-[#F6F3EE] flex items-center justify-center font-medium transition-colors"><?= $num ?></a>
                         <?php endif; ?>
                     <?php endfor; ?>
+                    <!-- Pagination Buttons -->
 
+                    <!-- Next Buttons -->
+                    <!-- This will appear as long as the current page is not the last page -->
                     <?php if ($page < $total_pages): ?>
                         <a href="<?= htmlspecialchars(build_shop_url(['page' => $page + 1])) ?>" aria-label="Next Page" class="w-10 h-10 rounded-xl border border-[#C9C0B3] text-[#6E6359] hover:bg-[#DFD8CD] hover:text-[#362F2A] bg-[#F6F3EE] flex items-center justify-center font-medium transition-colors">
                             <i class="ri-arrow-right-s-line text-lg"></i>
                         </a>
                     <?php endif; ?>
+                    <!-- Next Buttons -->
                 </div>
             <?php endif; ?>
         <?php else: ?>

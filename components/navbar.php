@@ -1,9 +1,10 @@
 <?php
+require_once __DIR__ . '/functions.php';
 
 // $_SERVER['PHP_SELF'] returns the current path that the user visited. 
 // For example if you visit http://localhost/yangon_atelier/shop.php, it will return /yangon_atelier/shop.php.
 // basename() is the built-in function that strips away all folder paths and give you the final filename which is shop.php in the above example.
-$current_page = basename($_SERVER['PHP_SELF'] ?? 'index.php');
+$active_nav_page = basename($_SERVER['PHP_SELF'] ?? 'index.php');
 
 ?>
 <!-- Mobile Drawer Backdrop Overlay -->
@@ -28,27 +29,27 @@ $current_page = basename($_SERVER['PHP_SELF'] ?? 'index.php');
 
         <!-- Navigation Links with dynamic active state check -->
         <div class="mt-8 flex flex-col space-y-1">
-            <a href="index.php" class="flex items-center justify-between py-3 px-4 rounded-xl <?= ($current_page == 'index.php') ? 'bg-[#DFD8CD] text-[#362F2A] font-semibold' : 'text-[#6E6359]' ?> hover:bg-[#DFD8CD] hover:text-[#362F2A] text-base font-medium transition-colors">
+            <a href="index.php" class="flex items-center justify-between py-3 px-4 rounded-xl <?= ($active_nav_page == 'index.php') ? 'bg-[#DFD8CD] text-[#362F2A] font-semibold' : 'text-[#6E6359]' ?> hover:bg-[#DFD8CD] hover:text-[#362F2A] text-base font-medium transition-colors">
                 <span>Home</span>
                 <i class="ri-arrow-right-s-line text-[#6E6359]"></i>
             </a>
-            <a href="shop.php" class="flex items-center justify-between py-3 px-4 rounded-xl <?= ($current_page == 'shop.php' || $current_page == 'product_detail.php') ? 'bg-[#DFD8CD] text-[#362F2A] font-semibold' : 'text-[#6E6359]' ?> hover:bg-[#DFD8CD] hover:text-[#362F2A] text-base font-medium transition-colors">
+            <a href="shop.php" class="flex items-center justify-between py-3 px-4 rounded-xl <?= ($active_nav_page == 'shop.php' || $active_nav_page == 'product_detail.php') ? 'bg-[#DFD8CD] text-[#362F2A] font-semibold' : 'text-[#6E6359]' ?> hover:bg-[#DFD8CD] hover:text-[#362F2A] text-base font-medium transition-colors">
                 <span>Shop Collection</span>
                 <i class="ri-arrow-right-s-line text-[#6E6359]"></i>
             </a>
-            <a href="about.php" class="flex items-center justify-between py-3 px-4 rounded-xl <?= ($current_page == 'about.php') ? 'bg-[#DFD8CD] text-[#362F2A] font-semibold' : 'text-[#6E6359]' ?> hover:bg-[#DFD8CD] hover:text-[#362F2A] text-base font-medium transition-colors">
+            <a href="about.php" class="flex items-center justify-between py-3 px-4 rounded-xl <?= ($active_nav_page == 'about.php') ? 'bg-[#DFD8CD] text-[#362F2A] font-semibold' : 'text-[#6E6359]' ?> hover:bg-[#DFD8CD] hover:text-[#362F2A] text-base font-medium transition-colors">
                 <span>About Atelier</span>
                 <i class="ri-arrow-right-s-line text-[#6E6359]"></i>
             </a>
-            <a href="team.php" class="flex items-center justify-between py-3 px-4 rounded-xl <?= ($current_page == 'team.php') ? 'bg-[#DFD8CD] text-[#362F2A] font-semibold' : 'text-[#6E6359]' ?> hover:bg-[#DFD8CD] hover:text-[#362F2A] text-base font-medium transition-colors">
+            <a href="team.php" class="flex items-center justify-between py-3 px-4 rounded-xl <?= ($active_nav_page == 'team.php') ? 'bg-[#DFD8CD] text-[#362F2A] font-semibold' : 'text-[#6E6359]' ?> hover:bg-[#DFD8CD] hover:text-[#362F2A] text-base font-medium transition-colors">
                 <span>Design Team</span>
                 <i class="ri-arrow-right-s-line text-[#6E6359]"></i>
             </a>
-            <a href="blog.php" class="flex items-center justify-between py-3 px-4 rounded-xl <?= str_contains($current_page, 'blog') ? 'bg-[#DFD8CD] text-[#362F2A] font-semibold' : 'text-[#6E6359]' ?> hover:bg-[#DFD8CD] hover:text-[#362F2A] text-base font-medium transition-colors">
+            <a href="blog.php" class="flex items-center justify-between py-3 px-4 rounded-xl <?= str_contains($active_nav_page, 'blog') ? 'bg-[#DFD8CD] text-[#362F2A] font-semibold' : 'text-[#6E6359]' ?> hover:bg-[#DFD8CD] hover:text-[#362F2A] text-base font-medium transition-colors">
                 <span>Journal</span>
                 <i class="ri-arrow-right-s-line text-[#6E6359]"></i>
             </a>
-            <a href="contact.php" class="flex items-center justify-between py-3 px-4 rounded-xl <?= ($current_page == 'contact.php') ? 'bg-[#DFD8CD] text-[#362F2A] font-semibold' : 'text-[#6E6359]' ?> hover:bg-[#DFD8CD] hover:text-[#362F2A] text-base font-medium transition-colors">
+            <a href="contact.php" class="flex items-center justify-between py-3 px-4 rounded-xl <?= ($active_nav_page == 'contact.php') ? 'bg-[#DFD8CD] text-[#362F2A] font-semibold' : 'text-[#6E6359]' ?> hover:bg-[#DFD8CD] hover:text-[#362F2A] text-base font-medium transition-colors">
                 <span>Contact &amp; Showroom</span>
                 <i class="ri-arrow-right-s-line text-[#6E6359]"></i>
             </a>

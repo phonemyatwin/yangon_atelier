@@ -32,6 +32,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['login'])) {
         // Remember me
         $thirty_days = time() + (60 * 60 * 24 * 30);
 
+        // I left password on purpose because saving password with cookie is not secure and is not the best practice even though the password itself is hashed.
         setcookie('user_email_cookie', $remember ? $email : '', [
             'expires' => $remember ? $thirty_days : time() - 3600,
             'path' => '/',
@@ -39,6 +40,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['login'])) {
             'samesite' => 'Lax'
         ]);
 
+        // This enables the user to always logged-in within thirty days when user ticks remember me button.
         // session_get_cookie_params() takes the pre-defined options from the session_start.php 
         if ($remember) {
             $params = session_get_cookie_params();

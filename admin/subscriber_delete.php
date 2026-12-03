@@ -100,7 +100,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['delete'])) {
                     <div class="border border-[#C9C0B3] bg-[#EDE8E0] rounded-2xl p-5 mb-8 space-y-2 text-xs">
                         <div class="flex items-center justify-between border-b border-[#C9C0B3] pb-2">
                             <span class="text-[#6E6359] font-mono">Subscriber #<?= htmlspecialchars($subscriber['id']); ?></span>
-                            <span class="text-[#6E6359]">Subscribed on <?= htmlspecialchars(date('F j, Y \a\t g:i a', strtotime($subscriber['created_at']))); ?></span>
+                            <span class="text-[#6E6359]">Subscribed on <?= get_created_time($subscriber['created_at']); ?></span>
                         </div>
                         <h4 class="font-mono font-semibold text-[#362F2A] text-sm"><?= htmlspecialchars($subscriber['email']); ?></h4>
                     </div>

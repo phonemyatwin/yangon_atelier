@@ -1,6 +1,7 @@
 <?php
+require_once __DIR__ . '/../../components/functions.php';
 
-$current_page = basename($_SERVER['PHP_SELF'] ?? 'dashboard.php');
+$active_nav_page = basename($_SERVER['PHP_SELF'] ?? 'dashboard.php');
 
 ?>
 <!-- Admin Sidebar in Smoked Walnut (#4A4038) -->
@@ -23,16 +24,16 @@ $current_page = basename($_SERVER['PHP_SELF'] ?? 'dashboard.php');
             <div>
                 <span class="px-3 text-[10px] uppercase tracking-[0.2em] text-[#C9C0B3] font-semibold block mb-2">Operations</span>
                 <div class="space-y-1">
-                    <a href="dashboard.php" class="flex items-center gap-3 px-3 py-2.5 rounded-xl <?= ($current_page == 'dashboard.php') ? 'bg-[#3A322B] text-[#F6F3EE] font-semibold shadow-xs' : 'text-[#DFD8CD] hover:bg-[#3A322B]/70 hover:text-[#F6F3EE]' ?> transition-colors">
-                        <i class="ri-dashboard-line text-base <?= ($current_page == 'dashboard.php') ? 'text-[#8A5A44]' : 'text-[#C9C0B3]' ?>"></i>
+                    <a href="dashboard.php" class="flex items-center gap-3 px-3 py-2.5 rounded-xl <?= ($active_nav_page == 'dashboard.php') ? 'bg-[#3A322B] text-[#F6F3EE] font-semibold shadow-xs' : 'text-[#DFD8CD] hover:bg-[#3A322B]/70 hover:text-[#F6F3EE]' ?> transition-colors">
+                        <i class="ri-dashboard-line text-base <?= ($active_nav_page == 'dashboard.php') ? 'text-[#8A5A44]' : 'text-[#C9C0B3]' ?>"></i>
                         <span>Dashboard</span>
                     </a>
-                    <a href="products.php" class="flex items-center gap-3 px-3 py-2.5 rounded-xl <?= str_contains($current_page, 'product') ? 'bg-[#3A322B] text-[#F6F3EE] font-semibold shadow-xs' : 'text-[#DFD8CD] hover:bg-[#3A322B]/70 hover:text-[#F6F3EE]' ?> transition-colors">
-                        <i class="ri-shopping-bag-3-line text-base <?= str_contains($current_page, 'product') ? 'text-[#8A5A44]' : 'text-[#C9C0B3]' ?>"></i>
+                    <a href="products.php" class="flex items-center gap-3 px-3 py-2.5 rounded-xl <?= str_contains($active_nav_page, 'product') ? 'bg-[#3A322B] text-[#F6F3EE] font-semibold shadow-xs' : 'text-[#DFD8CD] hover:bg-[#3A322B]/70 hover:text-[#F6F3EE]' ?> transition-colors">
+                        <i class="ri-shopping-bag-3-line text-base <?= str_contains($active_nav_page, 'product') ? 'text-[#8A5A44]' : 'text-[#C9C0B3]' ?>"></i>
                         <span>Products</span>
                     </a>
-                    <a href="admins.php" class="flex items-center gap-3 px-3 py-2.5 rounded-xl <?= str_contains($current_page, 'admin') ? 'bg-[#3A322B] text-[#F6F3EE] font-semibold shadow-xs' : 'text-[#DFD8CD] hover:bg-[#3A322B]/70 hover:text-[#F6F3EE]' ?> transition-colors">
-                        <i class="ri-user-3-line text-base <?= str_contains($current_page, 'admin') ? 'text-[#8A5A44]' : 'text-[#C9C0B3]' ?>"></i>
+                    <a href="admins.php" class="flex items-center gap-3 px-3 py-2.5 rounded-xl <?= str_contains($active_nav_page, 'admin') ? 'bg-[#3A322B] text-[#F6F3EE] font-semibold shadow-xs' : 'text-[#DFD8CD] hover:bg-[#3A322B]/70 hover:text-[#F6F3EE]' ?> transition-colors">
+                        <i class="ri-user-3-line text-base <?= str_contains($active_nav_page, 'admin') ? 'text-[#8A5A44]' : 'text-[#C9C0B3]' ?>"></i>
                         <span>Admins</span>
                     </a>
                 </div>
@@ -42,20 +43,20 @@ $current_page = basename($_SERVER['PHP_SELF'] ?? 'dashboard.php');
             <div>
                 <span class="px-3 text-[10px] uppercase tracking-[0.2em] text-[#C9C0B3] font-semibold block mb-2">Editorial &amp; CRM</span>
                 <div class="space-y-1">
-                    <a href="blog.php" class="flex items-center gap-3 px-3 py-2.5 rounded-xl <?= str_contains($current_page, 'blog') ? 'bg-[#3A322B] text-[#F6F3EE] font-semibold shadow-xs' : 'text-[#DFD8CD] hover:bg-[#3A322B]/70 hover:text-[#F6F3EE]' ?> transition-colors">
-                        <i class="ri-article-line text-base <?= str_contains($current_page, 'blog') ? 'text-[#8A5A44]' : 'text-[#C9C0B3]' ?>"></i>
+                    <a href="blog.php" class="flex items-center gap-3 px-3 py-2.5 rounded-xl <?= str_contains($active_nav_page, 'blog') ? 'bg-[#3A322B] text-[#F6F3EE] font-semibold shadow-xs' : 'text-[#DFD8CD] hover:bg-[#3A322B]/70 hover:text-[#F6F3EE]' ?> transition-colors">
+                        <i class="ri-article-line text-base <?= str_contains($active_nav_page, 'blog') ? 'text-[#8A5A44]' : 'text-[#C9C0B3]' ?>"></i>
                         <span>Journal / Blog</span>
                     </a>
-                    <a href="team.php" class="flex items-center gap-3 px-3 py-2.5 rounded-xl <?= str_contains($current_page, 'team') ? 'bg-[#3A322B] text-[#F6F3EE] font-semibold shadow-xs' : 'text-[#DFD8CD] hover:bg-[#3A322B]/70 hover:text-[#F6F3EE]' ?> transition-colors">
-                        <i class="ri-team-line text-base <?= str_contains($current_page, 'team') ? 'text-[#8A5A44]' : 'text-[#C9C0B3]' ?>"></i>
+                    <a href="team.php" class="flex items-center gap-3 px-3 py-2.5 rounded-xl <?= str_contains($active_nav_page, 'team') ? 'bg-[#3A322B] text-[#F6F3EE] font-semibold shadow-xs' : 'text-[#DFD8CD] hover:bg-[#3A322B]/70 hover:text-[#F6F3EE]' ?> transition-colors">
+                        <i class="ri-team-line text-base <?= str_contains($active_nav_page, 'team') ? 'text-[#8A5A44]' : 'text-[#C9C0B3]' ?>"></i>
                         <span>Design Team</span>
                     </a>
-                    <a href="contacts.php" class="flex items-center gap-3 px-3 py-2.5 rounded-xl <?= str_contains($current_page, 'contact') ? 'bg-[#3A322B] text-[#F6F3EE] font-semibold shadow-xs' : 'text-[#DFD8CD] hover:bg-[#3A322B]/70 hover:text-[#F6F3EE]' ?> transition-colors">
-                        <i class="ri-mail-line text-base <?= str_contains($current_page, 'contact') ? 'text-[#8A5A44]' : 'text-[#C9C0B3]' ?>"></i>
+                    <a href="contacts.php" class="flex items-center gap-3 px-3 py-2.5 rounded-xl <?= str_contains($active_nav_page, 'contact') ? 'bg-[#3A322B] text-[#F6F3EE] font-semibold shadow-xs' : 'text-[#DFD8CD] hover:bg-[#3A322B]/70 hover:text-[#F6F3EE]' ?> transition-colors">
+                        <i class="ri-mail-line text-base <?= str_contains($active_nav_page, 'contact') ? 'text-[#8A5A44]' : 'text-[#C9C0B3]' ?>"></i>
                         <span>Inquiries</span>
                     </a>
-                    <a href="subscribers.php" class="flex items-center gap-3 px-3 py-2.5 rounded-xl <?= str_contains($current_page, 'subscriber') ? 'bg-[#3A322B] text-[#F6F3EE] font-semibold shadow-xs' : 'text-[#DFD8CD] hover:bg-[#3A322B]/70 hover:text-[#F6F3EE]' ?> transition-colors">
-                        <i class="ri-mail-add-line text-base <?= str_contains($current_page, 'subscriber') ? 'text-[#8A5A44]' : 'text-[#C9C0B3]' ?>"></i>
+                    <a href="subscribers.php" class="flex items-center gap-3 px-3 py-2.5 rounded-xl <?= str_contains($active_nav_page, 'subscriber') ? 'bg-[#3A322B] text-[#F6F3EE] font-semibold shadow-xs' : 'text-[#DFD8CD] hover:bg-[#3A322B]/70 hover:text-[#F6F3EE]' ?> transition-colors">
+                        <i class="ri-mail-add-line text-base <?= str_contains($active_nav_page, 'subscriber') ? 'text-[#8A5A44]' : 'text-[#C9C0B3]' ?>"></i>
                         <span>Subscribers</span>
                     </a>
                 </div>

@@ -34,11 +34,11 @@ if (!$product) {
     exit;
 }
 
-// Actually what I want to display here are the images of the same product but from different perspectives and angles. But unfortunately, due to the lack of image resources, I can only show the products from the same category.
-// Query Related Products (same category, excluding current)
 $category = $product['category'] ?? 'chairs';
 $related_products = [];
 try {
+    // Actually what I want to display here are the images of the same product but from different perspectives and angles. But unfortunately, due to the lack of image resources, I can only show the products from the same category.
+    // Query Related Products (same category, excluding current)
     $sql = "SELECT * FROM products WHERE category = :category AND id != :id ORDER BY id DESC LIMIT 4";
     $stmt = $pdo->prepare($sql);
     $stmt->execute([
@@ -47,6 +47,7 @@ try {
     ]);
     $related_products = $stmt->fetchAll();
 
+    // Safety-net
     if (empty($related_products)) {
         $sql = "SELECT * FROM products WHERE id != :id ORDER BY id DESC LIMIT 4";
         $stmt = $pdo->prepare($sql);
@@ -66,13 +67,14 @@ $categories = [
     'objects' => 'Lighting & Objects'
 ];
 // Product code
-$product_code = 'YA-' . strtoupper(substr($product['category'] ?? 'PR', 0, 2)) . '-' . str_pad($product['id'], 4, '0', STR_PAD_LEFT);
+$product_code = 'YA-' . strtoupper(mb_substr($product['category'] ?? 'PR', 0, 2)) . '-' . str_pad($product['id'], 4, '0', STR_PAD_LEFT);
 
 // Gallery perspectives
 $gallery_images = [
     'media/' . $product['image'],
 ];
 foreach ($related_products as $rel) {
+    // This limits that $gallery_images will only take 3 more images.
     if (count($gallery_images) < 4 && !empty($rel['image'])) {
         $gallery_images[] = 'media/' . $rel['image'];
     }

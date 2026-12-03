@@ -8,9 +8,6 @@ require_once __DIR__ . '/components/session_check.php';
 // Connect database
 require_once __DIR__ . '/../components/connection.php';
 
-// Function
-require_once __DIR__ . '/../components/functions.php';
-
 $blogs = [];
 $error = '';
 
@@ -88,10 +85,6 @@ try {
 
                                 <?php if (!empty($blogs)): ?>
                                     <?php foreach ($blogs as $blog): ?>
-                                        <?php
-                                        // Format the date
-                                        $date = htmlspecialchars(date('F j, Y \a\t g:i a', strtotime($blog['created_at'])));
-                                        ?>
                                         <!-- Posts -->
                                         <tr class="hover:bg-[#DFD8CD]/40 transition-colors">
                                             <td class="py-4 px-6 text-[#6E6359]">#<?= htmlspecialchars($blog['id']); ?></td>
@@ -105,7 +98,7 @@ try {
                                                 <span class="text-[11px] text-[#8A5A44]"><?= htmlspecialchars($blog['category']); ?> • <?= get_reading_time($blog['content']); ?></span>
                                             </td>
                                             <td class="py-4 px-6 text-[#362F2A]"><?= htmlspecialchars($blog['author']); ?></td>
-                                            <td class="py-4 px-6 text-[#6E6359]"><?= $date; ?></td>
+                                            <td class="py-4 px-6 text-[#6E6359]"><?= get_created_time($blog['created_at']); ?></td>
                                             <td class="py-4 px-6 text-right">
                                                 <?php if ((int)$_SESSION['admin']['id'] === (int)$blog['author_id']): ?>
                                                     <div class="inline-flex items-center gap-2">

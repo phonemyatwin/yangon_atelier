@@ -100,7 +100,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['delete'])) {
                     <div class="border border-[#C9C0B3] bg-[#EDE8E0] rounded-2xl p-5 mb-8 space-y-2 text-xs">
                         <div class="flex items-center justify-between border-b border-[#C9C0B3] pb-2">
                             <span class="text-[#6E6359] font-mono">Inquiry #<?= (int)$contact['id'] ?></span>
-                            <span class="text-[#6E6359]"><?= date('F j, Y \a\t g:i a', strtotime(htmlspecialchars($contact['created_at'] ?? ''))); ?></span>
+                            <span class="text-[#6E6359]"><?= get_created_time($contact['created_at']); ?></span>
                         </div>
                         <h4 class="font-semibold text-[#362F2A] text-sm">From: <?= htmlspecialchars($contact['name'] ?? ''); ?></h4>
                         <p class="text-[#6E6359]">Email: <span class="font-mono text-[#362F2A]"><?= htmlspecialchars($contact['email'] ?? ''); ?></span> • Phone: <span class="text-[#362F2A]"><?= htmlspecialchars($contact['number'] ?? ''); ?></span></p>
@@ -127,7 +127,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['delete'])) {
     <script src="js/script.js"></script>
     <script src="../js/script.js"></script>
 
-    <?php if(!empty($errors)): ?>
+    <?php if (!empty($errors)): ?>
         <script>
             document.addEventListener('DOMContentLoaded', function() {
                 showToast(<?= json_encode($errors); ?>, 'error');

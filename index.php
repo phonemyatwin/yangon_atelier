@@ -8,7 +8,6 @@ require_once __DIR__ . '/components/session_check.php';
 // Connect database
 require_once __DIR__ . '/components/connection.php';
 
-
 $errors = [];
 $products = [];
 $total_products = 0;
@@ -219,7 +218,7 @@ try {
         <!-- Slider Controls -->
         <div class="absolute bottom-8 left-0 right-0 z-20">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
-                <!-- Dots / Indicators (5 slides matching images/hero/hero1-5.jpg) -->
+                <!-- Paginations -->
                 <div class="flex items-center gap-2.5">
                     <button type="button" aria-label="Slide 1" onclick="showSlide(0)" class="hero-dot h-2 w-8 rounded-full bg-[#8A5A44] transition-all"></button>
                     <button type="button" aria-label="Slide 2" onclick="showSlide(1)" class="hero-dot h-2 w-2.5 rounded-full bg-[#F6F3EE]/50 hover:bg-[#F6F3EE]/80 transition-all"></button>
@@ -257,7 +256,7 @@ try {
         <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
             <!-- Space 1: Living Room -->
             <a href="shop.php?category=sofas" class="group relative rounded-3xl overflow-hidden aspect-[4/5] bg-[#F6F3EE] block shadow-md hover:shadow-xl transition-all duration-500 border border-[#C9C0B3] hover:border-[#8A5A44]">
-                <img src="images/about/about2.jpg" alt="Living & Lounge Architecture" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out" loading="lazy">
+                <img src="images/couches/couch8.jpg" alt="Living & Lounge Architecture" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out" loading="lazy">
                 <div class="absolute inset-0 bg-gradient-to-t from-[#362F2A]/90 via-[#362F2A]/30 to-transparent"></div>
                 <div class="absolute bottom-0 inset-x-0 p-8 text-white space-y-2">
                     <span class="text-xs uppercase tracking-wider text-[#DFD8CD] font-medium">Lounge &amp; Living</span>
@@ -473,9 +472,6 @@ try {
             <?php
             $lead_blog = $blogs[0];
             $recent_dispatches = array_slice($blogs, 1, 4);
-            $lead_date = !empty($lead_blog['created_at']) ? date('M j, Y', strtotime($lead_blog['created_at'])) : 'Atelier Dispatch';
-            $word_count = str_word_count(strip_tags($lead_blog['content'] ?? ''));
-            $read_mins = max(1, (int)ceil($word_count / 200));
             ?>
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-stretch">
 
@@ -489,9 +485,9 @@ try {
                     </a>
                     <div class="p-8 space-y-4">
                         <div class="flex items-center gap-3 text-xs text-[#6E6359]">
-                            <span><?= htmlspecialchars($lead_date); ?></span>
+                            <span><?= get_created_time($lead_blog['created_at']); ?></span>
                             <span class="w-1 h-1 rounded-full bg-[#C9C0B3]"></span>
-                            <span><?= $read_mins; ?> min read</span>
+                            <span><?= get_reading_time($lead_blog['content']); ?></span>
                             <span class="w-1 h-1 rounded-full bg-[#C9C0B3]"></span>
                             <span class="text-[#8A5A44] font-medium"><?= htmlspecialchars($lead_blog['category'] ?? 'Atelier Editorial'); ?></span>
                         </div>
@@ -499,7 +495,7 @@ try {
                             <a href="blog_detail.php?id=<?= (int)$lead_blog['id']; ?>"><?= htmlspecialchars($lead_blog['title']); ?></a>
                         </h3>
                         <p class="text-sm text-[#6E6359] leading-relaxed line-clamp-3">
-                            <?= htmlspecialchars(mb_substr(trim(strip_tags($lead_blog['content'] ?? '')), 0, 220)) ?>...
+                            <?= get_line_clamp($lead_blog['content']); ?>
                         </p>
                         <div class="pt-4 border-t border-[#C9C0B3] flex items-center justify-between">
                             <a href="blog_detail.php?id=<?= (int)$lead_blog['id']; ?>" class="text-xs font-semibold uppercase tracking-wider text-[#8A5A44] hover:text-[#704735] inline-flex items-center gap-1.5 transition-colors">
@@ -518,10 +514,9 @@ try {
                         <?php if (!empty($recent_dispatches)): ?>
                             <div class="divide-y divide-[#C9C0B3]">
                                 <?php foreach ($recent_dispatches as $dispatch): ?>
-                                    <?php $dispatch_date = !empty($dispatch['created_at']) ? date('M j, Y', strtotime($dispatch['created_at'])) : 'Atelier'; ?>
                                     <article class="py-5 first:pt-0 last:pb-0 group">
                                         <span class="text-[10px] text-[#6E6359] uppercase tracking-wider block mb-1">
-                                            <?= htmlspecialchars($dispatch_date); ?> &bull; By <?= htmlspecialchars($dispatch['author'] ?? 'Atelier Editorial'); ?>
+                                            <?= get_created_time($dispatch['created_at']); ?> &bull; By <?= htmlspecialchars($dispatch['author'] ?? 'Atelier Editorial'); ?>
                                         </span>
                                         <h4 class="font-serif text-base font-normal text-[#362F2A] group-hover:text-[#8A5A44] transition-colors">
                                             <a href="blog_detail.php?id=<?= (int)$dispatch['id']; ?>"><?= htmlspecialchars($dispatch['title']); ?></a>

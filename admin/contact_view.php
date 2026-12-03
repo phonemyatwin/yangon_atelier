@@ -122,7 +122,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['status'])) {
                         </div>
                         <div>
                             <span class="text-[#6E6359] block mb-0.5">Received Date</span>
-                            <span class="text-[#362F2A] block"><?= htmlspecialchars(date('F j, Y \a\t g:i a', strtotime($contact['created_at'] ?? ''))); ?></span>
+                            <span class="text-[#362F2A] block"><?= get_created_time($contact['created_at']); ?></span>
                         </div>
                     </div>
 

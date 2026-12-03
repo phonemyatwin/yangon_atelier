@@ -81,7 +81,7 @@ try {
                                         <tr class="hover:bg-[#DFD8CD]/40 transition-colors">
                                             <td class="py-4 px-6 text-[#6E6359]">#<?= htmlspecialchars($subscriber['id']); ?></td>
                                             <td class="py-4 px-6 font-mono text-[#362F2A] text-xs font-semibold"><?= htmlspecialchars($subscriber['email']); ?></td>
-                                            <td class="py-4 px-6 text-[#6E6359]"><?= htmlspecialchars(date('F j, Y \a\t g:i a', strtotime($subscriber['created_at']))) ?></td>
+                                            <td class="py-4 px-6 text-[#6E6359]"><?= get_created_time($subscriber['created_at']); ?></td>
                                             <td class="py-4 px-6">
                                                 <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold text-[#3F624D] bg-[#DCE5DF] border border-[#C6D6CB]">
                                                     Subscribed
@@ -136,7 +136,7 @@ try {
     <?php if (!empty($error)): ?>
         <script>
             document.addEventListener('DOMContentLoaded', function() {
-                    showToast(<?= json_encode($error); ?>, 'error');
+                showToast(<?= json_encode($error); ?>, 'error');
             });
         </script>
     <?php endif; ?>

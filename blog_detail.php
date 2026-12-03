@@ -8,9 +8,6 @@ require_once __DIR__ . '/components/session_check.php';
 // Connect database
 require_once __DIR__ . '/components/connection.php';
 
-// Functions
-require_once __DIR__ . '/components/functions.php';
-
 $id = $_GET['id'] ?? '';
 if (empty($id) || !filter_var($id, FILTER_VALIDATE_INT)) {
     header("Location: blog.php");
@@ -85,7 +82,7 @@ if (empty($paragraphs) && !empty($blog['content'])) {
                         <span class="font-medium text-[#362F2A]"><?= htmlspecialchars($blog['author']) ?></span>
                     </div>
                     <span class="w-1 h-1 rounded-full bg-[#C9C0B3]"></span>
-                    <time datetime="<?= get_created_data($blog['created_at']); ?>"><?= get_created_data($blog['created_at']); ?></time>
+                    <time datetime="<?= get_created_time($blog['created_at']); ?>"><?= get_created_time($blog['created_at']); ?></time>
                     <span class="w-1 h-1 rounded-full bg-[#C9C0B3]"></span>
                     <span><?= get_reading_time($blog['content']); ?></span>
                 </div>
