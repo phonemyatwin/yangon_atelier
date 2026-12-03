@@ -24,8 +24,7 @@ $categories = [
 
 try {
     $total_products = (int)$pdo->query("SELECT COUNT(*) FROM products")->fetchColumn();
-    $stmt = $pdo->query("SELECT * FROM products ORDER BY id DESC LIMIT 4");
-    $products = $stmt->fetchAll();
+    $products = $pdo->query("SELECT * FROM products ORDER BY id DESC LIMIT 4")->fetchAll();
 } catch (PDOException $e) {
     error_log("Product fetch error: " . $e->getMessage() . "\n", 3, __DIR__ . "/error.log");
     $errors['product'] = "Unable to retrieve products. Please try again later.";
