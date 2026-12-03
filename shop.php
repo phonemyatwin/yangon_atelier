@@ -8,10 +8,8 @@ require_once __DIR__ . '/components/session_check.php';
 // Connect database
 require_once __DIR__ . '/components/connection.php';
 
-$category = trim($_GET['category'] ?? 'all');
-$search   = trim($_GET['search'] ?? '');
-$sort     = trim($_GET['sort'] ?? 'featured');
-
+$category = $_GET['category'] ?? 'all';
+$search = $_GET['search'] ?? 'all';
 $error = '';
 $limit = 8;
 $products = [];
@@ -19,45 +17,20 @@ $total_products = 0;
 $total_pages = 1;
 $page = max(1, (int)($_GET['page'] ?? 1));
 
-$where_clauses = [];
-$params = [];
-
-if ($category !== '' && $category !== 'all') {
-    $where_clauses[] = "category = ?";
-    $params[] = $category;
-}
-
-if ($search !== '') {
-    $where_clauses[] = "(name LIKE ? OR description LIKE ?)";
-    $search_wildcard = "%" . $search . "%";
-    $params[] = $search_wildcard;
-    $params[] = $search_wildcard;
-}
-
-$where_sql = !empty($where_clauses) ? "WHERE " . implode(" AND ", $where_clauses) : "";
-
-$order_sql = match ($sort) {
-    'price_asc'  => "ORDER BY price ASC",
-    'price_desc' => "ORDER BY price DESC",
-    'name_asc'   => "ORDER BY name ASC",
-    default      => "ORDER BY id DESC",
-};
-
 try {
-    $count_sql = "SELECT COUNT(*) FROM products $where_sql";
-    $count_stmt = $pdo->prepare($count_sql);
-    $count_stmt->execute($params);
-    $total_products = (int)$count_stmt->fetchColumn();
+    $total_products = (int)$pdo->query("SELECT COUNT(*) FROM products")->fetchColumn();
     $total_pages = max(1, (int)ceil($total_products / $limit));
     if ($page > $total_pages) {
         $page = $total_pages;
     }
 
     $offset = ($page - 1) * $limit;
-    $sql = "SELECT * FROM products $where_sql $order_sql LIMIT ? OFFSET ?";
+    $sql = "SELECT * FROM products ORDER BY id DESC LIMIT :LIMIT OFFSET :OFFSET";
     $stmt = $pdo->prepare($sql);
-    $query_params = array_merge($params, [$limit, $offset]);
-    $stmt->execute($query_params);
+    $stmt->execute([
+        ":LIMIT" => $limit,
+        ":OFFSET" => $offset
+    ]);
     $products = $stmt->fetchAll();
 } catch (PDOException $e) {
     error_log("Products fetch error: " . $e->getMessage() . "\n", 3, __DIR__ . "/error.log");
@@ -68,44 +41,10 @@ $categories = [
     'chairs'  => 'Chairs & Seating',
     'sofas'   => 'Sofas & Lounge',
     'tables'  => 'Tables & Desks',
-    'beds'    => 'Beds & Tatami'
+    'beds'    => 'Beds & Tatami',
 ];
 
-$sort_labels = [
-    'featured'   => 'Sort: Featured',
-    'price_asc'  => 'Price: Low to High',
-    'price_desc' => 'Price: High to Low',
-    'name_asc'   => 'Name: A to Z',
-];
-if (!array_key_exists($sort, $sort_labels)) {
-    $sort = 'featured';
-}
 
-function build_shop_url(array $overrides = []): string
-{
-    global $category, $search, $sort;
-    $query = array_merge([
-        'category' => $category,
-        'search'   => $search,
-        'sort'     => $sort,
-    ], $overrides);
-
-    if (($query['category'] ?? 'all') === 'all' || $query['category'] === '') {
-        unset($query['category']);
-    }
-    if (($query['search'] ?? '') === '') {
-        unset($query['search']);
-    }
-    if (($query['sort'] ?? 'featured') === 'featured') {
-        unset($query['sort']);
-    }
-    if (($query['page'] ?? 1) <= 1) {
-        unset($query['page']);
-    }
-
-    $qs = http_build_query($query);
-    return 'shop.php' . ($qs !== '' ? '?' . $qs : '');
-}
 ?>
 
 <!DOCTYPE html>
@@ -142,7 +81,7 @@ function build_shop_url(array $overrides = []): string
                     </p>
                 </div>
                 <div class="text-xs text-[#6E6359]">
-                    Showing <strong id="product-count" class="text-[#8A5A44] font-semibold"><?= count($products); ?></strong> curated atelier pieces
+                    Showing <strong id="product-count" class="text-[#8A5A44] font-semibold"><?= (int)$total_products; ?></strong> curated atelier pieces
                 </div>
             </div>
         </div>
@@ -150,58 +89,71 @@ function build_shop_url(array $overrides = []): string
 
     <!-- SHOPPING CONTROLS & FILTER BAR -->
     <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <div class="bg-[#F6F3EE] border border-[#C9C0B3] rounded-3xl p-4 sm:p-5 shadow-xl flex flex-col lg:flex-row items-stretch lg:i atems-center justify-between gap-4">
+        <div class="bg-[#F6F3EE] border border-[#C9C0B3] rounded-3xl p-4 sm:p-5 shadow-xl flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4">
 
             <!-- Category Filter Pills -->
+            <?php
+            $active_pill = 'font-semibold bg-[#8A5A44] text-[#F6F3EE] shadow-sm';
+            $unactive_pill = 'font-medium bg-[#DFD8CD] text-[#6E6359] hover:bg-[#D5CDC1] hover:text-[#362F2A] border border-[#C9C0B3]';
+            ?>
             <div class="flex items-center gap-2 overflow-x-auto pb-2 lg:pb-0 scrollbar-none" id="category-filters">
-                <?php
-                $filter_pills = array_merge(['all' => 'All Pieces'], $categories);
-                foreach ($filter_pills as $cat_key => $cat_label):
-                    $is_active = ($category === $cat_key);
-                    $pill_classes = $is_active
-                        ? 'bg-[#8A5A44] text-[#F6F3EE] font-semibold shadow-sm'
-                        : 'bg-[#DFD8CD] text-[#6E6359] hover:bg-[#D5CDC1] hover:text-[#362F2A] border border-[#C9C0B3] font-medium';
-                ?>
-                    <a href="<?= htmlspecialchars(build_shop_url(['category' => $cat_key, 'page' => 1])) ?>" class="filter-btn px-4 py-2 rounded-xl text-xs <?= $pill_classes ?> transition-colors whitespace-nowrap">
-                        <?= htmlspecialchars($cat_label) ?>
-                    </a>
-                <?php endforeach; ?>
+                <a href="shop.php?category=all" class="<?= $category == 'all' ? $active_pill : $unactive_pill ?> px-4 py-2 rounded-xl text-xs  transition-colors whitespace-nowrap">
+                    All Pieces
+                </a>
+                <a href="shop.php?category=chairs" class="<?= $category == 'chairs' ? $active_pill : $unactive_pill ?> px-4 py-2 rounded-xl text-xs transition-colors whitespace-nowrap">
+                    Chairs &amp; Seating
+                </a>
+                <a href="shop.php?category=sofas" class="<?= $category == 'sofas' ? $active_pill : $unactive_pill ?> px-4 py-2 rounded-xl text-xs transition-colors whitespace-nowrap">
+                    Sofas &amp; Lounge
+                </a>
+                <a href="shop.php?category=tables" class="<?= $category == 'tables' ? $active_pill : $unactive_pill ?> px-4 py-2 rounded-xl text-xs transition-colors whitespace-nowrap">
+                    Tables &amp; Desks
+                </a>
+                <a href="shop.php?category=beds" class="<?= $category == 'beds' ? $active_pill : $unactive_pill ?> px-4 py-2 rounded-xl text-xs transition-colors whitespace-nowrap">
+                    Beds &amp; Tatami
+                </a>
             </div>
 
             <!-- Search Input and Sort Dropdown -->
-            <form action="shop.php" method="GET" id="shop-filter-form" class="flex items-center gap-3">
-                <?php if ($category !== 'all' && $category !== ''): ?>
-                    <input type="hidden" name="category" value="<?= htmlspecialchars($category) ?>">
-                <?php endif; ?>
-
+            <div class="flex items-center gap-3">
                 <div class="relative flex-1 sm:w-64">
                     <i class="ri-search-line absolute left-3.5 top-1/2 -translate-y-1/2 text-[#6E6359] text-sm"></i>
-                    <input type="search" name="search" id="catalog-search" value="<?= htmlspecialchars($search) ?>" placeholder="Filter in catalog..." class="w-full pl-9 pr-3 py-2 bg-[#EDE8E0] border border-[#C9C0B3] rounded-xl text-xs text-[#362F2A] placeholder-[#6E6359] focus:outline-none focus:ring-1 focus:ring-[#8A5A44] focus:border-[#8A5A44]">
+                    <input type="text" id="catalog-search" placeholder="Filter in catalog..." class="w-full pl-9 pr-3 py-2 bg-[#EDE8E0] border border-[#C9C0B3] rounded-xl text-xs text-[#362F2A] placeholder-[#6E6359] focus:outline-none focus:ring-1 focus:ring-[#8A5A44] focus:border-[#8A5A44]">
                 </div>
 
                 <div class="relative" id="sort-dropdown-container">
                     <select id="catalog-sort" name="sort" aria-label="Sort products" class="hidden">
-                        <?php foreach ($sort_labels as $sort_val => $sort_text): ?>
-                            <option value="<?= htmlspecialchars($sort_val) ?>" <?= $sort === $sort_val ? 'selected' : '' ?>><?= htmlspecialchars($sort_text) ?></option>
-                        <?php endforeach; ?>
+                        <option value="featured">Sort: Featured</option>
+                        <option value="price_asc">Price: Low to High</option>
+                        <option value="price_desc">Price: High to Low</option>
+                        <option value="name_asc">Name: A to Z</option>
                     </select>
 
                     <button type="button" id="sort-dropdown-btn" class="pl-4 pr-8 py-2 bg-[#EDE8E0] border border-[#C9C0B3] rounded-xl text-xs font-medium text-[#362F2A] focus:outline-none focus:ring-1 focus:ring-[#8A5A44] focus:border-[#8A5A44] cursor-pointer flex items-center justify-between gap-2 whitespace-nowrap transition-all">
-                        <span id="sort-dropdown-label"><?= htmlspecialchars($sort_labels[$sort]) ?></span>
+                        <span id="sort-dropdown-label">Sort: Featured</span>
                         <i id="sort-dropdown-arrow" class="ri-arrow-down-s-line text-[#6E6359] text-sm transition-transform duration-200"></i>
                     </button>
 
                     <div id="sort-dropdown-menu" class="hidden absolute right-0 top-full mt-1.5 w-44 bg-[#F6F3EE] border border-[#C9C0B3] rounded-2xl shadow-xl overflow-hidden py-1.5 z-30">
-                        <?php foreach ($sort_labels as $sort_val => $sort_text): ?>
-                            <?php $is_selected_sort = ($sort === $sort_val); ?>
-                            <div data-value="<?= htmlspecialchars($sort_val) ?>" class="sort-option px-4 py-2 text-xs cursor-pointer transition-colors flex items-center justify-between <?= $is_selected_sort ? 'bg-[#8A5A44] text-[#F6F3EE] font-medium' : 'text-[#362F2A] hover:bg-[#DFD8CD]' ?>">
-                                <span><?= htmlspecialchars($sort_text) ?></span>
-                                <i class="ri-check-line text-xs check-icon <?= $is_selected_sort ? '' : 'hidden' ?>"></i>
-                            </div>
-                        <?php endforeach; ?>
+                        <div data-value="featured" class="sort-option px-4 py-2 text-xs cursor-pointer transition-colors flex items-center justify-between bg-[#8A5A44] text-[#F6F3EE] font-medium">
+                            <span>Sort: Featured</span>
+                            <i class="ri-check-line text-xs check-icon"></i>
+                        </div>
+                        <div data-value="price_asc" class="sort-option px-4 py-2 text-xs cursor-pointer transition-colors flex items-center justify-between text-[#362F2A] hover:bg-[#DFD8CD]">
+                            <span>Price: Low to High</span>
+                            <i class="ri-check-line text-xs check-icon hidden"></i>
+                        </div>
+                        <div data-value="price_desc" class="sort-option px-4 py-2 text-xs cursor-pointer transition-colors flex items-center justify-between text-[#362F2A] hover:bg-[#DFD8CD]">
+                            <span>Price: High to Low</span>
+                            <i class="ri-check-line text-xs check-icon hidden"></i>
+                        </div>
+                        <div data-value="name_asc" class="sort-option px-4 py-2 text-xs cursor-pointer transition-colors flex items-center justify-between text-[#362F2A] hover:bg-[#DFD8CD]">
+                            <span>Name: A to Z</span>
+                            <i class="ri-check-line text-xs check-icon hidden"></i>
+                        </div>
                     </div>
                 </div>
-            </form>
+            </div>
 
         </div>
     </section>
@@ -212,7 +164,7 @@ function build_shop_url(array $overrides = []): string
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8" id="product-grid">
                 <?php foreach ($products as $product): ?>
                     <?php $category_label = $categories[$product['category']] ?? ucfirst($product['category']); ?>
-                    <article class="product-card group bg-[#F6F3EE] rounded-3xl border border-[#C9C0B3] overflow-hidden transition-all duration-300 hover:shadow-xl hover:border-[#8A5A44] flex flex-col justify-between" data-category="<?= htmlspecialchars($category_label); ?>" data-price="<?= (int)$product['price']; ?>" data-name="<?= htmlspecialchars($product['name']); ?>">
+                    <article class="group bg-[#F6F3EE] rounded-3xl border border-[#C9C0B3] overflow-hidden transition-all duration-300 hover:shadow-xl hover:border-[#8A5A44] flex flex-col justify-between">
                         <div class="relative w-full aspect-[4/3] bg-[#EDE8E0] border-b border-[#C9C0B3] overflow-hidden flex items-center justify-center">
                             <?php if ((int)$product['stock'] > 0): ?>
                                 <span class="absolute top-3 left-3 z-10 inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-medium bg-[#DCE5DF] text-[#3F624D] border border-[#C6D6CB]">
@@ -254,7 +206,7 @@ function build_shop_url(array $overrides = []): string
                     <!-- Previous Buttons -->
                     <!-- This will appear as long as the current page is not the first page. -->
                     <?php if ($page > 1): ?>
-                        <a href="<?= htmlspecialchars(build_shop_url(['page' => $page - 1])) ?>" aria-label="Previous Page" class="w-10 h-10 rounded-xl border border-[#C9C0B3] text-[#6E6359] hover:bg-[#DFD8CD] hover:text-[#362F2A] bg-[#F6F3EE] flex items-center justify-center font-medium transition-colors">
+                        <a href="shop.php?page=<?= (int)$page - 1 ?>" aria-label="Previous Page" class="w-10 h-10 rounded-xl border border-[#C9C0B3] text-[#6E6359] hover:bg-[#DFD8CD] hover:text-[#362F2A] bg-[#F6F3EE] flex items-center justify-center font-medium transition-colors">
                             <i class="ri-arrow-left-s-line text-lg"></i>
                         </a>
                     <?php endif; ?>
@@ -265,7 +217,7 @@ function build_shop_url(array $overrides = []): string
                         <?php if ($num === $page): ?>
                             <span class="w-10 h-10 rounded-xl bg-[#8A5A44] text-[#F6F3EE] shadow-sm font-semibold flex items-center justify-center shadow-xs"><?= $num ?></span>
                         <?php else: ?>
-                            <a href="<?= htmlspecialchars(build_shop_url(['page' => $num])) ?>" class="w-10 h-10 rounded-xl border border-[#C9C0B3] text-[#6E6359] hover:bg-[#DFD8CD] hover:text-[#362F2A] bg-[#F6F3EE] flex items-center justify-center font-medium transition-colors"><?= $num ?></a>
+                            <a href="shop.php?page=<?= (int)$num ?>" class="w-10 h-10 rounded-xl border border-[#C9C0B3] text-[#6E6359] hover:bg-[#DFD8CD] hover:text-[#362F2A] bg-[#F6F3EE] flex items-center justify-center font-medium transition-colors"><?= $num ?></a>
                         <?php endif; ?>
                     <?php endfor; ?>
                     <!-- Pagination Buttons -->
@@ -273,7 +225,7 @@ function build_shop_url(array $overrides = []): string
                     <!-- Next Buttons -->
                     <!-- This will appear as long as the current page is not the last page -->
                     <?php if ($page < $total_pages): ?>
-                        <a href="<?= htmlspecialchars(build_shop_url(['page' => $page + 1])) ?>" aria-label="Next Page" class="w-10 h-10 rounded-xl border border-[#C9C0B3] text-[#6E6359] hover:bg-[#DFD8CD] hover:text-[#362F2A] bg-[#F6F3EE] flex items-center justify-center font-medium transition-colors">
+                        <a href="shop.php?page=<?= (int)$page + 1 ?>" aria-label="Next Page" class="w-10 h-10 rounded-xl border border-[#C9C0B3] text-[#6E6359] hover:bg-[#DFD8CD] hover:text-[#362F2A] bg-[#F6F3EE] flex items-center justify-center font-medium transition-colors">
                             <i class="ri-arrow-right-s-line text-lg"></i>
                         </a>
                     <?php endif; ?>
@@ -281,13 +233,8 @@ function build_shop_url(array $overrides = []): string
                 </div>
             <?php endif; ?>
         <?php else: ?>
-            <div class="text-center py-24 bg-[#F6F3EE] rounded-3xl border border-[#C9C0B3] space-y-4">
-                <p class="text-[#6E6359] text-base">No atelier pieces match your current selection.</p>
-                <?php if ($category !== 'all' || $search !== ''): ?>
-                    <a href="shop.php" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#8A5A44] hover:bg-[#704735] text-[#F6F3EE] text-xs font-semibold transition-colors">
-                        <span>Reset Filters</span>
-                    </a>
-                <?php endif; ?>
+            <div class="text-center py-24 bg-[#F6F3EE] rounded-3xl border border-[#C9C0B3]">
+                <p class="text-[#6E6359] text-base">No atelier pieces are available in the collection at the moment.</p>
             </div>
         <?php endif; ?>
     </main>
@@ -311,62 +258,6 @@ function build_shop_url(array $overrides = []): string
             })
         </script>
     <?php endif; ?>
-
-
-    <script>
-        document.addEventListener("DOMContentLoaded", () => {
-            const filterForm = document.getElementById("shop-filter-form");
-            const sortSelect = document.getElementById("catalog-sort");
-            const sortBtn = document.getElementById("sort-dropdown-btn");
-            const sortMenu = document.getElementById("sort-dropdown-menu");
-            const sortArrow = document.getElementById("sort-dropdown-arrow");
-            const sortLabel = document.getElementById("sort-dropdown-label");
-            const sortOptions = document.querySelectorAll(".sort-option");
-            const sortContainer = document.getElementById("sort-dropdown-container");
-
-            if (sortBtn && sortMenu) {
-                sortBtn.addEventListener("click", (e) => {
-                    e.stopPropagation();
-                    const isOpen = !sortMenu.classList.contains("hidden");
-                    sortMenu.classList.toggle("hidden", isOpen);
-                    if (sortArrow) sortArrow.classList.toggle("rotate-180", !isOpen);
-                });
-
-                sortOptions.forEach((opt) => {
-                    opt.addEventListener("click", (e) => {
-                        e.stopPropagation();
-                        const val = opt.getAttribute("data-value");
-                        const txt = opt.querySelector("span") ? opt.querySelector("span").textContent : opt.textContent;
-
-                        if (sortLabel) sortLabel.textContent = txt;
-                        sortMenu.classList.add("hidden");
-                        if (sortArrow) sortArrow.classList.remove("rotate-180");
-
-                        if (sortSelect && val) {
-                            sortSelect.value = val;
-                            if (filterForm) {
-                                filterForm.submit();
-                            }
-                        }
-                    });
-                });
-
-                document.addEventListener("click", (e) => {
-                    if (sortContainer && !sortContainer.contains(e.target)) {
-                        sortMenu.classList.add("hidden");
-                        if (sortArrow) sortArrow.classList.remove("rotate-180");
-                    }
-                });
-
-                document.addEventListener("keydown", (e) => {
-                    if (e.key === "Escape" && !sortMenu.classList.contains("hidden")) {
-                        sortMenu.classList.add("hidden");
-                        if (sortArrow) sortArrow.classList.remove("rotate-180");
-                    }
-                });
-            }
-        });
-    </script>
 </body>
 
 </html>
