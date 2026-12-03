@@ -23,7 +23,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['subscribe'])) {
 }
 
 ?>
-<!-- GLOBAL STOREFRONT FOOTER (Smoked Walnut) -->
+<!-- GLOBAL STOREFRONT FOOTER -->
 <footer class="bg-[#4A4038] border-t border-[#3A322B] pt-16 pb-12 text-[#F6F3EE]">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-12 pb-16 border-b border-[#3A322B]">

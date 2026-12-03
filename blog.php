@@ -16,14 +16,13 @@ $current_page = max(1, (int)($_GET['page'] ?? ''));
 $blogs = [];
 
 try {
-    $sql = "SELECT COUNT(*) FROM blogs";
-    $stmt = $pdo->query($sql);
-    $total_blogs = (int)$stmt->fetchColumn();
+    $total_blogs = (int)$pdo->query("SELECT COUNT(*) FROM blogs")->fetchColumn();
     $total_pages = max(1, (int)ceil($total_blogs / $limit));
     if ($current_page > $total_pages) {
         $current_page = $total_pages;
     }
 
+    // This decides how many blogs will be skipped when retrieved from the database.
     $offset = ($current_page - 1) * $limit;
     $sql = "SELECT * FROM blogs ORDER BY id DESC LIMIT :limit OFFSET :offset";
     $stmt = $pdo->prepare($sql);

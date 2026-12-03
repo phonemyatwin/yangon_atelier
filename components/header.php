@@ -1,30 +1,8 @@
 <?php
-
-/**
- * ============================================================================
- * YANGON ATELIER BACKEND INSTRUCTION GUIDELINE - GLOBAL STOREFRONT HEADER
- * ============================================================================
- * FILE: components/header.php
- * 
- * BACKEND LOGIC REQUIREMENTS:
- * 1. Current Active Page Detection:
- *    - Determine active page via basename($_SERVER['PHP_SELF']) to conditionally
- *      apply active CSS classes to nav links.
- * 
- * 2. User Authentication State:
- *    - Check if client is logged in via isset($_SESSION['user_id']) or $_SESSION['username'].
- *    - If authenticated: Display client username / avatar and link to logout.
- *    - If guest: Display login link pointing to login.php.
- * 
- * 3. Search Form Handler:
- *    - Search form submits to 'shop.php' using method="GET".
- *    - Query parameter is 'search' (e.g., shop.php?search=walnut).
- * ============================================================================
- */
 require_once __DIR__ . '/functions.php';
 
 // $_SERVER['PHP_SELF'] returns the current path that the user visited. 
-// For example if you visited https://localhost/yangon_atelier/shop.php, it would return /yangon_atelier/shop.php.
+// For example if you visit http://localhost/yangon_atelier/shop.php, it will return /yangon_atelier/shop.php.
 // basename() is the built-in function that strips away all folder paths and give you the final filename which is shop.php in the above example.
 $current_page = basename($_SERVER['PHP_SELF']) ?? 'index.php';
 ?>

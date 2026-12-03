@@ -1,7 +1,7 @@
 <?php
 
 // $_SERVER['PHP_SELF'] returns the current path that the user visited. 
-// For example if you visited https://localhost/yangon_atelier/shop.php, it would return /yangon_atelier/shop.php.
+// For example if you visit http://localhost/yangon_atelier/shop.php, it will return /yangon_atelier/shop.php.
 // basename() is the built-in function that strips away all folder paths and give you the final filename which is shop.php in the above example.
 $current_page = basename($_SERVER['PHP_SELF'] ?? 'index.php');
 
@@ -9,7 +9,7 @@ $current_page = basename($_SERVER['PHP_SELF'] ?? 'index.php');
 <!-- Mobile Drawer Backdrop Overlay -->
 <div id="mobile-backdrop" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden opacity-0 transition-opacity duration-300"></div>
 
-<!-- Mobile Off-Canvas Drawer (Raw Linen Surface) -->
+<!-- Mobile Off-Canvas Drawer -->
 <nav id="mobile-drawer" class="fixed top-0 right-0 bottom-0 w-80 max-w-[85vw] bg-[#F6F3EE] border-l border-[#C9C0B3] z-50 shadow-2xl transform translate-x-full transition-transform duration-300 ease-in-out flex flex-col justify-between p-6 overflow-y-auto">
     <div>
         <!-- Drawer Header -->

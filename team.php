@@ -8,6 +8,9 @@ require_once __DIR__ . '/components/session_check.php';
 // Connect database
 require_once __DIR__ . '/components/connection.php';
 
+// I can easily retrieve team data from database and display them with foreach loop.
+// But I didn't do it as there are a lot more texts that are specific to each team member but are not stored in the database.
+// That's the only reason I make this page static. 
 ?>
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
@@ -291,7 +294,7 @@ require_once __DIR__ . '/components/connection.php';
             </div>
         </section>
 
-        <!-- 3. THE ATELIER GUILD OATH / WORKSHOP MANIFESTO (Smoked Walnut) -->
+        <!-- 3. THE ATELIER GUILD OATH / WORKSHOP MANIFESTO -->
         <section class="rounded-3xl bg-[#4A4038] text-[#F6F3EE] border border-[#3A322B] p-8 sm:p-12 lg:p-16 text-center space-y-8 shadow-xl relative overflow-hidden">
             <div class="max-w-2xl mx-auto space-y-3">
                 <span class="text-xs uppercase tracking-[0.25em] text-[#E8DDD6] font-semibold">The Atelier Oath</span>
