@@ -178,7 +178,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['create'])) {
                                     <!-- Hidden Input for Form Submission (stores the value e.g. 'chairs') -->
                                     <input type="hidden" name="category" id="category-input" value="<?= htmlspecialchars($selected_value) ?>">
 
-                                    <!-- Dropdown Trigger Button -->Sculptural Lounge Armchair
+                                    <!-- Dropdown Trigger Button -->
                                     <button type="button" id="category-button" class="w-full px-4 py-3 bg-[#EDE8E0] border border-[#C9C0B3] rounded-xl text-[#362F2A] text-sm focus:outline-none focus:ring-1 focus:ring-[#8A5A44] focus:border-[#8A5A44] cursor-pointer transition-all flex items-center justify-between text-left">
                                         <span id="category-selected-text"><?= htmlspecialchars($selected_label) ?></span>
                                         <i id="category-arrow" class="ri-arrow-down-s-line text-[#6E6359] text-base transition-transform duration-200"></i>
