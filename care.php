@@ -4,6 +4,10 @@ require_once __DIR__ . '/components/session_start.php';
 
 // Connect database
 require_once __DIR__ . '/components/connection.php';
+
+// Functions
+require_once __DIR__ . '/components/functions.php';
+
 ?>
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">

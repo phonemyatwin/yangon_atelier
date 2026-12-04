@@ -11,6 +11,9 @@ if (isset($_SESSION['user'])) {
 // Connect database
 require_once __DIR__ . '/components/connection.php';
 
+// Functions
+require_once __DIR__ . '/components/functions.php';
+
 $error = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['login'])) {

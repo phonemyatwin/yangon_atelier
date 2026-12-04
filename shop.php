@@ -9,6 +9,9 @@ require_once __DIR__ . '/components/session_check.php';
 // Connect database
 require_once __DIR__ . '/components/connection.php';
 
+// Functions
+require_once __DIR__ . '/components/functions.php';
+
 $error = '';
 $limit = 8;
 $products = [];
@@ -181,10 +184,10 @@ try {
 
                 <!-- Sort Feature Dropdown -->
                 <div class="relative" id="sort-dropdown-container">
-            
+
                     <!-- Hidden Input for Sort options -->
                     <input type="hidden" name="sort" id="catalog-sort" value="<?= htmlspecialchars($sort) ?>">
-                    
+
                     <!-- Sort Button -->
                     <button type="button" id="sort-dropdown-btn" class="px-4 py-2 bg-[#EDE8E0] border border-[#C9C0B3] rounded-xl text-xs font-medium text-[#362F2A] focus:outline-none focus:ring-1 focus:ring-[#8A5A44] focus:border-[#8A5A44] cursor-pointer flex items-center justify-between gap-2 whitespace-nowrap transition-all">
                         <span id="sort-dropdown-label"><?= htmlspecialchars($sort_labels[$sort] ?? $sort_labels["featured"]) ?></span>

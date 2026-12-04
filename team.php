@@ -8,6 +8,9 @@ require_once __DIR__ . '/components/session_check.php';
 // Connect database
 require_once __DIR__ . '/components/connection.php';
 
+// Functions
+require_once __DIR__ . '/components/functions.php';
+
 // I can easily retrieve team data from database and display them with foreach loop.
 // But I didn't do it as there are a lot more texts that are specific to each team member but are not stored in the database.
 // That's the only reason I make this page static. 

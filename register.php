@@ -11,11 +11,16 @@ if (isset($_SESSION['user'])) {
 // Connect database
 require_once __DIR__ . '/components/connection.php';
 
+// Functions
+require_once __DIR__ . '/components/functions.php';
+
 $errors = [];
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['register'])) {
     $name = trim($_POST['name'] ?? '');
     $email = strtolower(trim($_POST['email'] ?? ''));
+    $raw_number = trim($_POST['number'] ?? '');
+    $phone = '';
     $password = $_POST['password'] ?? '';
     $confirm_password = $_POST['confirm_password'] ?? '';
 
@@ -39,6 +44,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['register'])) {
         }
     }
 
+    // Phone number check
+    if (empty($raw_number)) {
+        $errors['phone'] = 'Phone number is required.';
+    } else if (!phone_number($raw_number)) {
+        $errors['phone'] = 'Please enter a valid phone number (e.g. 09 973 383 719).';
+    }
+
     // Check password
     if (empty($password)) {
         $errors['password'] = 'Password is required.';
@@ -56,12 +68,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['register'])) {
     // Approve registration
     if (empty($errors)) {
         try {
+            $phone = phone_number($raw_number);
             $hashed_password = password_hash($password, PASSWORD_DEFAULT);
-            $sql = 'INSERT INTO users(name, email, password) VALUES(:name, :email, :password)';
+            $sql = 'INSERT INTO users(name, email, phone, password) VALUES(:name, :email, :phone, :password)';
             $stmt = $pdo->prepare($sql);
             $stmt->execute([
                 ':name' => $name,
                 ':email' => $email,
+                ':phone' => $phone,
                 ':password' => $hashed_password
             ]);
             $_SESSION['success'] = 'Account created successfully! Please sign in.';
@@ -142,6 +156,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['register'])) {
                         <div class="relative">
                             <i class="ri-mail-line absolute left-4 top-1/2 -translate-y-1/2 text-[#6E6359] text-base"></i>
                             <input type="email" id="email" name="email" value="<?= htmlspecialchars($email ?? '') ?>" placeholder="client@domain.com" class="w-full pl-11 pr-4 py-3 bg-[#EDE8E0] border border-[#C9C0B3] rounded-xl text-[#362F2A] text-sm placeholder-[#8C7D6B] focus:outline-none focus:ring-1 focus:ring-[#8A5A44] focus:border-[#8A5A44] transition-all">
+                        </div>
+                    </div>
+
+                    <!-- Phone -->
+                    <div class="space-y-2">
+                        <label for="number" class="block text-xs font-semibold uppercase tracking-wider text-[#362F2A]">
+                            Phone Number <span class="text-rose-600">*</span>
+                        </label>
+                        <div class="relative">
+                            <i class="ri-phone-line absolute left-4 top-1/2 -translate-y-1/2 text-[#6E6359] text-base"></i>
+                            <input type="tel" id="number" name="number" value="<?= htmlspecialchars($raw_number ?? $number ?? '') ?>" placeholder="09 973 383 719" class="w-full pl-11 pr-4 py-3 bg-[#EDE8E0] border border-[#C9C0B3] rounded-xl text-[#362F2A] text-sm placeholder-[#8C7D6B] focus:outline-none focus:ring-1 focus:ring-[#8A5A44] focus:border-[#8A5A44] transition-all">
                         </div>
                     </div>
 

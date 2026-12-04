@@ -1,6 +1,5 @@
 <?php
 
-$errors = [];
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['subscribe'])) {
     $email = strtolower(trim($_POST['email']));
 

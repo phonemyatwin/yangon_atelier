@@ -8,6 +8,9 @@ require_once __DIR__ . '/components/session_check.php';
 // Connect database
 require_once __DIR__ . '/../components/connection.php';
 
+// Funtions
+require_once __DIR__ . '/../components/functions.php';
+
 $where = "";
 $params = [];
 $search = trim($_GET['search'] ?? "");
@@ -109,8 +112,8 @@ try {
                                             </td>
                                             <td class="py-4 px-6">
                                                 <?php if (!empty($user['email'])): ?>
-                                                    <a href="mailto:<?= htmlspecialchars($user['email']); ?>" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#C9C0B3] bg-[#DFD8CD] hover:bg-[#8A5A44] hover:text-[#F6F3EE] hover:border-[#8A5A44] text-[#362F2A] font-mono text-xs font-semibold transition-colors">
-                                                        <i class="ri-mail-line"></i>
+                                                    <a href="mailto:<?= htmlspecialchars($user['email']); ?>" class="group inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#EDE8E0]/70 hover:bg-[#DFD8CD]/70 border border-[#C9C0B3]/60 hover:border-[#8A5A44]/40 text-[#6E6359] hover:text-[#362F2A] font-mono text-[11px] font-normal transition-all">
+                                                        <i class="ri-mail-line text-[#8A5A44]/80 group-hover:text-[#8A5A44] transition-colors"></i>
                                                         <span><?= htmlspecialchars($user['email']); ?></span>
                                                     </a>
                                                 <?php else: ?>
@@ -119,8 +122,8 @@ try {
                                             </td>
                                             <td class="py-4 px-6 text-right">
                                                 <?php if (!empty($user['phone'])): ?>
-                                                    <a href="tel:<?= htmlspecialchars($user['phone']); ?>" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#C9C0B3] bg-[#DFD8CD] hover:bg-[#8A5A44] hover:text-[#F6F3EE] hover:border-[#8A5A44] text-[#362F2A] font-mono text-xs font-semibold transition-colors">
-                                                        <i class="ri-phone-line"></i>
+                                                    <a href="tel:<?= htmlspecialchars($user['phone']); ?>" class="group inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#EDE8E0]/70 hover:bg-[#DFD8CD]/70 border border-[#C9C0B3]/60 hover:border-[#8A5A44]/40 text-[#6E6359] hover:text-[#362F2A] font-mono text-[11px] font-normal transition-all">
+                                                        <i class="ri-phone-line text-[#8A5A44]/80 group-hover:text-[#8A5A44] transition-colors"></i>
                                                         <span><?= htmlspecialchars($user['phone']); ?></span>
                                                     </a>
                                                 <?php else: ?>

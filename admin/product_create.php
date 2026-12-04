@@ -8,6 +8,9 @@ require_once __DIR__ . '/components/session_check.php';
 // Connect database
 require_once __DIR__ . '/../components/connection.php';
 
+// Funtions
+require_once __DIR__ . '/../components/functions.php';
+
 $categories = [
     'chairs'  => 'Chairs & Seating',
     'sofas'   => 'Sofas & Lounge',

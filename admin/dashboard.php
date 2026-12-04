@@ -8,6 +8,9 @@ require_once __DIR__ . '/components/session_check.php';
 // Connect database
 require_once __DIR__ . '/../components/connection.php';
 
+// Funtions
+require_once __DIR__ . '/../components/functions.php';
+
 $sql = 'SELECT * FROM contacts ORDER BY id DESC LIMIT 10';
 $stmt = $pdo->query($sql);
 $contacts = $stmt->fetchAll();

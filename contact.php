@@ -5,6 +5,9 @@ require_once __DIR__ . '/components/session_start.php';
 // Connect database
 require_once __DIR__ . '/components/connection.php';
 
+// Functions
+require_once __DIR__ . '/components/functions.php';
+
 $errors = [];
 $success = '';
 if (isset($_GET['inquiry'])) {
@@ -14,7 +17,6 @@ if (isset($_GET['inquiry'])) {
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['send'])) {
     $name = trim($_POST['name'] ?? '');
     $raw_number = trim($_POST['number'] ?? '');
-    $number = '';
     $email = strtolower(trim($_POST['email'] ?? ''));
     $message = trim($_POST['message'] ?? '');
 
@@ -23,8 +25,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['send'])) {
         $errors['contact_form'] = 'All fields are required. Please complete the form.';
     } else {
         // Phone number check
-        $number = phone_number($raw_number);
-        if (!$number) {
+        if (!phone_number($raw_number)) {
             $errors['number'] = 'Please enter a valid phone number (e.g. 09 973 383 719).';
         }
 
@@ -36,6 +37,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['send'])) {
 
     if (empty($errors)) {
         try {
+            $number = phone_number($raw_number);
             $sql = 'INSERT INTO contacts(name, number, email, message) VALUES(:name, :number, :email, :message)';
             $stmt = $pdo->prepare($sql);
             $stmt->execute([
