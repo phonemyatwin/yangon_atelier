@@ -8,12 +8,24 @@ require_once __DIR__ . '/components/session_check.php';
 // Connect database
 require_once __DIR__ . '/../components/connection.php';
 
+$where = "";
+$params = [];
+$search = trim($_GET["search"] ?? "");
+if ($search !== "") {
+    $where = "WHERE name LIKE :search_name OR position LIKE :search_position";
+    $params = [
+        ":search_name" => "%$search%",
+        ":search_position" => "%$search%",
+    ];
+}
+
 $error = '';
 $members = [];
 
 try {
-    $sql = 'SELECT * FROM team';
-    $stmt = $pdo->query($sql);
+    $sql = "SELECT * FROM team $where";
+    $stmt = $pdo->prepare($sql);
+    $stmt->execute($params);
     $members = $stmt->fetchAll();
 } catch (PDOException $e) {
     error_log('Team fetch error: ' . $e->getMessage() . "\n", 3, __DIR__ . '/../error.log');
@@ -65,7 +77,9 @@ try {
                         </div>
                         <div class="relative sm:w-64">
                             <i class="ri-search-line absolute left-3 top-1/2 -translate-y-1/2 text-[#6E6359] text-xs"></i>
-                            <input type="text" placeholder="Search team..." class="w-full pl-8 pr-3 py-1.5 bg-[#EDE8E0] border border-[#C9C0B3] rounded-lg text-xs text-[#362F2A] placeholder-[#6E6359] focus:outline-none focus:ring-1 focus:ring-[#8A5A44]">
+                            <form action="" method="get">
+                                <input type="search" name="search" placeholder="Search members by name or role..." class="w-full pl-8 pr-3 py-1.5 bg-[#EDE8E0] border border-[#C9C0B3] rounded-lg text-xs text-[#362F2A] placeholder-[#6E6359] focus:outline-none focus:ring-1 focus:ring-[#8A5A44]">
+                            </form>
                         </div>
                     </div>
 
@@ -86,7 +100,7 @@ try {
                                     <?php foreach ($members as $member): ?>
                                         <!-- Member 1 -->
                                         <tr class="hover:bg-[#DFD8CD]/40 transition-colors">
-                                            <td class="py-4 px-6 text-[#6E6359]">#<?= htmlspecialchars($member['id']); ?></td>
+                                            <td class="py-4 px-6 text-[#6E6359]">#<?= (int)$member['id']; ?></td>
                                             <td class="py-4 px-6">
                                                 <div class="w-10 h-10 rounded-full bg-[#EDE8E0] border border-[#C9C0B3] overflow-hidden">
                                                     <img src="../media/<?= htmlspecialchars($member['image']); ?>" alt="<?= htmlspecialchars($member['name']); ?>" class="w-full h-full object-cover">

@@ -8,6 +8,18 @@ require_once __DIR__ . '/components/session_check.php';
 // Connect database
 require_once __DIR__ . '/../components/connection.php';
 
+$where = '';
+$params = [];
+$search = trim($_GET['search'] ?? '');
+if ($search !== '') {
+    $where = "WHERE name LIKE :search_name OR category LIKE :search_category OR description LIKE :search_description";
+    $params = [
+        ":search_name" => "%$search%",
+        ":search_category" => "%$search%",
+        ":search_description" => "%$search%",
+    ];
+}
+
 $categories = [
     'chairs' => 'Chairs & Seating',
     'sofas' => 'Sofas & Lounge',
@@ -19,8 +31,9 @@ $categories = [
 $products = [];
 $error = '';
 try {
-    $sql = 'SELECT * FROM products ORDER BY id DESC';
-    $stmt = $pdo->query($sql);
+    $sql = "SELECT * FROM products $where ORDER BY id DESC";
+    $stmt = $pdo->prepare($sql);
+    $stmt->execute($params);
     $products = $stmt->fetchAll();
 } catch (PDOException $e) {
     error_log('Product fetch error: ' . $e->getMessage() . "\n", 3, __DIR__ . '/../error.log');
@@ -73,7 +86,9 @@ try {
                         </div>
                         <div class="relative sm:w-64">
                             <i class="ri-search-line absolute left-3 top-1/2 -translate-y-1/2 text-[#6E6359] text-xs"></i>
-                            <input type="text" placeholder="Search catalog..." class="w-full pl-8 pr-3 py-1.5 bg-[#EDE8E0] border border-[#C9C0B3] rounded-lg text-xs text-[#362F2A] placeholder-[#6E6359] focus:outline-none focus:ring-1 focus:ring-[#8A5A44]">
+                            <form action="" method="get">
+                                <input type="search" name="search" placeholder="Search catalog..." class="w-full pl-8 pr-3 py-1.5 bg-[#EDE8E0] border border-[#C9C0B3] rounded-lg text-xs text-[#362F2A] placeholder-[#6E6359] focus:outline-none focus:ring-1 focus:ring-[#8A5A44]">
+                            </form>
                         </div>
                     </div>
 

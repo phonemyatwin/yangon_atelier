@@ -8,11 +8,23 @@ require_once __DIR__ . '/components/session_check.php';
 // Connect database
 require_once __DIR__ . '/../components/connection.php';
 
+$where = "";
+$params = [];
+$search = trim($_GET['search'] ?? "");
+if ($search !== "") {
+    $where = "WHERE name LIKE :search_name OR email LIKE :search_email";
+    $params = [
+        ":search_name" => "%$search%",
+        ":search_email" => "%$search%",
+    ];
+}
+
 $admins = [];
-$error = '';
+$error = "";
 try {
-    $sql = 'SELECT * FROM admins';
-    $stmt = $pdo->query($sql);
+    $sql = "SELECT * FROM admins $where";
+    $stmt = $pdo->prepare($sql);
+    $stmt->execute($params);
     $admins = $stmt->fetchAll();
 } catch (PDOException $e) {
     error_log('Admins fetch error: ' . $e->getMessage() . "\n", 3, __DIR__ . '/../error.log');
@@ -64,7 +76,9 @@ try {
                         </div>
                         <div class="relative sm:w-64">
                             <i class="ri-search-line absolute left-3 top-1/2 -translate-y-1/2 text-[#6E6359] text-xs"></i>
-                            <input type="text" placeholder="Search admins by name or email..." class="w-full pl-8 pr-3 py-1.5 bg-[#EDE8E0] border border-[#C9C0B3] rounded-lg text-xs text-[#362F2A] placeholder-[#6E6359] focus:outline-none focus:ring-1 focus:ring-[#8A5A44]">
+                            <form action="" method="get">
+                                <input type="search" name="search" placeholder="Search admins by name or email..." class="w-full pl-8 pr-3 py-1.5 bg-[#EDE8E0] border border-[#C9C0B3] rounded-lg text-xs text-[#362F2A] placeholder-[#6E6359] focus:outline-none focus:ring-1 focus:ring-[#8A5A44]">
+                            </form>
                         </div>
                     </div>
 

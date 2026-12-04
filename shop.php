@@ -1,3 +1,4 @@
+<!-- Among the other pages, this one is the most time-consuming work to implement new features. -->
 <?php
 // Initialize session
 require_once __DIR__ . '/components/session_start.php';
@@ -39,8 +40,9 @@ if ($category !== '' && $category !== 'all') {
 $search   = trim($_GET['search'] ?? '');
 
 if ($search !== '') {
-    $where[] = "(name LIKE :search_name OR description LIKE :search_desc)";
+    $where[] = "(name LIKE :search_name OR category LIKE :search_category OR description LIKE :search_desc)";
     $params[":search_name"] = "%{$search}%";
+    $params[":search_category"] = "%{$search}%";
     $params[":search_desc"] = "%{$search}%";
 }
 

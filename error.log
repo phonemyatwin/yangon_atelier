@@ -1,0 +1,19 @@
+Admins fetch error: SQLSTATE[HY093]: Invalid parameter number
+Admins fetch error: SQLSTATE[HY093]: Invalid parameter number
+Admins fetch error: SQLSTATE[HY093]: Invalid parameter number
+Admins fetch error: SQLSTATE[HY093]: Invalid parameter number
+Admins fetch error: SQLSTATE[HY093]: Invalid parameter number
+Admins fetch error: SQLSTATE[HY093]: Invalid parameter number
+Admins fetch error: SQLSTATE[HY093]: Invalid parameter number
+Admins fetch error: SQLSTATE[HY093]: Invalid parameter number
+Admins fetch error: SQLSTATE[HY093]: Invalid parameter number
+Admins fetch error: SQLSTATE[HY093]: Invalid parameter number
+Admins fetch error: SQLSTATE[HY093]: Invalid parameter number
+Team fetch error: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'role' in 'where clause'
+Team fetch error: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'role' in 'where clause'
+Team fetch error: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'role' in 'where clause'
+Team fetch error: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'role' in 'where clause'
+Team fetch error: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'role' in 'where clause'
+Team fetch error: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'role' in 'where clause'
+Contacts fetch error: SQLSTATE[HY093]: Invalid parameter number
+Contacts fetch error: SQLSTATE[HY093]: Invalid parameter number

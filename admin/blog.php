@@ -8,12 +8,26 @@ require_once __DIR__ . '/components/session_check.php';
 // Connect database
 require_once __DIR__ . '/../components/connection.php';
 
+$where = "";
+$params = [];
+$search = trim($_GET["search"] ?? "");
+if ($search !== "") {
+    $where = "WHERE title LIKE :search_title OR author LIKE :search_author OR content LIKE :search_content OR category LIKE :search_category";
+    $params = [
+        ":search_title" => "%$search%",
+        ":search_author" => "%$search%",
+        ":search_content" => "%$search%",
+        ":search_category" => "%$search%",
+    ];
+}
+
 $blogs = [];
 $error = '';
 
 try {
-    $sql = 'SELECT * FROM blogs ORDER BY id DESC';
-    $stmt = $pdo->query($sql);
+    $sql = "SELECT * FROM blogs $where ORDER BY id DESC";
+    $stmt = $pdo->prepare($sql);
+    $stmt->execute($params);
     $blogs = $stmt->fetchAll();
 } catch (PDOException $e) {
     error_log('Blog fetch error: ' . $e->getMessage() . "\n", 3, __DIR__ . '/../error.log');
@@ -65,7 +79,9 @@ try {
                         </div>
                         <div class="relative sm:w-64">
                             <i class="ri-search-line absolute left-3 top-1/2 -translate-y-1/2 text-[#6E6359] text-xs"></i>
-                            <input type="text" placeholder="Search articles..." class="w-full pl-8 pr-3 py-1.5 bg-[#EDE8E0] border border-[#C9C0B3] rounded-lg text-xs text-[#362F2A] placeholder-[#6E6359] focus:outline-none focus:ring-1 focus:ring-[#8A5A44]">
+                            <form action="" method="get">
+                                <input type="search" name="search" placeholder="Search articles..." class="w-full pl-8 pr-3 py-1.5 bg-[#EDE8E0] border border-[#C9C0B3] rounded-lg text-xs text-[#362F2A] placeholder-[#6E6359] focus:outline-none focus:ring-1 focus:ring-[#8A5A44]">
+                            </form>
                         </div>
                     </div>
 
