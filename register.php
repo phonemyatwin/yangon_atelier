@@ -148,6 +148,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['register'])) {
                         </div>
                     </div>
 
+                    <!-- <div class="grid grid-cols-1 sm:grid-cols-2 gap-4"> -->
                     <!-- Email Field -->
                     <div class="space-y-1.5">
                         <label for="email" class="block text-xs font-semibold uppercase tracking-wider text-[#362F2A]">
@@ -160,7 +161,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['register'])) {
                     </div>
 
                     <!-- Phone -->
-                    <div class="space-y-2">
+                    <div class="space-y-1.5">
                         <label for="number" class="block text-xs font-semibold uppercase tracking-wider text-[#362F2A]">
                             Phone Number <span class="text-rose-600">*</span>
                         </label>
@@ -169,6 +170,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['register'])) {
                             <input type="tel" id="number" name="number" value="<?= htmlspecialchars($raw_number ?? $number ?? '') ?>" placeholder="09 973 383 719" class="w-full pl-11 pr-4 py-3 bg-[#EDE8E0] border border-[#C9C0B3] rounded-xl text-[#362F2A] text-sm placeholder-[#8C7D6B] focus:outline-none focus:ring-1 focus:ring-[#8A5A44] focus:border-[#8A5A44] transition-all">
                         </div>
                     </div>
+                    <!-- </div> -->
 
                     <!-- Password Fields Grid -->
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
