@@ -107,7 +107,16 @@ try {
                                                     </div>
                                                 </div>
                                             </td>
-                                            <td class="py-4 px-6 text-[#6E6359] font-mono text-xs"><?= htmlspecialchars($user['email']); ?></td>
+                                            <td class="py-4 px-6">
+                                                <?php if (!empty($user['email'])): ?>
+                                                    <a href="mailto:<?= htmlspecialchars($user['email']); ?>" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#C9C0B3] bg-[#DFD8CD] hover:bg-[#8A5A44] hover:text-[#F6F3EE] hover:border-[#8A5A44] text-[#362F2A] font-mono text-xs font-semibold transition-colors">
+                                                        <i class="ri-mail-line"></i>
+                                                        <span><?= htmlspecialchars($user['email']); ?></span>
+                                                    </a>
+                                                <?php else: ?>
+                                                    <span class="text-[#8C7D6B]">—</span>
+                                                <?php endif; ?>
+                                            </td>
                                             <td class="py-4 px-6 text-right">
                                                 <?php if (!empty($user['phone'])): ?>
                                                     <a href="tel:<?= htmlspecialchars($user['phone']); ?>" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#C9C0B3] bg-[#DFD8CD] hover:bg-[#8A5A44] hover:text-[#F6F3EE] hover:border-[#8A5A44] text-[#362F2A] font-mono text-xs font-semibold transition-colors">

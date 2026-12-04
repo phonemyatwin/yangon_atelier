@@ -77,7 +77,7 @@ try {
                         <div class="relative sm:w-64">
                             <i class="ri-search-line absolute left-3 top-1/2 -translate-y-1/2 text-[#6E6359] text-xs"></i>
                             <form action="" method="get">
-                                <input type="search" name="search" placeholder="Search admins by name or email" class="w-full pl-8 pr-3 py-1.5 bg-[#EDE8E0] border border-[#C9C0B3] rounded-lg text-xs text-[#362F2A] placeholder-[#6E6359] focus:outline-none focus:ring-1 focus:ring-[#8A5A44]">
+                                <input type="search" name="search" placeholder="Search by name or email" class="w-full pl-8 pr-3 py-1.5 bg-[#EDE8E0] border border-[#C9C0B3] rounded-lg text-xs text-[#362F2A] placeholder-[#6E6359] focus:outline-none focus:ring-1 focus:ring-[#8A5A44]">
                             </form>
                         </div>
                     </div>
@@ -111,7 +111,16 @@ try {
                                                     </div>
                                                 </div>
                                             </td>
-                                            <td class="py-4 px-6 text-[#6E6359] font-mono text-xs"><?= htmlspecialchars($admin['email']); ?></td>
+                                            <td class="py-4 px-6">
+                                                <?php if (!empty($admin['email'])): ?>
+                                                    <a href="mailto:<?= htmlspecialchars($admin['email']); ?>" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#C9C0B3] bg-[#DFD8CD] hover:bg-[#8A5A44] hover:text-[#F6F3EE] hover:border-[#8A5A44] text-[#362F2A] font-mono text-xs font-semibold transition-colors">
+                                                        <i class="ri-mail-line"></i>
+                                                        <span><?= htmlspecialchars($admin['email']); ?></span>
+                                                    </a>
+                                                <?php else: ?>
+                                                    <span class="text-[#8C7D6B]">—</span>
+                                                <?php endif; ?>
+                                            </td>
                                             <td class="py-4 px-6">
                                                 <?php if ((int)$_SESSION['admin']['id'] === (int)$admin['id']): ?>
                                                     <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold text-[#3F624D] bg-[#DCE5DF] border border-[#C6D6CB]">
