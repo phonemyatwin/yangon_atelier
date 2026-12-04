@@ -75,7 +75,7 @@ try {
                 <div class="bg-[#F6F3EE] rounded-3xl border border-[#C9C0B3] overflow-hidden shadow-xs">
                     <div class="p-5 border-b border-[#C9C0B3] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                         <div class="text-xs text-[#6E6359]">
-                            Showing <strong><?= count($admins); ?></strong> registered account
+                            Showing <strong><?= count($admins); ?></strong> registered account<?= count($admins) === 1 ? '' : 's'; ?>
                         </div>
                         <div class="relative sm:w-64">
                             <i class="ri-search-line absolute left-3 top-1/2 -translate-y-1/2 text-[#6E6359] text-xs"></i>

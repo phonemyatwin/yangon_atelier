@@ -114,7 +114,7 @@ require_once __DIR__ . '/components/functions.php';
                             <span>Request Architectural Consultation</span>
                             <i class="ri-arrow-right-line"></i>
                         </a>
-                        <a href="#" aria-label="LinkedIn Profile" class="w-10 h-10 rounded-xl bg-[#DFD8CD] hover:bg-[#8A5A44] text-[#362F2A] hover:text-[#F6F3EE] border border-[#C9C0B3] flex items-center justify-center transition-colors">
+                        <a href="https://www.linkedin.com/in/phone-myat-win-4a2253416" target="_blank" aria-label="LinkedIn Profile" class="w-10 h-10 rounded-xl bg-[#DFD8CD] hover:bg-[#8A5A44] text-[#362F2A] hover:text-[#F6F3EE] border border-[#C9C0B3] flex items-center justify-center transition-colors">
                             <i class="ri-linkedin-box-line text-lg"></i>
                         </a>
                     </div>

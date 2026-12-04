@@ -36,12 +36,12 @@ if (!$blog) {
 }
 
 // Paragraph parsing
-$paragraphs = explode("\n\n", $blog["content"] ?? "");
-$paragraphs = array_map("trim", $paragraphs);
-$paragraphs = array_filter($paragraphs);
-if (empty($paragraphs) && !empty($blog['content'])) {
-    $paragraphs = [trim($blog['content'])];
-}
+$content = str_replace(["\r\n", "\r"], "\n", $blog["content"] ?? "");
+$paragraphs = preg_split('/\n\s*\n/', trim($content)) ?: [];
+$paragraphs = array_values(array_filter(
+    array_map("trim", $paragraphs),
+    fn($p) => $p !== ''
+));
 
 ?>
 <!DOCTYPE html>

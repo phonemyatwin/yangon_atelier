@@ -105,7 +105,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['login'])) {
                 <!-- Email -->
                 <div class="space-y-1.5">
                     <label for="email" class="block text-xs font-semibold uppercase tracking-wider text-[#6E6359]">
-                        Admin Email
+                        Admin Email <span class="text-rose-600">*</span>
                     </label>
                     <div class="relative">
                         <i class="ri-mail-line absolute left-4 top-1/2 -translate-y-1/2 text-[#6E6359] text-base"></i>
@@ -116,11 +116,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['login'])) {
                 <!-- Password -->
                 <div class="space-y-1.5">
                     <label for="password" class="block text-xs font-semibold uppercase tracking-wider text-[#6E6359]">
-                        Password
+                        Password <span class="text-rose-600">*</span>
                     </label>
                     <div class="relative">
                         <i class="ri-lock-2-line absolute left-4 top-1/2 -translate-y-1/2 text-[#6E6359] text-base"></i>
                         <input type="password" id="password" name="password" placeholder="Enter your password" class="w-full pl-11 pr-11 py-3 bg-[#EDE8E0] border border-[#C9C0B3] rounded-xl text-[#362F2A] text-sm placeholder-[#6E6359] focus:outline-none focus:ring-1 focus:ring-[#8A5A44] focus:border-[#8A5A44] transition-all">
+                        <button type="button" data-toggle-password="password" aria-label="Toggle password visibility" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#6E6359] hover:text-[#362F2A] transition-colors">
+                            <i class="ri-eye-line text-base"></i>
+                        </button>
                     </div>
                 </div>
 
