@@ -47,8 +47,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['delete'])) {
         $sql = "DELETE FROM admins WHERE id = :id";
         $stmt = $pdo->prepare($sql);
         $stmt->execute([':id' => $admin['id']]);
-        $_SESSION['success'] = 'Administrator account removed successfully.';
-        header('Location: admins.php');
+
+        header('Location: logout.php');
         exit;
     } catch (PDOException $e) {
         error_log('Admin delete error: ' . $e->getMessage() . "\n", 3, __DIR__ . '/../error.log');

@@ -42,7 +42,7 @@ if ($_SESSION['admin']['id'] !== $blog['author_id']) {
     exit;
 }
 
-$errors = '';
+$error = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['delete'])) {
     try {
         $sql = 'DELETE FROM blogs WHERE id = :id AND author_id = :author_id';

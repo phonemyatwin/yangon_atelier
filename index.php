@@ -21,7 +21,6 @@ $categories = [
     'sofas'   => 'Sofas & Lounge',
     'tables'  => 'Tables & Desks',
     'beds'    => 'Beds & Tatami',
-    'objects' => 'Lighting & Objects'
 ];
 
 try {

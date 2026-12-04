@@ -111,7 +111,7 @@ $gallery_images = array_slice($gallery_images, 0, 4);
                 <span class="text-[#C9C0B3]">/</span>
                 <a href="shop.php" class="hover:text-[#362F2A] transition-colors">Shop</a>
                 <span class="text-[#C9C0B3]">/</span>
-                <a href="shop.php?category=<?= urlencode($product['category']) ?>" class="hover:text-[#362F2A] transition-colors"><?= htmlspecialchars($categories[$product['category']]) ?></a>
+                <a href="shop.php?category=<?= urlencode($product['category'] ?? "") ?>" class="hover:text-[#362F2A] transition-colors"><?= htmlspecialchars($categories[$product['category']]) ?></a>
                 <span class="text-[#C9C0B3]">/</span>
                 <span class="text-[#8A5A44] font-semibold"><?= htmlspecialchars($product['name']) ?></span>
             </nav>
@@ -160,7 +160,7 @@ $gallery_images = array_slice($gallery_images, 0, 4);
             <div class="lg:col-span-5 lg:sticky lg:top-28 space-y-8">
                 <div>
                     <div class="flex items-center justify-between mb-2">
-                        <span class="text-xs uppercase tracking-[0.2em] text-[#8A5A44] font-semibold"><?= htmlspecialchars($categories[$product['category']]) ?></span>
+                        <span class="text-xs uppercase tracking-[0.2em] text-[#8A5A44] font-semibold"><?= htmlspecialchars($categories[$product['category']] ?? ucfirst($product['category'])); ?></span>
                         <span class="text-xs text-[#6E6359]">CODE: <?= htmlspecialchars($product_code) ?></span>
                     </div>
                     <h1 class="font-serif text-3xl sm:text-4xl font-normal tracking-tight text-[#362F2A]">
@@ -237,7 +237,7 @@ $gallery_images = array_slice($gallery_images, 0, 4);
                         <span class="text-[#6E6359]">Materials:</span>
                         <span class="text-[#362F2A] font-medium">Solid Hardwood, Plant Hardwax Oil</span>
                         <span class="text-[#6E6359]">Category:</span>
-                        <span class="text-[#362F2A] font-medium"><?= htmlspecialchars($categories[$product['category']]) ?></span>
+                        <span class="text-[#362F2A] font-medium"><?= htmlspecialchars($categories[$product['category']] ?? ucfirst($product['category'])); ?></span>
                         <span class="text-[#6E6359]">Inventory Stock:</span>
                         <span class="text-[#362F2A] font-medium"><?= (int)$product['stock'] ?> units</span>
                         <span class="text-[#6E6359]">Craft Origin:</span>

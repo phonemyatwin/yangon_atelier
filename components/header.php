@@ -21,8 +21,8 @@ $active_nav_page = basename($_SERVER['PHP_SELF']) ?? 'index.php';
                 <i class="ri-phone-line text-xs text-[#8A5A44]"></i>
                 <span class="font-medium text-[#F6F3EE]">+95 9 973 383 719</span>
             </a>
-            <span class="hidden lg:i anline text-[#6E6359]">|</span>
-            <span class="hidden lg:i anline text-[#DFD8CD]">Yankin Flagship Atelier</span>
+            <span class="hidden lg:inline text-[#6E6359]">|</span>
+            <span class="hidden lg:inline text-[#DFD8CD]">Yankin Flagship Atelier</span>
         </div>
     </div>
 </div>

@@ -28,6 +28,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['publish'])) {
         $extension = strtolower(pathinfo($image, PATHINFO_EXTENSION));
         if (!in_array($extension, $allowed_extensions)) {
             $errors['extension'] = 'Only JPG, JPEG, PNG, and WEBP image files are allowed.';
+        } elseif (!isset($_FILES['image']) || $_FILES['image']['error'] !== UPLOAD_ERR_OK) {
+            $errors['image'] = 'An error occurred while uploading the image.';
         }
 
         if (!in_array($category, $categories)) {

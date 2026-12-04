@@ -42,17 +42,18 @@ $categories = [
     'beds' => 'Beds & Tatami',
     'objects' => 'Lighting & Objects'
 ];
+
 $errors = [];
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update'])) {
-    $name = trim($_POST['name']) ?? $product['name'];
-    $price = trim($_POST['price']) ?? $product['price'];
-    $stock = trim($_POST['stock']) ?? $product['stock'];
-    $category = trim($_POST['category']) ?? $product['category'];
+    $name = trim($_POST['name'] ?? $product['name']);
+    $price = trim($_POST['price'] ?? $product['price']);
+    $stock = trim($_POST['stock'] ?? $product['stock']);
+    $category = trim($_POST['category'] ?? $product['category']);
     $old_image = $product['image'];
     $new_image =  $_FILES['image']['name'] ?? '';
-    $description = trim($_POST['description']) ?? $product['description'];
+    $description = trim($_POST['description'] ?? $product['description']);
 
-    if (empty($name) || empty($price) || $stock === '' || empty($category)) {
+    if (empty($name) || $price == '' || $stock === '' || empty($category)) {
         $errors['product'] = 'All fields are required. Please complete the form.';
     } else {
         if (!is_numeric($price) || $price < 0) {
@@ -188,7 +189,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update'])) {
                                 </label>
                                 <div class="relative">
                                     <span class="absolute left-4 top-1/2 -translate-y-1/2 text-xs font-semibold text-[#6E6359]">MMK</span>
-                                    <input type="number" step="1" id="price" name="price" value="<?= $price ?? (int)$product['price']; ?>" class="w-full pl-14 pr-4 py-3 bg-[#EDE8E0] border border-[#C9C0B3] rounded-xl text-[#362F2A] text-sm placeholder-[#6E6359] focus:outline-none focus:ring-1 focus:ring-[#8A5A44] focus:border-[#8A5A44] transition-all [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none">
+                                    <input type="number" step="1" id="price" name="price" value="<?= htmlspecialchars($price ?? (int)$product['price']); ?>" class="w-full pl-14 pr-4 py-3 bg-[#EDE8E0] border border-[#C9C0B3] rounded-xl text-[#362F2A] text-sm placeholder-[#6E6359] focus:outline-none focus:ring-1 focus:ring-[#8A5A44] focus:border-[#8A5A44] transition-all [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none">
                                 </div>
                             </div>
 
@@ -197,7 +198,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update'])) {
                                 <label for="stock" class="block text-xs font-semibold uppercase tracking-wider text-[#6E6359]">
                                     Initial Inventory Count <span class="text-[#8C3B3B]">*</span>
                                 </label>
-                                <input type="number" id="stock" name="stock" value="<?= $stock ?? (int)$product['stock']; ?>" placeholder="e.g. 25" class="w-full px-4 py-3 bg-[#EDE8E0] border border-[#C9C0B3] rounded-xl text-[#362F2A] text-sm placeholder-[#6E6359] focus:outline-none focus:ring-1 focus:ring-[#8A5A44] focus:border-[#8A5A44] transition-all [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none">
+                                <input type="number" id="stock" name="stock" value="<?= htmlspecialchars($stock ?? (int)$product['stock']); ?>" placeholder="e.g. 25" class="w-full px-4 py-3 bg-[#EDE8E0] border border-[#C9C0B3] rounded-xl text-[#362F2A] text-sm placeholder-[#6E6359] focus:outline-none focus:ring-1 focus:ring-[#8A5A44] focus:border-[#8A5A44] transition-all [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none">
                             </div>
 
                             <!-- Category -->
@@ -258,7 +259,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update'])) {
                             <label for="description" class="block text-xs font-semibold uppercase tracking-wider text-[#6E6359]">
                                 Piece Narrative &amp; Specifications
                             </label>
-                            <textarea id="description" name="description" rows="4" class="w-full p-4 bg-[#EDE8E0] border border-[#C9C0B3] rounded-xl text-[#362F2A] text-sm placeholder-[#6E6359] focus:outline-none focus:ring-1 focus:ring-[#8A5A44] focus:border-[#8A5A44] transition-all"><?= htmlspecialchars($product['description']); ?></textarea>
+                            <textarea id="description" name="description" rows="4" class="w-full p-4 bg-[#EDE8E0] border border-[#C9C0B3] rounded-xl text-[#362F2A] text-sm placeholder-[#6E6359] focus:outline-none focus:ring-1 focus:ring-[#8A5A44] focus:border-[#8A5A44] transition-all"><?= htmlspecialchars($description ?? $product['description']); ?></textarea>
                         </div>
 
                         <!-- Form Actions -->

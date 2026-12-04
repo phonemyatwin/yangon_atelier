@@ -90,7 +90,7 @@ try {
                         <div class="relative sm:w-64">
                             <i class="ri-search-line absolute left-3 top-1/2 -translate-y-1/2 text-[#6E6359] text-xs"></i>
                             <form action="" method="get">
-                                <input type="search" name="search" placeholder="Search products" class="w-full pl-8 pr-3 py-1.5 bg-[#EDE8E0] border border-[#C9C0B3] rounded-lg text-xs text-[#362F2A] placeholder-[#6E6359] focus:outline-none focus:ring-1 focus:ring-[#8A5A44]">
+                                <input type="search" name="search" value="<?= htmlspecialchars($search); ?>" placeholder="Search products" class="w-full pl-8 pr-3 py-1.5 bg-[#EDE8E0] border border-[#C9C0B3] rounded-lg text-xs text-[#362F2A] placeholder-[#6E6359] focus:outline-none focus:ring-1 focus:ring-[#8A5A44]">
                             </form>
                         </div>
                     </div>
@@ -121,7 +121,7 @@ try {
                                             </td>
                                             <td class="py-4 px-6">
                                                 <span class="font-semibold text-[#362F2A] block text-sm"><?= htmlspecialchars($product['name']); ?></span>
-                                                <span class="text-[11px] text-[#8A5A44]"><?= htmlspecialchars($categories[$product['category']] ?? ucfirst(htmlspecialchars($product['category']) ?? 'Uncategorized')); ?></span>
+                                                <span class="text-[11px] text-[#8A5A44]"><?= htmlspecialchars($categories[$product['category']] ?? ucfirst($product['category'])); ?></span>
                                             </td>
                                             <td class="py-4 px-6 font-semibold text-[#362F2A]"><?= number_format((int)$product['price']); ?> MMK</td>
                                             <td class="py-4 px-6">
@@ -149,10 +149,10 @@ try {
                                     <?php endforeach; ?>
                                 <?php else: ?>
                                     <tr>
-                                        <td colspan="5" class="py-12 text-center text-[#6E6359]">
+                                        <td colspan="6" class="py-12 text-center text-[#6E6359]">
                                             <i class="ri-article-line text-3xl mb-2 block text-[#C9C0B3]"></i>
                                             <p class="font-medium">No furniture pieces found in the catalog.</p>
-                                            <a href="blog_create.php" class="inline-block mt-2 text-[#8A5A44] hover:underline font-semibold">Add your first piece &rarr;</a>
+                                            <a href="product_create.php" class="inline-block mt-2 text-[#8A5A44] hover:underline font-semibold">Add your first piece &rarr;</a>
                                         </td>
                                     </tr>
                                 <?php endif; ?>

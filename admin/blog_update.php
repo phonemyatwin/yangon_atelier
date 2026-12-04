@@ -55,12 +55,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update'])) {
     if (empty($title) || empty($author) || empty($content) || empty($category)) {
         $errors['blog_update_form'] = 'All fields are required. Please complete the form.';
     } else {
-        $allowed_extensions = ['jpg', 'jpeg', 'png', 'webp'];
-        $extension = strtolower(pathinfo($new_image, PATHINFO_EXTENSION));
-        if (!in_array($extension, $allowed_extensions)) {
-            $errors['extension'] = 'Only JPG, JPEG, PNG, and WEBP image files are allowed.';
-        } elseif (!isset($_FILES['image']) || $_FILES['image']['error'] !== UPLOAD_ERR_OK) {
-            $errors['image'] = 'An error occurred while uploading the image.';
+        if (!empty($new_image)) {
+            $allowed_extensions = ['jpg', 'jpeg', 'png', 'webp'];
+            $extension = strtolower(pathinfo($new_image, PATHINFO_EXTENSION));
+            if (!in_array($extension, $allowed_extensions)) {
+                $errors['extension'] = 'Only JPG, JPEG, PNG, and WEBP image files are allowed.';
+            } elseif (!isset($_FILES['image']) || $_FILES['image']['error'] !== UPLOAD_ERR_OK) {
+                $errors['image'] = 'An error occurred while uploading the image.';
+            }   
         }
 
         if (!in_array($category, $categories)) {
@@ -209,7 +211,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update'])) {
                             </label>
                             <div class="flex flex-col sm:flex-row items-center gap-6 p-4 rounded-2xl bg-[#EDE8E0] border border-[#C9C0B3]">
                                 <div class="w-32 h-20 rounded-xl bg-[#F6F3EE] border border-[#C9C0B3] overflow-hidden flex-shrink-0">
-                                    <img id="blog-preview" src="../media/<?= $blog['image']; ?>" alt="Cover visual" class="w-full h-full object-cover">
+                                    <img id="blog-preview" src="../media/<?= htmlspecialchars($blog['image']); ?>" alt="Cover visual" class="w-full h-full object-cover">
                                 </div>
                                 <div class="flex-1 space-y-1 text-center sm:text-left">
                                     <span class="text-xs font-semibold text-[#362F2A] block">Replace Cover (Optional)</span>

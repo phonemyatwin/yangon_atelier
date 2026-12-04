@@ -47,9 +47,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['register'])) {
     // Phone number check
     if (empty($raw_number)) {
         $errors['phone'] = 'Phone number is required.';
-    } else if (!phone_number($raw_number)) {
-        $errors['phone'] = 'Please enter a valid phone number (e.g. 09 973 383 719).';
+    } else {
+        $phone = phone_number($raw_number);
+        if (!$phone) {
+            $errors['phone'] = 'Please enter a valid phone number (e.g. 09 973 383 719).';
+        } else {
+            $sql = 'SELECT 1 FROM users WHERE email = :email LIMIT 1';
+            $stmt = $pdo->prepare($sql);
+            $stmt->execute(['email' => $email]);
+            if ($stmt->fetch()) {
+                $errors['email'] = 'This email is already registered.';
+            }
+        }
     }
+
 
     // Check password
     if (empty($password)) {
@@ -68,7 +79,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['register'])) {
     // Approve registration
     if (empty($errors)) {
         try {
-            $phone = phone_number($raw_number);
             $hashed_password = password_hash($password, PASSWORD_DEFAULT);
             $sql = 'INSERT INTO users(name, email, phone, password) VALUES(:name, :email, :phone, :password)';
             $stmt = $pdo->prepare($sql);
@@ -82,7 +92,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['register'])) {
             header('Location: login.php');
             exit;
         } catch (PDOException $e) {
-            error_log('Register form error: ' . $e->getMessage() . '\n', 3, __DIR__ . '/error.log');
+            error_log('Register form error: ' . $e->getMessage() . "\n", 3, __DIR__ . '/error.log');
             $errors['register'] = 'Unable to register at the moment. Please try again later.';
         }
     }

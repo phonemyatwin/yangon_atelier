@@ -115,26 +115,28 @@ $contacts = $stmt->fetchAll();
                         error_log("Users KPI fetch error: " . $e->getMessage() . "\n", 3, __DIR__ . "/../error.log");
                     }
                     ?>
-                    <div class="bg-[#F6F3EE] rounded-2xl border border-[#C9C0B3] p-5 shadow-xs flex flex-col justify-between hover:border-[#8A5A44] transition-colors">
-                        <div class="flex items-center justify-between">
-                            <span class="text-xs font-medium text-[#6E6359]">Active Clients</span>
-                            <div class="w-8 h-8 rounded-lg bg-[#DFD8CD] text-[#8A5A44] flex items-center justify-center">
-                                <i class="ri-user-3-line text-sm"></i>
+                    <a href="clients.php">
+                        <div class="bg-[#F6F3EE] rounded-2xl border border-[#C9C0B3] p-5 shadow-xs flex flex-col justify-between hover:border-[#8A5A44] transition-colors">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-medium text-[#6E6359]">Active Clients</span>
+                                <div class="w-8 h-8 rounded-lg bg-[#DFD8CD] text-[#8A5A44] flex items-center justify-center">
+                                    <i class="ri-user-3-line text-sm"></i>
+                                </div>
+                            </div>
+                            <div class="mt-4">
+                                <strong class="font-serif text-2xl font-semibold text-[#362F2A] block leading-tight"><?= (int)$total_users; ?></strong>
+                                <?php if ($users_this_month > 0): ?>
+                                    <span class="text-[11px] text-[#3F624D] font-medium inline-flex items-center gap-0.5 mt-1">
+                                        <i class="ri-arrow-up-line"></i> +<?= $users_this_month; ?> this month
+                                    </span>
+                                <?php else: ?>
+                                    <span class="text-[11px] text-[#6E6359] font-medium inline-flex items-center gap-0.5 mt-1">
+                                        0 this month
+                                    </span>
+                                <?php endif; ?>
                             </div>
                         </div>
-                        <div class="mt-4">
-                            <strong class="font-serif text-2xl font-semibold text-[#362F2A] block leading-tight"><?= (int)$total_users; ?></strong>
-                            <?php if ($users_this_month > 0): ?>
-                                <span class="text-[11px] text-[#3F624D] font-medium inline-flex items-center gap-0.5 mt-1">
-                                    <i class="ri-arrow-up-line"></i> +<?= $users_this_month; ?> this month
-                                </span>
-                            <?php else: ?>
-                                <span class="text-[11px] text-[#6E6359] font-medium inline-flex items-center gap-0.5 mt-1">
-                                    0 this month
-                                </span>
-                            <?php endif; ?>
-                        </div>
-                    </div>
+                    </a>
 
                     <!-- KPI 3: Journal Posts -->
                     <a href="blog.php">

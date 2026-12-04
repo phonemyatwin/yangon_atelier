@@ -14,6 +14,7 @@ require_once __DIR__ . '/components/functions.php';
 $id = $_GET['id'] ?? '';
 if (empty($id) || !filter_var($id, FILTER_VALIDATE_INT)) {
     header("Location: blog.php");
+    exit;
 }
 
 try {

@@ -17,6 +17,7 @@ if (isset($_GET['inquiry'])) {
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['send'])) {
     $name = trim($_POST['name'] ?? '');
     $raw_number = trim($_POST['number'] ?? '');
+    $number = '';
     $email = strtolower(trim($_POST['email'] ?? ''));
     $message = trim($_POST['message'] ?? '');
 
@@ -25,7 +26,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['send'])) {
         $errors['contact_form'] = 'All fields are required. Please complete the form.';
     } else {
         // Phone number check
-        if (!phone_number($raw_number)) {
+        $number = phone_number($raw_number);
+        if (!$number) {
             $errors['number'] = 'Please enter a valid phone number (e.g. 09 973 383 719).';
         }
 
@@ -37,7 +39,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['send'])) {
 
     if (empty($errors)) {
         try {
-            $number = phone_number($raw_number);
             $sql = 'INSERT INTO contacts(name, number, email, message) VALUES(:name, :number, :email, :message)';
             $stmt = $pdo->prepare($sql);
             $stmt->execute([
@@ -50,7 +51,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['send'])) {
             $success = "Thank you {$name}. Your inquiry has been received. Our concierge will reach out promptly.";
             $name = $raw_number = $number = $email = $message = '';
         } catch (PDOException $e) {
-            error_log('Contact form error: ' . $e->getMessage() . '\n', 3, __DIR__ . '/error.log');
+            error_log('Contact form error: ' . $e->getMessage() . "\n", 3, __DIR__ . '/error.log');
             $errors['contact'] = 'Unable to send your inquiry at this moment. Please try again later.';
         }
     }
@@ -238,7 +239,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['send'])) {
                 <h3 class="font-serif text-xl font-normal text-[#362F2A]">Locate Our Yankin Atelier</h3>
             </div>
             <div class="w-full h-96 sm:h-[450px] rounded-3xl overflow-hidden border border-[#C9C0B3] shadow-md bg-[#EDE8E0]">
-                <iframe title="Yangon Atelier Yangon Atelier Location" class="w-full h-full border-0"
+                <iframe title="Yangon Atelier Location" class="w-full h-full border-0"
                     src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d3818.839551851325!2d96.16721207535012!3d16.834313983961668!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMTbCsDUwJzAzLjUiTiA5NsKwMTAnMTEuMiJF!5e0!3m2!1sen!2sch!4v1794417196576!5m2!1sen!2sch"
                     allowfullscreen="" loading="lazy"></iframe>
             </div>

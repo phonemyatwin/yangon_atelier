@@ -59,7 +59,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['subscribe'])) {
                     <li><a href="shop.php?category=sofas" class="hover:text-[#FFFFFF] transition-colors">Sofas &amp; Daybeds</a></li>
                     <li><a href="shop.php?category=tables" class="hover:text-[#FFFFFF] transition-colors">Dining &amp; Coffee Tables</a></li>
                     <li><a href="shop.php?category=beds" class="hover:text-[#FFFFFF] transition-colors">Platform Beds &amp; Tatami</a></li>
-                    <li><a href="shop.php?category=objects" class="hover:text-[#FFFFFF] transition-colors">Sculptural Lighting</a></li>
                     <li><a href="shop.php" class="text-[#F2ECE8] hover:underline font-medium pt-1 inline-block">Browse All Catalog &rarr;</a></li>
                 </ul>
             </div>

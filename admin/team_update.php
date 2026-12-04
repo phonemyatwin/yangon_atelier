@@ -35,12 +35,6 @@ if (!$member) {
     exit;
 }
 
-if ((int)$_SESSION['admin']['id'] !== (int)$member['id']) {
-    $_SESSION['error'] = 'You do not have permission to update this team member.';
-    header('Location: team.php');
-    exit;
-}
-
 $errors = [];
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update'])) {
     $name = trim($_POST['name'] ?? $member['name']);
@@ -51,12 +45,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update'])) {
     if (empty($name) || empty($position)) {
         $errors['member'] = 'All fields are required. Please complete the form.';
     } else {
-        $allowed_extensions = ['jpg', 'jpeg', 'png', 'webp'];
-        $extension = strtolower(pathinfo($new_image, PATHINFO_EXTENSION));
-        if (!in_array($extension, $allowed_extensions)) {
-            $errors['extension'] = 'Only JPG, JPEG, PNG, and WEBP image files are allowed.';
-        } elseif (!isset($_FILES['profile']) && $_FILES['profile']['error'] !== UPLOAD_ERR_OK) {
-            $errors['image'] = 'An error occurred while uploading the image.';
+        if (!empty($new_image)) {
+            $allowed_extensions = ['jpg', 'jpeg', 'png', 'webp'];
+            $extension = strtolower(pathinfo($new_image, PATHINFO_EXTENSION));
+            if (!in_array($extension, $allowed_extensions)) {
+                $errors['extension'] = 'Only JPG, JPEG, PNG, and WEBP image files are allowed.';
+            } elseif (!isset($_FILES['profile']) || $_FILES['profile']['error'] !== UPLOAD_ERR_OK) {
+                $errors['image'] = 'An error occurred while uploading the image.';
+            }
         }
     }
 
@@ -66,7 +62,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update'])) {
                 $image = time() . '_' . $new_image ?? '';
                 if (!move_uploaded_file($_FILES['profile']['tmp_name'], __DIR__ . '/../media/' . $image)) {
                     $errors['image'] = 'Failed to upload the image. Please check directory permission.';
-                } else if (!empty($old_image) && file_exists(__DIR__ . '/../media' . $old_image)) {
+                } else if (!empty($old_image) && file_exists(__DIR__ . '/../media/' . $old_image)) {
                     unlink(__DIR__ . '/../media' . $old_image);
                 }
             } else {
@@ -141,7 +137,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update'])) {
                             </label>
                             <div class="relative">
                                 <i class="ri-user-line absolute left-4 top-1/2 -translate-y-1/2 text-[#6E6359] text-base"></i>
-                                <input type="text" id="name" name="name" value="<?= htmlspecialchars($member['name']); ?>" class="w-full pl-11 pr-4 py-3 bg-[#EDE8E0] border border-[#C9C0B3] rounded-xl text-[#362F2A] text-sm placeholder-[#6E6359] focus:outline-none focus:ring-1 focus:ring-[#8A5A44] focus:border-[#8A5A44] transition-all">
+                                <input type="text" id="name" name="name" value="<?= htmlspecialchars($name ?? $member['name'] ?? ''); ?>" class="w-full pl-11 pr-4 py-3 bg-[#EDE8E0] border border-[#C9C0B3] rounded-xl text-[#362F2A] text-sm placeholder-[#6E6359] focus:outline-none focus:ring-1 focus:ring-[#8A5A44] focus:border-[#8A5A44] transition-all">
                             </div>
                         </div>
 
@@ -152,7 +148,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update'])) {
                             </label>
                             <div class="relative">
                                 <i class="ri-briefcase-line absolute left-4 top-1/2 -translate-y-1/2 text-[#6E6359] text-base"></i>
-                                <input type="text" id="position" name="position" value="<?= htmlspecialchars($member['position']); ?>" class="w-full pl-11 pr-4 py-3 bg-[#EDE8E0] border border-[#C9C0B3] rounded-xl text-[#362F2A] text-sm placeholder-[#6E6359] focus:outline-none focus:ring-1 focus:ring-[#8A5A44] focus:border-[#8A5A44] transition-all">
+                                <input type="text" id="position" name="position" value="<?= htmlspecialchars($position ?? $member['position'] ?? ''); ?>" class="w-full pl-11 pr-4 py-3 bg-[#EDE8E0] border border-[#C9C0B3] rounded-xl text-[#362F2A] text-sm placeholder-[#6E6359] focus:outline-none focus:ring-1 focus:ring-[#8A5A44] focus:border-[#8A5A44] transition-all">
                             </div>
                         </div>
 
