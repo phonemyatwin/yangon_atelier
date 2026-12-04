@@ -17,14 +17,15 @@ $blogs = [];
 $total_blogs = 0;
 
 try {
+    // Count total blogs for pagination
     $total_blogs = (int)$pdo->query("SELECT COUNT(*) FROM blogs")->fetchColumn();
-    // Round up value
+    // Calculate total pages based on the total number of blogs and the limit per page
     $total_pages = max(1, (int)ceil($total_blogs / $limit));
     if ($page > $total_pages) {
         $page = $total_pages;
     }
 
-    // This decides how many blogs will be skipped when retrieved from the database.
+    // This decides how many blogs will be skipped when fetched from the database.
     $offset = ($page - 1) * $limit;
     $sql = "SELECT * FROM blogs ORDER BY id DESC LIMIT :limit OFFSET :offset";
     $stmt = $pdo->prepare($sql);

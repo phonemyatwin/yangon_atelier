@@ -1,4 +1,3 @@
-<!-- I use AI to make the category, search box, and sorting features functional and works. -->
 <?php
 // Initialize session
 require_once __DIR__ . '/components/session_start.php';
@@ -9,9 +8,6 @@ require_once __DIR__ . '/components/session_check.php';
 // Connect database
 require_once __DIR__ . '/components/connection.php';
 
-$category = trim($_GET['category'] ?? 'all');
-$search   = trim($_GET['search'] ?? '');
-$sort     = trim($_GET['sort'] ?? 'featured');
 $error = '';
 $limit = 8;
 $products = [];
@@ -22,75 +18,93 @@ $page = max(1, (int)($_GET['page'] ?? 1));
 $where = [];
 $params = [];
 
+// Category filter options
+$categories = [
+    'all' => 'All Pieces',
+    'chairs' => 'Chairs & Seating',
+    'sofas' => 'Sofas & Lounge',
+    'tables' => 'Tables & Desks',
+    'beds' => 'Beds & Tatami',
+];
+
+// For category filter
+$category = trim($_GET['category'] ?? 'all');
+
 if ($category !== '' && $category !== 'all') {
-    $where[] = "category = ?";
-    $params[] = $category;
+    $where[] = "category = :category";
+    $params[":category"] = $category;
 }
+
+// For search filter
+$search   = trim($_GET['search'] ?? '');
 
 if ($search !== '') {
-    $where[] = "(name LIKE ? OR description LIKE ?)";
-    $params[] = "%$search%";
-    $params[] = "%$search%";
+    $where[] = "(name LIKE :search_name OR description LIKE :search_desc)";
+    $params[":search_name"] = "%{$search}%";
+    $params[":search_desc"] = "%{$search}%";
 }
 
+// Build the WHERE clause for the SQL query
 $where_sql = $where ? "WHERE " . implode(" AND ", $where) : "";
 
+
+// Sort options
+$sort = trim($_GET['sort'] ?? 'featured');
+
+$sort_labels = [
+    'featured' => 'Sort: Featured',
+    'price_asc' => 'Price: Low to High',
+    'price_desc' => 'Price: High to Low',
+    'name_asc' => 'Name: A to Z',
+];
+
+// Build the ORDER BY clause based on the selected sort option
 $order_sql = match ($sort) {
-    'price_asc'  => "ORDER BY price ASC",
+    'featured' => "ORDER BY id DESC",
+    'price_asc' => "ORDER BY price ASC",
     'price_desc' => "ORDER BY price DESC",
-    'name_asc'   => "ORDER BY name ASC",
-    default      => "ORDER BY id DESC",
+    'name_asc' => "ORDER BY name ASC",
+    default => "ORDER BY id DESC",
 };
 
+// Build the query string for category filter links, preserving the current search and sort options
+$cat_query = http_build_query(array_filter([
+    'search' => $search,
+    'sort'   => $sort !== 'featured' ? $sort : '',
+]));
+$category_query = $cat_query !== '' ? '&' . $cat_query : '';
+
+// Build the query string for pagination links, preserving the current filters and sort options
+$pagi_query = http_build_query(array_filter([
+    'category' => $category !== 'all' ? $category : '',
+    'search'   => $search,
+    'sort'     => $sort !== 'featured' ? $sort : '',
+]));
+$pagination_query = $pagi_query !== '' ? $pagi_query . '&' : '';
+
 try {
-    $count_stmt = $pdo->prepare("SELECT COUNT(*) FROM products $where_sql");
-    $count_stmt->execute($params);
-    $total_products = (int)$count_stmt->fetchColumn();
+    // Count total products for pagination
+    $sql = "SELECT COUNT(*) FROM products $where_sql";
+    $stmt = $pdo->prepare($sql);
+    $stmt->execute($params);
+    $total_products = (int)$stmt->fetchColumn();
+    // Calculate total pages based on the total number of products and the limit per page
     $total_pages = max(1, (int)ceil($total_products / $limit));
     if ($page > $total_pages) {
         $page = $total_pages;
     }
 
+    // Fetch products based on filters, sorting, and pagination
+    // This decides how many products will be skipped when fetched from the database.
     $offset = ($page - 1) * $limit;
-    $sql = "SELECT * FROM products $where_sql $order_sql LIMIT ? OFFSET ?";
+    $sql = "SELECT * FROM products $where_sql $order_sql LIMIT :limit OFFSET :offset";
     $stmt = $pdo->prepare($sql);
-    $stmt->execute(array_merge($params, [$limit, $offset]));
+    $stmt->execute(array_merge($params, [":limit" => $limit, ":offset" => $offset]));
     $products = $stmt->fetchAll();
 } catch (PDOException $e) {
     error_log("Products fetch error: " . $e->getMessage() . "\n", 3, __DIR__ . "/error.log");
     $error = "Unable to retrieve products. Please try again later.";
 }
-
-$categories = [
-    'chairs'  => 'Chairs & Seating',
-    'sofas'   => 'Sofas & Lounge',
-    'tables'  => 'Tables & Desks',
-    'beds'    => 'Beds & Tatami',
-];
-
-$sort_labels = [
-    'featured'   => 'Sort: Featured',
-    'price_asc'  => 'Price: Low to High',
-    'price_desc' => 'Price: High to Low',
-    'name_asc'   => 'Name: A to Z',
-];
-if (!isset($sort_labels[$sort])) {
-    $sort = 'featured';
-}
-
-$extra_query = http_build_query(array_filter([
-    'search' => $search,
-    'sort'   => $sort !== 'featured' ? $sort : '',
-]));
-$extra_qs = $extra_query !== '' ? '&' . $extra_query : '';
-
-$page_query = http_build_query(array_filter([
-    'category' => $category !== 'all' ? $category : '',
-    'search'   => $search,
-    'sort'     => $sort !== 'featured' ? $sort : '',
-]));
-$page_prefix = $page_query !== '' ? $page_query . '&' : '';
-
 
 ?>
 
@@ -144,21 +158,11 @@ $page_prefix = $page_query !== '' ? $page_query . '&' : '';
             $unactive_pill = 'font-medium bg-[#DFD8CD] text-[#6E6359] hover:bg-[#D5CDC1] hover:text-[#362F2A] border border-[#C9C0B3]';
             ?>
             <div class="flex items-center gap-2 overflow-x-auto pb-2 lg:pb-0 scrollbar-none" id="category-filters">
-                <a href="shop.php?category=all<?= htmlspecialchars($extra_qs) ?>" class="<?= $category == 'all' ? $active_pill : $unactive_pill ?> px-4 py-2 rounded-xl text-xs transition-colors whitespace-nowrap">
-                    All Pieces
-                </a>
-                <a href="shop.php?category=chairs<?= htmlspecialchars($extra_qs) ?>" class="<?= $category == 'chairs' ? $active_pill : $unactive_pill ?> px-4 py-2 rounded-xl text-xs transition-colors whitespace-nowrap">
-                    Chairs &amp; Seating
-                </a>
-                <a href="shop.php?category=sofas<?= htmlspecialchars($extra_qs) ?>" class="<?= $category == 'sofas' ? $active_pill : $unactive_pill ?> px-4 py-2 rounded-xl text-xs transition-colors whitespace-nowrap">
-                    Sofas &amp; Lounge
-                </a>
-                <a href="shop.php?category=tables<?= htmlspecialchars($extra_qs) ?>" class="<?= $category == 'tables' ? $active_pill : $unactive_pill ?> px-4 py-2 rounded-xl text-xs transition-colors whitespace-nowrap">
-                    Tables &amp; Desks
-                </a>
-                <a href="shop.php?category=beds<?= htmlspecialchars($extra_qs) ?>" class="<?= $category == 'beds' ? $active_pill : $unactive_pill ?> px-4 py-2 rounded-xl text-xs transition-colors whitespace-nowrap">
-                    Beds &amp; Tatami
-                </a>
+                <?php foreach ($categories as $val => $label): ?>
+                    <a href="shop.php?category=<?= $val; ?><?= htmlspecialchars($category_query); ?>" class="<?= $category == $val ? $active_pill : $unactive_pill ?> px-4 py-2 rounded-xl text-xs transition-colors whitespace-nowrap">
+                        <?= htmlspecialchars($label); ?>
+                    </a>
+                <?php endforeach; ?>
             </div>
 
             <!-- Search Input and Sort Dropdown -->
@@ -167,23 +171,25 @@ $page_prefix = $page_query !== '' ? $page_query . '&' : '';
                     <input type="hidden" name="category" value="<?= htmlspecialchars($category) ?>">
                 <?php endif; ?>
 
+                <!-- Search Button -->
                 <div class="relative flex-1 sm:w-64">
                     <i class="ri-search-line absolute left-3.5 top-1/2 -translate-y-1/2 text-[#6E6359] text-sm"></i>
                     <input type="search" name="search" id="catalog-search" value="<?= htmlspecialchars($search) ?>" placeholder="Filter in catalog..." class="w-full pl-9 pr-3 py-2 bg-[#EDE8E0] border border-[#C9C0B3] rounded-xl text-xs text-[#362F2A] placeholder-[#6E6359] focus:outline-none focus:ring-1 focus:ring-[#8A5A44] focus:border-[#8A5A44]">
                 </div>
 
+                <!-- Sort Feature Dropdown -->
                 <div class="relative" id="sort-dropdown-container">
-                    <select id="catalog-sort" name="sort" aria-label="Sort products" class="hidden">
-                        <?php foreach ($sort_labels as $val => $label): ?>
-                            <option value="<?= htmlspecialchars($val) ?>" <?= $sort === $val ? 'selected' : '' ?>><?= htmlspecialchars($label) ?></option>
-                        <?php endforeach; ?>
-                    </select>
-
-                    <button type="button" id="sort-dropdown-btn" class="pl-4 pr-8 py-2 bg-[#EDE8E0] border border-[#C9C0B3] rounded-xl text-xs font-medium text-[#362F2A] focus:outline-none focus:ring-1 focus:ring-[#8A5A44] focus:border-[#8A5A44] cursor-pointer flex items-center justify-between gap-2 whitespace-nowrap transition-all">
-                        <span id="sort-dropdown-label"><?= htmlspecialchars($sort_labels[$sort]) ?></span>
+            
+                    <!-- Hidden Input for Sort options -->
+                    <input type="hidden" name="sort" id="catalog-sort" value="<?= htmlspecialchars($sort) ?>">
+                    
+                    <!-- Sort Button -->
+                    <button type="button" id="sort-dropdown-btn" class="px-4 py-2 bg-[#EDE8E0] border border-[#C9C0B3] rounded-xl text-xs font-medium text-[#362F2A] focus:outline-none focus:ring-1 focus:ring-[#8A5A44] focus:border-[#8A5A44] cursor-pointer flex items-center justify-between gap-2 whitespace-nowrap transition-all">
+                        <span id="sort-dropdown-label"><?= htmlspecialchars($sort_labels[$sort] ?? $sort_labels["featured"]) ?></span>
                         <i id="sort-dropdown-arrow" class="ri-arrow-down-s-line text-[#6E6359] text-sm transition-transform duration-200"></i>
                     </button>
 
+                    <!-- Sort Dropdown Menu -->
                     <?php
                     $active_sort_cls = 'bg-[#8A5A44] text-[#F6F3EE] font-medium';
                     $inactive_sort_cls = 'text-[#362F2A] hover:bg-[#DFD8CD]';
@@ -250,7 +256,7 @@ $page_prefix = $page_query !== '' ? $page_query . '&' : '';
                     <!-- Previous Buttons -->
                     <!-- This will appear as long as the current page is not the first page. -->
                     <?php if ($page > 1): ?>
-                        <a href="shop.php?<?= htmlspecialchars($page_prefix) ?>page=<?= (int)$page - 1 ?>" aria-label="Previous Page" class="w-10 h-10 rounded-xl border border-[#C9C0B3] text-[#6E6359] hover:bg-[#DFD8CD] hover:text-[#362F2A] bg-[#F6F3EE] flex items-center justify-center font-medium transition-colors">
+                        <a href="shop.php?<?= htmlspecialchars($pagination_query) ?>page=<?= (int)$page - 1 ?>" aria-label="Previous Page" class="w-10 h-10 rounded-xl border border-[#C9C0B3] text-[#6E6359] hover:bg-[#DFD8CD] hover:text-[#362F2A] bg-[#F6F3EE] flex items-center justify-center font-medium transition-colors">
                             <i class="ri-arrow-left-s-line text-lg"></i>
                         </a>
                     <?php endif; ?>
@@ -261,7 +267,7 @@ $page_prefix = $page_query !== '' ? $page_query . '&' : '';
                         <?php if ($num === $page): ?>
                             <span class="w-10 h-10 rounded-xl bg-[#8A5A44] text-[#F6F3EE] shadow-sm font-semibold flex items-center justify-center shadow-xs"><?= $num ?></span>
                         <?php else: ?>
-                            <a href="shop.php?<?= htmlspecialchars($page_prefix) ?>page=<?= (int)$num ?>" class="w-10 h-10 rounded-xl border border-[#C9C0B3] text-[#6E6359] hover:bg-[#DFD8CD] hover:text-[#362F2A] bg-[#F6F3EE] flex items-center justify-center font-medium transition-colors"><?= $num ?></a>
+                            <a href="shop.php?<?= htmlspecialchars($pagination_query) ?>page=<?= (int)$num ?>" class="w-10 h-10 rounded-xl border border-[#C9C0B3] text-[#6E6359] hover:bg-[#DFD8CD] hover:text-[#362F2A] bg-[#F6F3EE] flex items-center justify-center font-medium transition-colors"><?= $num ?></a>
                         <?php endif; ?>
                     <?php endfor; ?>
                     <!-- Pagination Buttons -->
@@ -269,7 +275,7 @@ $page_prefix = $page_query !== '' ? $page_query . '&' : '';
                     <!-- Next Buttons -->
                     <!-- This will appear as long as the current page is not the last page -->
                     <?php if ($page < $total_pages): ?>
-                        <a href="shop.php?<?= htmlspecialchars($page_prefix) ?>page=<?= (int)$page + 1 ?>" aria-label="Next Page" class="w-10 h-10 rounded-xl border border-[#C9C0B3] text-[#6E6359] hover:bg-[#DFD8CD] hover:text-[#362F2A] bg-[#F6F3EE] flex items-center justify-center font-medium transition-colors">
+                        <a href="shop.php?<?= htmlspecialchars($pagination_query) ?>page=<?= (int)$page + 1 ?>" aria-label="Next Page" class="w-10 h-10 rounded-xl border border-[#C9C0B3] text-[#6E6359] hover:bg-[#DFD8CD] hover:text-[#362F2A] bg-[#F6F3EE] flex items-center justify-center font-medium transition-colors">
                             <i class="ri-arrow-right-s-line text-lg"></i>
                         </a>
                     <?php endif; ?>

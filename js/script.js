@@ -1,3 +1,5 @@
+// I give full credit to AI for this work.
+
 // Prevent mouse wheel from inadvertently changing number inputs
 document.addEventListener(
   "wheel",
@@ -258,14 +260,23 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // --- Shop Sort Dropdown ---
+  // --- Shop Sort Dropdown & Search Clear ---
   const filterForm = document.getElementById("shop-filter-form");
+  const catalogSearch = document.getElementById("catalog-search");
   const sortSelect = document.getElementById("catalog-sort");
   const sortBtn = document.getElementById("sort-dropdown-btn");
   const sortMenu = document.getElementById("sort-dropdown-menu");
   const sortArrow = document.getElementById("sort-dropdown-arrow");
   const sortLabel = document.getElementById("sort-dropdown-label");
   const sortContainer = document.getElementById("sort-dropdown-container");
+
+  if (catalogSearch && filterForm) {
+    catalogSearch.addEventListener("search", () => {
+      if (catalogSearch.value.trim() === "" && new URLSearchParams(window.location.search).has("search")) {
+        filterForm.submit();
+      }
+    });
+  }
 
   if (sortBtn && sortMenu) {
     sortBtn.addEventListener("click", (e) => {
