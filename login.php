@@ -14,7 +14,7 @@ require_once __DIR__ . '/components/connection.php';
 // Functions
 require_once __DIR__ . '/components/functions.php';
 
-$errors = [];;
+$errors = [];
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['login'])) {
     $email = strtolower(trim($_POST['email'] ?? ''));

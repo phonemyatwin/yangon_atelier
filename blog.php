@@ -101,7 +101,7 @@ try {
                                     <a href="blog_detail.php?id=<?= (int)$blog['id'] ?>"><?= htmlspecialchars($blog['title']) ?></a>
                                 </h2>
                                 <p class="text-sm text-[#6E6359] line-clamp-3 mt-3 leading-relaxed">
-                                    <?= get_line_clamp($blog['content']); ?>
+                                    <?= get_line_clamp($blog['content']); ?> ...
                                 </p>
                             </div>
                         </div>

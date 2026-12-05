@@ -198,7 +198,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update'])) {
                             <!-- Stock -->
                             <div class="space-y-1.5">
                                 <label for="stock" class="block text-xs font-semibold uppercase tracking-wider text-[#6E6359]">
-                                    Initial Inventory Count <span class="text-[#8C3B3B]">*</span>
+                                    Stock Quantity <span class="text-[#8C3B3B]">*</span>
                                 </label>
                                 <input type="number" id="stock" name="stock" value="<?= htmlspecialchars($stock ?? (int)$product['stock']); ?>" placeholder="e.g. 25" class="w-full px-4 py-3 bg-[#EDE8E0] border border-[#C9C0B3] rounded-xl text-[#362F2A] text-sm placeholder-[#6E6359] focus:outline-none focus:ring-1 focus:ring-[#8A5A44] focus:border-[#8A5A44] transition-all [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none">
                             </div>

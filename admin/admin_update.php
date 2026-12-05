@@ -108,7 +108,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update'])) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Edit User Account | Yangon Atelier Admin</title>
+    <title>Edit Admin Account | Yangon Atelier Admin</title>
     <link rel="icon" type="image/x-icon" href="../images/favicon/favicon.ico">
     <?php include "components/css.php"; ?>
 </head>
@@ -128,9 +128,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update'])) {
                         <div class="flex items-center gap-2 text-xs text-[#6E6359] mb-1">
                             <a href="dashboard.php" class="hover:text-[#362F2A] transition-colors">Dashboard</a>
                             <span>/</span>
-                            <a href="admins.php" class="hover:text-[#362F2A] transition-colors">Users</a>
+                            <a href="admins.php" class="hover:text-[#362F2A] transition-colors">Admins</a>
                             <span>/</span>
-                            <span class="text-[#362F2A] font-medium">Edit User</span>
+                            <span class="text-[#362F2A] font-medium">Edit Admin</span>
                         </div>
                         <h2 class="font-serif text-2xl sm:text-3xl font-medium text-[#362F2A]">Edit Client Account</h2>
                     </div>
@@ -187,7 +187,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update'])) {
                                     <i class="ri-eye-line text-base"></i>
                                 </button>
                             </div>
-                            <span class="text-[11px] text-[#6E6359]">Only fill this if you want to replace the user's password.</span>
+                            <span class="text-[11px] text-[#6E6359]">Only fill this if you want to replace the admin's password.</span>
                         </div>
 
                         <!-- Actions -->
@@ -197,7 +197,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update'])) {
                             </a>
                             <button type="submit" name="update" class="px-6 py-3 rounded-xl bg-[#8A5A44] hover:bg-[#704735] text-[#F6F3EE] text-xs font-semibold transition-colors shadow-xs flex items-center gap-2">
                                 <i class="ri-save-line text-base"></i>
-                                <span>Save User Changes</span>
+                                <span>Save Admin Changes</span>
                             </button>
                         </div>
                     </form>

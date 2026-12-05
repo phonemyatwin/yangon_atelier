@@ -22,7 +22,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['create'])) {
 
     // Check name
     if (empty($name)) {
-        $errors['name'] = 'name is required.';
+        $errors['name'] = 'Name is required.';
     }
 
     // Check email
@@ -87,7 +87,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['create'])) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Create User Account | Yangon Atelier Admin</title>
+    <title>Create Admin Account | Yangon Atelier Admin</title>
     <link rel="icon" type="image/x-icon" href="../images/favicon/favicon.ico">
     <?php include "components/css.php"; ?>
 </head>
@@ -111,7 +111,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['create'])) {
                             <span>/</span>
                             <span class="text-[#362F2A] font-medium">New Admin</span>
                         </div>
-                        <h2 class="font-serif text-2xl sm:text-3xl font-medium text-[#362F2A]">Create Client Account</h2>
+                        <h2 class="font-serif text-2xl sm:text-3xl font-medium text-[#362F2A]">Create Admin Account</h2>
                     </div>
                     <a href="admins.php" class="px-4 py-2 rounded-xl border border-[#C9C0B3] bg-[#DFD8CD] hover:bg-[#D5CDC1] text-xs font-semibold text-[#362F2A] transition-colors">
                         Cancel &amp; Return

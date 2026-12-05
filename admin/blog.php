@@ -25,7 +25,7 @@ if ($search !== "") {
 }
 
 $blogs = [];
-$errors = [];;
+$errors = [];
 
 try {
     $sql = "SELECT * FROM blogs $where ORDER BY id DESC";

@@ -55,5 +55,5 @@ function get_line_clamp($content)
     $content = trim($content);
     $content = mb_substr($content, 0, 220);
     $content = htmlspecialchars($content);
-    return $content . " ...";
+    return $content;
 }

@@ -24,7 +24,7 @@ $admin_initials = get_initial_name($admin_name);
 
     <!-- Right Profile / Status Chip -->
     <div class="flex items-center gap-3">
-        <a href="../index.php" target="_blank" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[#C9C0B3] bg-[#F6F3EE] text-xs font-medium text-[#362F2A] hover:bg-[#DFD8CD] transition-colors" title="Preview public storefront">
+        <a href="../index.php" target="_blank" rel="noopener" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[#C9C0B3] bg-[#F6F3EE] text-xs font-medium text-[#362F2A] hover:bg-[#DFD8CD] transition-colors" title="Preview public storefront">
             <i class="ri-store-2-line text-[#8A5A44]"></i>
             <span>Storefront</span>
         </a>

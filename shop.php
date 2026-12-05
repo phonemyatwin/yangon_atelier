@@ -12,7 +12,7 @@ require_once __DIR__ . '/components/connection.php';
 // Functions
 require_once __DIR__ . '/components/functions.php';
 
-$errors = [];;
+$errors = [];
 $limit = 8;
 $products = [];
 $total_products = 0;

@@ -156,8 +156,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['status'])) {
                         <div class="flex flex-wrap items-center gap-2">
                             <!-- Status Update Form -->
                             <form method="POST" action="" class="flex flex-wrap items-center gap-2">
-                                <input type="hidden" name="id" value="">
-
                                 <?php if ($status === 'Followed Up'): ?>
                                     <!-- Restore to Pending Button -->
                                     <button type="submit" name="status" value="Pending Review"

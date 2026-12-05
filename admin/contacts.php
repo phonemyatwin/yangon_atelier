@@ -22,7 +22,7 @@ if ($search !== "") {
 }
 
 $contacts = [];
-$errors = [];;
+$errors = [];
 
 try {
     $sql = "SELECT * FROM contacts $where ORDER BY id DESC";

@@ -22,7 +22,7 @@ if ($search !== "") {
     ];
 }
 
-$errors = [];;
+$errors = [];
 $members = [];
 
 try {

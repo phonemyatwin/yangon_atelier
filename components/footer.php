@@ -111,7 +111,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['subscribe'])) {
                 <a href="privacy.php" class="hover:text-[#FFFFFF] transition-colors">Privacy Policy</a>
                 <a href="terms.php" class="hover:text-[#FFFFFF] transition-colors">Terms of Service</a>
                 <a href="care.php" class="hover:text-[#FFFFFF] transition-colors">Care Instructions</a>
-                <a href="admin/index.php" target="_blank" class="text-[#DFD8CD] hover:text-[#FFFFFF] transition-colors flex items-center gap-1">
+                <a href="admin/index.php" target="_blank" rel="noopener" class="text-[#DFD8CD] hover:text-[#FFFFFF] transition-colors flex items-center gap-1">
                     <i class="ri-shield-keyhole-line text-[#8A5A44]"></i> Atelier Portal
                 </a>
             </div>

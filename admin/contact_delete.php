@@ -35,7 +35,7 @@ if (!$contact) {
     exit;
 }
 
-$errors = [];;
+$errors = [];
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['delete'])) {
     try {
         $sql = 'DELETE FROM contacts WHERE id = :id';

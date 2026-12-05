@@ -41,7 +41,7 @@ if ((int)$_SESSION['admin']['id'] !== (int)$admin['id']) {
     exit;
 }
 
-$errors = [];;
+$errors = [];
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['delete'])) {
     try {
         $sql = "DELETE FROM admins WHERE id = :id";
@@ -62,7 +62,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['delete'])) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Delete User Account | Yangon Atelier Admin</title>
+    <title>Delete Admin Account | Yangon Atelier Admin</title>
     <link rel="icon" type="image/x-icon" href="../images/favicon/favicon.ico">
     <?php include "components/css.php"; ?>
 </head>
@@ -100,7 +100,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['delete'])) {
                         <div>
                             <h3 class="text-sm font-semibold text-[#8C3B3B]">Permanent Account Removal</h3>
                             <p class="text-xs text-[#8C3B3B]/90 mt-1 leading-relaxed">
-                                Are you sure you wish to delete this admin account? The admin will no longer be able to log in or access order history.
+                                Are you sure you wish to delete this admin account? The admin will no longer be able to log in.
                             </p>
                         </div>
                     </div>
@@ -125,7 +125,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['delete'])) {
                         </a>
                         <button type="submit" name="delete" class="px-5 py-2.5 rounded-xl bg-[#8C3B3B] hover:bg-[#782F2F] text-[#F6F3EE] text-xs font-semibold transition-colors shadow-xs flex items-center gap-2">
                             <i class="ri-delete-bin-line text-sm"></i>
-                            <span>Confirm &amp; Delete User</span>
+                            <span>Confirm &amp; Delete Admin</span>
                         </button>
                     </form>
                 </div>

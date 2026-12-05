@@ -35,7 +35,7 @@ if (!$subscriber) {
     exit;
 }
 
-$errors = [];;
+$errors = [];
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['delete'])) {
     try {
         $sql = 'DELETE FROM subscribers WHERE id = :id';

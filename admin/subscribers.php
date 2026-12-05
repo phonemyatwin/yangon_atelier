@@ -22,7 +22,7 @@ if ($search !== "") {
 }
 
 $subscribers = [];
-$errors = [];;
+$errors = [];
 try {
     $sql = "SELECT * FROM subscribers $where ORDER BY id DESC";
     $stmt = $pdo->prepare($sql);

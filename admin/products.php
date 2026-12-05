@@ -32,7 +32,7 @@ $categories = [
 ];
 
 $products = [];
-$errors = [];;
+$errors = [];
 try {
     $sql = "SELECT * FROM products $where ORDER BY id DESC";
     $stmt = $pdo->prepare($sql);

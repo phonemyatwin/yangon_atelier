@@ -497,7 +497,7 @@ try {
                             <a href="blog_detail.php?id=<?= (int)$lead_blog['id']; ?>"><?= htmlspecialchars($lead_blog['title']); ?></a>
                         </h3>
                         <p class="text-sm text-[#6E6359] leading-relaxed line-clamp-3">
-                            <?= get_line_clamp($lead_blog['content']); ?>
+                            <?= get_line_clamp($lead_blog['content']); ?> ...
                         </p>
                         <div class="pt-4 border-t border-[#C9C0B3] flex items-center justify-between">
                             <a href="blog_detail.php?id=<?= (int)$lead_blog['id']; ?>" class="text-xs font-semibold uppercase tracking-wider text-[#8A5A44] hover:text-[#704735] inline-flex items-center gap-1.5 transition-colors">

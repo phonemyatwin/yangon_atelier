@@ -70,7 +70,7 @@ $active_nav_page = basename($_SERVER['PHP_SELF'] ?? 'dashboard.php');
             <div>
                 <span class="px-3 text-[10px] uppercase tracking-[0.2em] text-[#C9C0B3] font-semibold block mb-2">Portal Actions</span>
                 <div class="space-y-1">
-                    <a href="../index.php" target="_blank" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[#DFD8CD] hover:bg-[#3A322B] hover:text-[#F6F3EE] transition-colors">
+                    <a href="../index.php" target="_blank" rel="noopener" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[#DFD8CD] hover:bg-[#3A322B] hover:text-[#F6F3EE] transition-colors">
                         <i class="ri-external-link-line text-base"></i>
                         <span>View Storefront</span>
                     </a>
