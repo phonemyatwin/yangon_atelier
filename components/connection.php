@@ -5,8 +5,8 @@
 $host = 'localhost';
 $dbname = 'yangon_atelier';
 $charset = 'utf8mb4';
-$username = 'nexus';
-$password = 'thuyumyat';
+$username = 'root';
+$password = '';
 
 // Data Source Name
 // driver:key1=value1;key2=value2;key3=value3
