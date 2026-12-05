@@ -62,7 +62,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update'])) {
                 $errors['extension'] = 'Only JPG, JPEG, PNG, and WEBP image files are allowed.';
             } elseif (!isset($_FILES['image']) || $_FILES['image']['error'] !== UPLOAD_ERR_OK) {
                 $errors['image'] = 'An error occurred while uploading the image.';
-            }   
+            }
         }
 
         if (!in_array($category, $categories)) {
@@ -76,10 +76,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update'])) {
                 $image = time() . '_' . $new_image;
                 if (!move_uploaded_file($_FILES['image']['tmp_name'], __DIR__ . '/../media/' . $image)) {
                     $errors['image'] = 'Failed to upload the image. Please check directory permission.';
-                } else {
-                    if (!empty($old_image) && file_exists(__DIR__ . '/../media/' . $old_image)) {
-                        unlink(__DIR__ . '/../media/' . $old_image);
-                    }
                 }
             } else {
                 $image = $old_image;
@@ -98,12 +94,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update'])) {
                     ':category' => $category
                 ]);
                 $_SESSION['success'] = 'Your article is updated successfully.';
+                if (!empty($old_image) && file_exists(__DIR__ . '/../media/' . $old_image)) {
+                    unlink(__DIR__ . '/../media/' . $old_image);
+                }
                 header('Location: blog.php');
                 exit;
             }
         } catch (PDOException $e) {
+            if (!empty($image) && file_exists(__DIR__ . '/../media/' . $image)) {
+                unlink(__DIR__ . '/../media/' . $image);
+            }
             error_log('Blog update error: ' . $e->getMessage() . "\n", 3, __DIR__ . '/../error.log');
-            $errors['update'] = 'Your article cannot be updated at this moment. Please try again later.';
+            $errors['blog_update'] = 'Your article cannot be updated at this moment. Please try again later.';
         }
     }
 }
@@ -245,21 +247,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update'])) {
             </main>
 
             <?php include "components/footer.php"; ?>
+            <?php include "../components/toast_script.php"; ?>
         </div>
     </div>
 
     <script src="js/script.js"></script>
     <script src="../js/script.js"></script>
 
-    <?php if (!empty($errors)): ?>
-        <script>
-            document.addEventListener('DOMContentLoaded', function() {
-                <?php foreach ($errors as $error): ?>
-                    showToast(<?= json_encode($error); ?>, 'error');
-                <?php endforeach; ?>
-            });
-        </script>
-    <?php endif; ?>
 </body>
 
 </html>

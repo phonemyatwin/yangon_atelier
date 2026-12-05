@@ -62,7 +62,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['publish'])) {
                 unlink(__DIR__ . '/../media/' . $image);
             }
             error_log('Blog create error: ' . $e->getMessage() . "\n", 3, __DIR__ . '/../error.log');
-            $errors['create'] = 'Unable to publish your article at this moment. Please try again later.';
+            $errors['blog_create'] = 'Unable to publish your article at this moment. Please try again later.';
         }
     }
 }
@@ -208,21 +208,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['publish'])) {
             </main>
 
             <?php include "components/footer.php"; ?>
+            <?php include "../components/toast_script.php"; ?>
         </div>
     </div>
 
     <script src="js/script.js"></script>
     <script src="../js/script.js"></script>
 
-    <?php if (!empty($errors)): ?>
-        <script>
-            document.addEventListener('DOMContentLoaded', function() {
-                <?php foreach ($errors as $error): ?>
-                    showToast(<?= json_encode($error); ?>, 'error');
-                <?php endforeach; ?>
-            });
-        </script>
-    <?php endif; ?>
 </body>
 
 </html>

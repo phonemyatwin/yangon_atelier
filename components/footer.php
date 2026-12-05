@@ -1,7 +1,7 @@
 <?php
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['subscribe'])) {
-    $email = strtolower(trim($_POST['email']));
+    $email = strtolower(trim($_POST['email'] ?? ""));
 
     if (empty($email)) {
         $errors['email'] = 'Email is required.';
@@ -14,6 +14,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['subscribe'])) {
             $sql = "INSERT INTO subscribers(email) VALUES(:email)";
             $stmt = $pdo->prepare($sql);
             $stmt->execute([':email' => $email]);
+            $success = "Thank you for subscribing. We will send you our newsletter weekly.";
         } catch (PDOException $e) {
             error_log('User subscribe error: ' . $e->getMessage() . "\n", 3, __DIR__ . '/../error.log');
             $errors['email'] = 'You cannot subscribe the newsletter at the moment. Please try again later.';
@@ -110,7 +111,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['subscribe'])) {
                 <a href="privacy.php" class="hover:text-[#FFFFFF] transition-colors">Privacy Policy</a>
                 <a href="terms.php" class="hover:text-[#FFFFFF] transition-colors">Terms of Service</a>
                 <a href="care.php" class="hover:text-[#FFFFFF] transition-colors">Care Instructions</a>
-                <a href="admin/index.php" class="text-[#DFD8CD] hover:text-[#FFFFFF] transition-colors flex items-center gap-1">
+                <a href="admin/index.php" target="_blank" class="text-[#DFD8CD] hover:text-[#FFFFFF] transition-colors flex items-center gap-1">
                     <i class="ri-shield-keyhole-line text-[#8A5A44]"></i> Atelier Portal
                 </a>
             </div>

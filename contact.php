@@ -253,26 +253,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['send'])) {
     </main>
 
     <?php include "components/footer.php"; ?>
+    <?php include "components/toast_script.php"; ?>
     <script src="js/script.js"></script>
-    <!-- Errors pop-up like a toaster -->
-    <?php if (!empty($errors)): ?>
-        <script>
-            document.addEventListener('DOMContentLoaded', function() {
-                <?php foreach ($errors as $error): ?>
-                    showToast(<?= json_encode($error); ?>, 'error');
-                <?php endforeach; ?>
-            });
-        </script>
-    <?php endif; ?>
-
-    <!-- Success pop-up -->
-    <?php if (!empty($success)): ?>
-        <script>
-            document.addEventListener('DOMContentLoaded', function() {
-                showToast(<?= json_encode($success); ?>, 'success');
-            });
-        </script>
-    <?php endif; ?>
+    
 </body>
 
 </html>

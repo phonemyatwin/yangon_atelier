@@ -14,7 +14,7 @@ require_once __DIR__ . '/components/connection.php';
 // Functions
 require_once __DIR__ . '/components/functions.php';
 
-$error = '';
+$errors = [];;
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['login'])) {
     $email = strtolower(trim($_POST['email'] ?? ''));
@@ -64,7 +64,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['login'])) {
         header('Location: index.php');
         exit;
     } else {
-        $error = 'The login information you entered is incorrect. Please try again.';
+        $errors["login"] = 'The login information you entered is incorrect. Please try again.';
     }
 }
 
@@ -172,25 +172,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['login'])) {
     </main>
 
     <?php include "components/footer.php"; ?>
+    <?php include "components/toast_script.php"; ?>
     <script src="js/script.js"></script>
-    <!-- Toaster pop-ups -->
-    <?php if (isset($_SESSION['success'])): ?>
-        <script>
-            document.addEventListener('DOMContentLoaded', function() {
-                showToast(<?= json_encode($_SESSION['success']); ?>, 'success');
-            });
-        </script>
-        <?php unset($_SESSION['success']); ?>
-    <?php endif; ?>
 
-    <!-- Errors -->
-    <?php if (!empty($error)): ?>
-        <script>
-            document.addEventListener('DOMContentLoaded', function() {
-                showToast(<?= json_encode($error); ?>, 'error');
-            });
-        </script>
-    <?php endif; ?>
 </body>
 
 </html>

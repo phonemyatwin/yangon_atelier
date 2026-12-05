@@ -52,11 +52,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['register'])) {
         if (!$phone) {
             $errors['phone'] = 'Please enter a valid phone number (e.g. 09 973 383 719).';
         } else {
-            $sql = 'SELECT 1 FROM users WHERE email = :email LIMIT 1';
+            $sql = 'SELECT 1 FROM users WHERE phone = :phone LIMIT 1';
             $stmt = $pdo->prepare($sql);
-            $stmt->execute(['email' => $email]);
+            $stmt->execute(['phone' => $phone]);
             if ($stmt->fetch()) {
-                $errors['email'] = 'This email is already registered.';
+                $errors['phone'] = 'This phone is already registered.';
             }
         }
     }
@@ -236,17 +236,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['register'])) {
     </main>
 
     <?php include "components/footer.php"; ?>
+    <?php include "components/toast_script.php"; ?>
     <script src="js/script.js"></script>
-    <!-- Errors pop-up like a toaster -->
-    <?php if (!empty($errors)): ?>
-        <script>
-            document.addEventListener("DOMContentLoaded", function() {
-                <?php foreach ($errors as $error): ?>
-                    showToast(<?= json_encode($error); ?>, 'error');
-                <?php endforeach; ?>
-            });
-        </script>
-    <?php endif; ?>
 </body>
 
 </html>

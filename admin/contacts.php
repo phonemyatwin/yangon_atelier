@@ -22,7 +22,7 @@ if ($search !== "") {
 }
 
 $contacts = [];
-$error = '';
+$errors = [];;
 
 try {
     $sql = "SELECT * FROM contacts $where ORDER BY id DESC";
@@ -31,7 +31,7 @@ try {
     $contacts = $stmt->fetchAll();
 } catch (PDOException $e) {
     error_log('Contacts fetch error: ' . $e->getMessage() . "\n", 3, __DIR__ . '/../error.log');
-    $error = 'Unable to retrieve client inquiries. Please try again later.';
+    $errors["contact_fetch"] = 'Unable to retrieve client inquiries. Please try again later.';
 }
 
 ?>
@@ -148,36 +148,13 @@ try {
             </main>
 
             <?php include "components/footer.php"; ?>
+            <?php include "../components/toast_script.php"; ?>
         </div>
     </div>
 
     <script src="js/script.js"></script>
     <script src="../js/script.js"></script>
 
-    <?php if (isset($_SESSION['success'])): ?>
-        <script>
-            document.addEventListener('DOMContentLoaded', function() {
-                showToast(<?= json_encode($_SESSION['success']); ?>, 'success');
-            });
-        </script>
-        <?php unset($_SESSION['success']); ?>
-    <?php endif; ?>
-
-    <?php if (isset($_SESSION['error'])): ?>
-        <script>
-            document.addEventListener('DOMContentLoaded', function() {
-                showToast(<?= json_encode($_SESSION['error']); ?>, 'error');
-            });
-        </script>
-        <?php unset($_SESSION['error']); ?>
-    <?php endif; ?>
-    <?php if (!empty($error)): ?>
-        <script>
-            document.addEventListener('DOMContentLoaded', function() {
-                showToast(<?= json_encode($error); ?>, 'error');
-            });
-        </script>
-    <?php endif; ?>
 </body>
 
 </html>

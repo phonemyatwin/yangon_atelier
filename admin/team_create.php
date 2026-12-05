@@ -153,20 +153,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['save'])) {
             </main>
 
             <?php include "components/footer.php"; ?>
+            <?php include "../components/toast_script.php"; ?>
         </div>
     </div>
 
     <script src="js/script.js"></script>
     <script src="../js/script.js"></script>
-    <?php if (!empty($errors)): ?>
-        <script>
-            document.addEventListener('DOMContentLoaded', function() {
-                <?php foreach ($errors as $error): ?>
-                    showToast(<?= json_encode($error); ?>, 'error');
-                <?php endforeach; ?>
-            });
-        </script>
-    <?php endif; ?>
+
 </body>
 
 </html>

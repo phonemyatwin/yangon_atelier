@@ -12,7 +12,7 @@ require_once __DIR__ . '/components/connection.php';
 require_once __DIR__ . '/components/functions.php';
 
 // Pagination setup
-$error = '';
+$errors = [];
 $limit = 6;
 $page = max(1, (int)($_GET['page'] ?? ''));
 $total_pages = 1;
@@ -39,7 +39,7 @@ try {
     $blogs = $stmt->fetchAll();
 } catch (PDOException $e) {
     error_log("Blog fetch error: " . $e->getMessage() . "\n", 3, __DIR__ . "/error.log");
-    $error = 'Unable to retrieve journal essays. Please try again later.';
+    $errors["blog"] = 'Unable to retrieve journal essays. Please try again later.';
 }
 
 ?>
@@ -160,24 +160,9 @@ try {
     </main>
 
     <?php include "components/footer.php"; ?>
+    <?php include "components/toast_script.php"; ?>
     <script src="js/script.js"></script>
 
-    <?php if (!empty($_SESSION['error'])): ?>
-        <script>
-            document.addEventListener("DOMContentLoaded", function() {
-                showToast(<?= json_encode($_SESSION['error']); ?>, "error");
-            })
-        </script>
-        <?php unset($_SESSION['error']); ?>
-    <?php endif; ?>
-
-    <?php if (!empty($error)): ?>
-        <script>
-            document.addEventListener("DOMContentLoaded", function() {
-                showToast(<?= json_encode($error); ?>, "error");
-            })
-        </script>
-    <?php endif; ?>
 </body>
 
 </html>

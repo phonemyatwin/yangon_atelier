@@ -59,11 +59,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update'])) {
     if (empty($errors)) {
         try {
             if (!empty($new_image)) {
-                $image = time() . '_' . $new_image ?? '';
+                $image = time() . '_' . $new_image;
                 if (!move_uploaded_file($_FILES['profile']['tmp_name'], __DIR__ . '/../media/' . $image)) {
                     $errors['image'] = 'Failed to upload the image. Please check directory permission.';
                 } else if (!empty($old_image) && file_exists(__DIR__ . '/../media/' . $old_image)) {
-                    unlink(__DIR__ . '/../media' . $old_image);
+                    unlink(__DIR__ . '/../media/' . $old_image);
                 }
             } else {
                 $image = $old_image;
@@ -185,20 +185,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update'])) {
             </main>
 
             <?php include "components/footer.php"; ?>
+            <?php include "../components/toast_script.php"; ?>
         </div>
     </div>
 
     <script src="js/script.js"></script>
     <script src="../js/script.js"></script>
-    <?php if (!empty($errors)): ?>
-        <script>
-            document.addEventListener('DOMContentLoaded', function() {
-                <?php foreach ($errors as $error): ?>
-                    showToast(<?= json_encode($error); ?>, 'error');
-                <?php endforeach; ?>
-            });
-        </script>
-    <?php endif; ?>
+
 </body>
 
 </html>

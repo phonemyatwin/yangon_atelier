@@ -380,6 +380,7 @@ require_once __DIR__ . '/components/functions.php';
     </main>
 
     <?php include "components/footer.php"; ?>
+    <?php include "components/toast_script.php"; ?>
     <script src="js/script.js"></script>
 </body>
 

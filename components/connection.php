@@ -1,7 +1,7 @@
-<!-- As far as I know, this is not the best practice to expose sensitive data here. -->
-<!-- To prevent from leaking, I would use .env file and put these data and recall them here. -->
-<!-- But as this is an assignment project, I would not implement that. -->
 <?php
+// As far as I know, this is not the best practice to expose sensitive data here.
+// To prevent from leaking, I would use .env file and put these data and recall them here.
+// But as this is an assignment project, I would not implement that.
 $host = 'localhost';
 $dbname = 'yangon_atelier';
 $charset = 'utf8mb4';

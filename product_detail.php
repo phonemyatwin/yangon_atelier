@@ -67,7 +67,6 @@ $categories = [
     'sofas' => 'Sofas & Lounge',
     'tables' => 'Tables & Desks',
     'beds' => 'Beds & Tatami',
-    'objects' => 'Lighting & Objects'
 ];
 // Product code
 $product_code = 'YA-' . strtoupper(mb_substr($product['category'] ?? 'PR', 0, 2)) . '-' . str_pad($product['id'], 4, '0', STR_PAD_LEFT);
@@ -111,7 +110,7 @@ $gallery_images = array_slice($gallery_images, 0, 4);
                 <span class="text-[#C9C0B3]">/</span>
                 <a href="shop.php" class="hover:text-[#362F2A] transition-colors">Shop</a>
                 <span class="text-[#C9C0B3]">/</span>
-                <a href="shop.php?category=<?= urlencode($product['category'] ?? "") ?>" class="hover:text-[#362F2A] transition-colors"><?= htmlspecialchars($categories[$product['category']]) ?></a>
+                <a href="shop.php?category=<?= urlencode($product['category'] ?? "") ?>" class="hover:text-[#362F2A] transition-colors"><?= htmlspecialchars($categories[$product['category']] ?? ucfirst($product['category'])) ?></a>
                 <span class="text-[#C9C0B3]">/</span>
                 <span class="text-[#8A5A44] font-semibold"><?= htmlspecialchars($product['name']) ?></span>
             </nav>
@@ -315,6 +314,7 @@ $gallery_images = array_slice($gallery_images, 0, 4);
     </section>
 
     <?php include "components/footer.php"; ?>
+    <?php include "components/toast_script.php"; ?>
     <script src="js/script.js"></script>
 </body>
 

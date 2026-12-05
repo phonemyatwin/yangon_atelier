@@ -35,7 +35,7 @@ if (!$subscriber) {
     exit;
 }
 
-$error = '';
+$errors = [];;
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['delete'])) {
     try {
         $sql = 'DELETE FROM subscribers WHERE id = :id';
@@ -46,7 +46,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['delete'])) {
         exit;
     } catch (PDOException $e) {
         error_log('Subscriber delete error: ' . $e->getMessage() . "\n", 3, __DIR__ . '/../error.log');
-        $error = 'Unable to remove subscriber at this moment. Please try again later.';
+        $errors["subscriber_delete"] = 'Unable to remove subscriber at this moment. Please try again later.';
     }
 }
 ?>
@@ -123,18 +123,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['delete'])) {
             </main>
 
             <?php include "components/footer.php"; ?>
+            <?php include "../components/toast_script.php"; ?>
         </div>
     </div>
 
     <script src="js/script.js"></script>
     <script src="../js/script.js"></script>
-    <?php if (!empty($error)): ?>
-        <script>
-            document.addEventListener('DOMContentLoaded', function() {
-                showToast(<?= json_encode($error); ?>, 'error');
-            });
-        </script>
-    <?php endif; ?>
+
 </body>
 
 </html>

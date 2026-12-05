@@ -155,16 +155,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['login'])) {
         </p>
     </div>
 
+    <?php include "../components/toast_script.php"; ?>
     <script src="js/script.js"></script>
     <script src="../js/script.js"></script>
 
-    <?php if (!empty($errors)): ?>
-        <script>
-            document.addEventListener('DOMContentLoaded', function() {
-                showToast(<?= json_encode($errors['login']); ?>, 'error');
-            });
-        </script>
-    <?php endif; ?>
 </body>
 
 </html>

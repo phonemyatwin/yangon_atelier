@@ -1,10 +1,10 @@
 <?php
-require_once __DIR__ . '/../../components/connection.php';
-
 if (!isset($_SESSION['admin'])) {
     header('Location: index.php');
     exit;
 }
+
+require_once __DIR__ . '/../../components/connection.php';
 
 // Keep presence timestamp fresh (update at most once per 60 seconds)
 if (isset($pdo) && isset($_SESSION['admin']['id'])) {

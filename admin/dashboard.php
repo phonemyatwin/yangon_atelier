@@ -315,20 +315,13 @@ $contacts = $stmt->fetchAll();
             </main>
 
             <?php include "components/footer.php"; ?>
+            <?php include "../components/toast_script.php"; ?>
         </div>
     </div>
 
     <script src="js/script.js"></script>
     <script src="../js/script.js"></script>
 
-    <?php if (isset($_SESSION['success'])): ?>
-        <script>
-            document.addEventListener('DOMContentLoaded', function() {
-                showToast(<?= json_encode($_SESSION['success']); ?>, 'success');
-            });
-        </script>
-        <?php unset($_SESSION['success']); ?>
-    <?php endif; ?>
 </body>
 
 </html>

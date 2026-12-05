@@ -141,6 +141,7 @@ $paragraphs = array_values(array_filter(
     </article>
 
     <?php include "components/footer.php"; ?>
+    <?php include "components/toast_script.php"; ?>
     <script src="js/script.js"></script>
 </body>
 
